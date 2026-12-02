@@ -14,11 +14,11 @@ Save [stock-list.vh](examples/stock-list.vh) in `examples`, then run it from the
 starter's `learn` folder:
 
 ```sh
-../bin/vh run examples/stock-list.vh
+../bin/variohyve-java-cli starter run examples/stock-list.vh
 ```
 
 On Windows PowerShell, use
-`..\bin\vh.bat run examples\stock-list.vh`, or choose **VarioHyve: Run File**
+`..\bin\variohyve-java-cli.bat starter run examples\stock-list.vh`, or choose **VarioHyve: Run File**
 in VS Code.
 
 ```text

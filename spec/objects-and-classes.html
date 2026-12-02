@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-75c83f8c.js";
+            window.path_to_searchindex_js = "searchindex-392139bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-11-07.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.6.4. Source <code>a5373379d438</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.7.1. Source <code>7cf68fb480bc</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="objects-and-classes"><a class="header" href="#objects-and-classes">Objects and Classes</a></h1>
 <p>This chapter defines class and object literals, member declarations, composition,
 and factories. <a href="./name-resolution.html">Name Resolution</a> defines lexical receivers;
@@ -185,27 +185,56 @@ defines initializer completion and returns. Backend records belong to
 <a href="./object-model.html">Runtime Object Representation</a>.</p>
 <p>Operational definition: <a href="./formal-core.html#class-realization-and-construction">SOS class and construction rules</a>.</p>
 <h2 id="top-and-the-class-algebra"><a class="header" href="#top-and-the-class-algebra">Top and the Class Algebra</a></h2>
-<p><code>Top</code> is the empty constructor of the mixin–class algebra. At the level of
-instance-side composition, the inductive structure is:</p>
-<pre><code class="language-text">ClassShape ::= Top | Apply(Mixin, ClassShape)
-Object       = Apply(ObjectMixin, Apply(M1, ... Apply(Mn, Top)))
+<p><code>Top</code> is the empty constructor of the mixin–class algebra, like zero in an
+inductive definition of natural numbers. The simple binary algebra describes an
+expanded instance-side composition:</p>
+<pre><code class="language-text">ExpandedShape ::= Top | Apply(Mixin, ExpandedShape)
 </code></pre>
-<p>Like zero in an inductive definition of natural numbers, <code>Top</code> supplies the base
-case. Every nonempty class shape is a mixin applied to another shape, so even
-<code>Object</code> follows the same construction rule. <code>Apply</code> here is mathematical
-composition, not the source <code>apply</code> selector or a factory invocation.</p>
-<p><code>Top</code> contributes no methods, slots, member declarations, definition scope,
+<p>VarioHyve also retains the grouping of contributions within each realized class:</p>
+<pre><code class="language-text">ClassShape ::= Top | Apply(owned: Mixin, applied: List Mixin,
+                          superclass: ClassShape)
+</code></pre>
+<p>The three-argument <code>Apply</code> retains one class boundary: its owned contribution,
+its ordered direct mixin applications, and its complete superclass shape. Each
+direct application selects only its target class’s owned contribution. Repeated
+applications of the same contribution occupy distinct positions. The
+corresponding binary expansion is:</p>
+<pre><code class="language-text">expand(Top) = Top
+expand(Apply(M0, [M1, ..., Mn], S)) =
+    Apply(M0, Apply(M1, ... Apply(Mn, expand(S)) ...))
+</code></pre>
+<p>With no direct applications this is <code>Apply(M0, expand(S))</code>. Both uses of <code>Apply</code>
+are mathematical notation, not the source <code>apply</code> selector or a factory
+invocation. The expansion records contribution order; it does not specify the
+order of effectful target evaluation or initialization. Those follow the
+<a href="#constructor-clauses">constructor-clause</a> and <a href="#construction-order">construction-order</a>
+rules.</p>
+<p>These shapes describe composition structure, not the complete semantics or
+identity of a class. A realized class retains contribution identities, definition
+scopes, distinct application occurrences, superclass identity, argument routes,
+layout, metaclass and publication/binding boundaries. Expanding its shape neither
+manufactures intermediate class objects nor permits erasing that information;
+the expanded sequence alone is not a replacement for message selection or class
+realization. The <a href="./formal-core.html#class-algebra">formal rules</a> connect both views.</p>
+<p>The fixed root class <code>Object</code> is one particular case of the grouped algebra:</p>
+<pre><code class="language-text">groupedShape(Object) = Apply(ObjectMixin, [], Top)
+expand(groupedShape(Object)) = Apply(ObjectMixin, Top)
+</code></pre>
+<p><code>ObjectMixin</code> denotes the root’s distinguished empty owned contribution: no
+methods, slots, member declarations, captured library capability or initialization
+work. It can be described as an <code>EmptyMixin</code>, but emptiness of its payload does
+not identify it with other empty contributions or with <code>Top</code>. The fixed root has
+no direct applications and cannot be replaced. Optional library bases use
+ordinary subclassing and explicit inputs.</p>
+<p><code>Object</code> here names the structural root class, not an arbitrary object or the
+anonymous class induced by an <a href="#object-literals">object literal</a>. Those anonymous
+classes use the general grouped constructor and may have direct mixins and an
+explicit superclass. Even <code>{}</code> creates a fresh empty owned contribution in a
+fresh anonymous class whose superclass is <code>Object</code>.</p>
+<p><code>Top</code> itself contributes no methods, slots, member declarations, definition scope,
 capabilities or initialization. Lookup ends there with a miss and its layout is
-empty. Only <code>Object</code> has <code>Top</code> as its direct superclass; other native class
-chains reach it through <code>Object</code>. The fixed Object contribution is empty and
-stateless, has no direct applications and captures no library capability. Its
-shape is <code>Apply(ObjectMixin, Top)</code>. The structural root cannot be replaced.
-Optional library base classes use ordinary subclassing and explicit inputs.</p>
-<p>The algebra describes composition structure, not class identity. A realized
-class retains its owned contribution, ordered direct applications, superclass,
-routes and metaclass. Expanding its shape neither manufactures intermediate
-class objects nor erases contribution scopes or occurrence identities. The
-<a href="./formal-core.html#class-algebra">formal rules</a> give this projection precisely.</p>
+empty. Only the fixed <code>Object</code> has <code>Top</code> as its direct superclass; other native
+class chains reach it through <code>Object</code>.</p>
 <p><code>Top</code> is a distinguished semantic base, not an instantiable class or a
 language-visible value in the current contract. It has no metaclass, factory,
 owned mixin to import, or public mirror reference. The class/metaclass rules
@@ -289,6 +318,15 @@ Slot declarations still require their terminating semicolon.</p>
     pub mixed = with M1[6] { pub x = 5; };
 }
 </code></pre>
+<p>For a literal <code>&lt;: M1[p], M2[q] &lt; S[r] { body }</code>, the anonymous class has the
+same grouped structure as an ordinary class:</p>
+<pre><code class="language-text">groupedShape(AnonymousObjectClass) =
+    Apply(BodyMixin, [owned(M1), owned(M2)], groupedShape(S))
+</code></pre>
+<p>Here <code>M1</code>, <code>M2</code> and <code>S</code> denote the resolved target classes, and <code>BodyMixin</code> is the
+fresh contribution realized from the literal’s body and evaluation scope.
+Omitted mixins give an empty list; an omitted superclass gives
+<code>groupedShape(Object)</code>. This is not the special fixed-root shape.</p>
 <p>Each evaluation realizes a fresh anonymous zero-parameter class, then immediately
 sends its generated primary <code>new/0</code> using ordinary exact message dispatch.
 Thus <code>&lt;: M[p] &lt; S[q] { body }</code> is equivalent to
@@ -399,8 +437,8 @@ without replay.</p>
 <h3 id="initializer-bodies"><a class="header" href="#initializer-bodies">Initializer Bodies</a></h3>
 <p>The optional final <code>|</code> section executes after the contribution’s ordered slots.
 Constructor parameters remain available. No member, method, slot or factory
-declarations follow the delimiter; ordinary statements, including local <code>var</code>
-and class expressions, may occur there. Its ordinary result
+declarations follow the delimiter; ordinary statements, including local <code>let</code>,
+<code>var</code> and class expressions, may occur there. Its ordinary result
 or permitted early-return value is ignored. The complete phase, home-lifetime
 and failure rules are in <a href="./literals.html#initializer-completion">Initializer completion</a>.</p>
 <h2 id="inheritance"><a class="header" href="#inheritance">Inheritance</a></h2>

@@ -15,6 +15,15 @@ test('source references pin the full revision and identify private access', () =
   assert.throws(() => referenceTarget('../../outside', '0.3.0', commit), /escapes/);
 });
 
+test('the packaged world project and its inputs are public release references', () => {
+  assert.deepEqual(referenceTarget('../examples/world-first/README.md#relocate-a-saved-world', '0.7.0', commit),
+    { href: 'world-first.html#relocate-a-saved-world', privateSource: false });
+  for (const name of ['Client.vh', 'Application.world.json', '.variohyve-project']) {
+    assert.deepEqual(referenceTarget(name, '0.7.0', commit, 'examples/world-first/README.md'),
+      { href: 'world-first/' + name, privateSource: false });
+  }
+});
+
 
 test('packaging guides stay public and link to each other', () => {
   assert.deepEqual(referenceTarget('../vh-packaging/GETTING-STARTED.md', '0.3.1', commit), { href: 'getting-started.html', privateSource: false });

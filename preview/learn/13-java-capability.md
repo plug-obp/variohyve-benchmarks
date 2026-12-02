@@ -81,7 +81,7 @@ class Program[kernel, labelMaker] {
 [UseLabel.java](examples/java/UseLabel.java) constructs a JavaHostKernel,
 creates a runtime, and explicitly passes both `kernel` and `new LabelMaker()`
 to `instantiateModule`. No registration or reflection is needed. The normal
-`vh run` command supplies only the standard kernel, so this example has its own
+`variohyve-java-cli starter run` command supplies only the standard kernel, so this example has its own
 small Java launcher.
 
 <!-- example: java/UseLabel.java -->
@@ -124,13 +124,13 @@ From the starter's `learn` directory, using a JDK 23 `javac` and `java`:
 
 ```sh
 mkdir -p out
-javac -cp '../lib/*' -d out examples/java/LabelMaker.java examples/java/UseLabel.java
-java -cp 'out:../lib/*' UseLabel examples/java/use-label.vh
+javac -cp '../tools/starter/lib/*' -d out examples/java/LabelMaker.java examples/java/UseLabel.java
+java -cp 'out:../tools/starter/lib/*' UseLabel examples/java/use-label.vh
 ```
 
 On Windows PowerShell, use `New-Item -ItemType Directory -Force out` in place of
-`mkdir -p out`, and use `"out;../lib/*"` for Java's classpath. The `javac`
-classpath remains `"../lib/*"`.
+`mkdir -p out`, and use `"out;../tools/starter/lib/*"` for Java's classpath. The `javac`
+classpath remains `"../tools/starter/lib/*"`.
 
 The output is:
 

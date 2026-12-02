@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-75c83f8c.js";
+            window.path_to_searchindex_js = "searchindex-392139bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-11-07.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.6.4. Source <code>a5373379d438</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.7.1. Source <code>7cf68fb480bc</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="formal-rules"><a class="header" href="#formal-rules">Formal Rules</a></h1>
 <p>This appendix presents a reference structural operational semantics (SOS) for
 the behavior described in the <strong>Specification</strong> chapters. Its expressions and
@@ -284,26 +284,49 @@ it is not a structural-equality test for realized definitions.</p>
 \(A_{\mathrm{cls}}\cup{\mathrm{Top}}\). The distinguished empty constructor
 \(\mathrm{Top}\notin A\) is not a store node, source value, lookup miss
 \(\bot\), uninitialized marker \(u\), or a language value.</p>
-<p>The <a href="./objects-and-classes.html#top-and-the-class-algebra">class algebra</a> and its
-projection from realized classes are:</p>
+<p>The <a href="./objects-and-classes.html#top-and-the-class-algebra">class algebra</a> has a
+grouped view \(G\) retaining each class boundary and a binary expansion \(Q\):</p>
 <p>\[
 \begin{aligned}
+G&amp;::=\mathrm{Top}\mid\mathrm{Apply}(\mu,\bar\mu,G),\cr
 Q&amp;::=\mathrm{Top}\mid\mathrm{Apply}(\mu,Q),\cr
+\mathrm{groupedShape}(\mathrm{Top})&amp;=\mathrm{Top},\cr
+\mathrm{groupedShape}(C)&amp;=\mathrm{Apply}(\mu_C,
+[\mu_{o_1},\ldots,\mu_{o_m}],\mathrm{groupedShape}(S_C)),\cr
+\mathrm{expand}(\mathrm{Top})&amp;=\mathrm{Top},\cr
+\mathrm{expand}(\mathrm{Apply}(\mu,[\mu_1,\ldots,\mu_m],G))
+&amp;=\mathrm{Apply}(\mu,\mathrm{Apply}(\mu_1,\ldots
+\mathrm{Apply}(\mu_m,\mathrm{expand}(G))\ldots)),\cr
 \mathrm{shape}(\mathrm{Top})&amp;=\mathrm{Top},\cr
-\mathrm{shape}(C)&amp;=\mathrm{Apply}(\mu_C,
-\mathrm{Apply}(\mu_{o_1},\ldots
-\mathrm{Apply}(\mu_{o_m},\mathrm{shape}(S_C))\ldots)).
+\mathrm{shape}(C)&amp;=\mathrm{expand}(\mathrm{groupedShape}(C)).
 \end{aligned}
 \]</p>
-<p>For no direct applications the last equation is
-\(\mathrm{shape}(C)=\mathrm{Apply}(\mu_C,\mathrm{shape}(S_C))\);
-for Object without direct applications,
-\(\mathrm{shape}(\mathrm{Object})=\mathrm{Apply}(\mu_{\mathrm{Object}},\mathrm{Top})\).
-Object has no direct applications, slots, methods or captured library scope.
-This is a projection of instance-side composition, not an equality of runtime
-identities: occurrences, scopes, routes and metaclasses remain in their records.
-It introduces no intermediate classes. Every realized superclass chain is
-finite and ends at <code>Top</code>; only Object has <code>Top</code> as its direct superclass.</p>
+<p>The three-argument <code>Apply</code> groups an owned contribution, its ordered direct
+applications and a complete superclass shape; the two-argument <code>Apply</code> expands
+one contribution at a time. For an empty list,
+\(\mathrm{expand}(\mathrm{Apply}(\mu,[],G))
+=\mathrm{Apply}(\mu,\mathrm{expand}(G))\).
+Positions in the list retain repeated contribution identities without equating
+the corresponding application occurrences. The existing binary projection is therefore
+\(\mathrm{shape}(C)=\mathrm{Apply}(\mu_C,
+\mathrm{Apply}(\mu_{o_1},\ldots
+\mathrm{Apply}(\mu_{o_m},\mathrm{shape}(S_C))\ldots))\).</p>
+<p>The distinguished root class is the particular case
+\(\mathrm{groupedShape}(\mathrm{Object})
+=\mathrm{Apply}(\mu_{\mathrm{Object}},[],\mathrm{Top})\), hence
+\(\mathrm{shape}(\mathrm{Object})
+=\mathrm{Apply}(\mu_{\mathrm{Object}},\mathrm{Top})\).
+Its owned contribution has empty payload and its own identity; an empty
+contribution is not <code>Top</code>. Object has no direct applications, slots, methods,
+member declarations, captured library scope or initialization work. An object
+literal instead realizes a fresh anonymous class with the general grouped shape;
+its omitted superclass is Object, not <code>Top</code>.</p>
+<p>Both views project instance-side composition, not complete class semantics or
+runtime identities: scopes, occurrences, argument routes, layout, metaclasses and
+publication/binding boundaries remain in their records. Expansion introduces no
+intermediate classes and does not replace the selection or initialization rules.
+Every realized superclass chain is finite and ends at <code>Top</code>; only Object has
+<code>Top</code> as its direct superclass.</p>
 <p><code>Top</code> has no owned contribution, scope, class-of link or superclass projection.
 There is no value, allocation, factory or initializer-entry rule for it. Source
 construction-clause targets must be realized non-metaclass identities in
@@ -381,6 +404,15 @@ are auxiliary construction controls, introduced only by the construction rules
 below; a source expression cannot supply private allocation, initializer or
 storage-write operands. Recursion follows the source message and closure rules,
 not cycles in the written expression structure.</p>
+<p>In particular, <a href="./syntactic-sugar.html#desugaring">setter sugar</a> denotes an
+<code>invoke/1</code> send to the bang-suffixed selector, with the same receiver origin and
+the right-hand expression as its sole argument. A
+<a href="./message-sends.html#cascade-">cascade</a> denotes <code>let</code> sequencing that saves its
+receiver once in a fresh immutable temporary, discards intermediate arm results,
+and returns the last arm’s result. Every arm retains its exact/invocation mode
+and evaluates its arguments only when reached; leading <code>..</code> saves <code>self</code>.
+These abbreviations preserve captures and return homes. Parentheses only group
+source expressions; they introduce no scope.</p>
 <p>Every slot and local declaration supplies its initializer expression. An ordinary
 routine body is nonempty and ends with an expression or explicit return; its
 <code>let</code> abbreviation therefore always has a final expression. A trailing semicolon
@@ -401,9 +433,10 @@ c::={}&amp;e\mid\mathrm{val}(v)\mid\mathrm{collect}(a;\bar v;\bar e)
 \chi::={}&amp;\mathrm{method}\mid\mathrm{initializer}.
 \end{aligned}
 \]</p>
-<p>\(a\) is a pending control with a value-list hole: a send, a private initializer
-entry, or class realization. Frames appearing below are exhaustive for these
-forms: <code>Recv</code>, <code>Args</code>, <code>Bind</code>, <code>Restore</code>, <code>Done</code>, <code>Return</code>, <code>Write</code>, <code>Cache</code>,
+<p>\(a\) is a pending control with a value-list hole: <code>send</code>, <code>initEntry</code>, or
+<code>realize</code>. Filling its hole gives the corresponding control \(a[\bar v]\)
+used below; these names add no surface expressions. Frames appearing below are
+exhaustive for these forms: <code>Recv</code>, <code>Args</code>, <code>Bind</code>, <code>Restore</code>, <code>Done</code>, <code>Return</code>, <code>Write</code>, <code>Cache</code>,
 <code>Apply</code>, <code>Module</code>, <code>Sequence</code>, <code>WorkBind</code>, <code>WorkSequence</code>, and <code>Barrier</code>. Their fields are given by their rules; the tail is \(\kappa\).</p>
 <h3 id="runtime-admission-and-conceptual-control"><a class="header" href="#runtime-admission-and-conceptual-control">Runtime admission and conceptual control</a></h3>
 <p>The following transition rules describe ordinary execution under the
@@ -480,7 +513,7 @@ evaluation rules. No literal or implicit-result rule supplies a null identity.</
 &amp;\longrightarrow\langle\mathrm{val}(\sigma(\rho).v),\rho,\kappa\rangle_X.
 \end{aligned}
 \]</p>
-<p>The <code>self</code> rule requires a receiver; absence is an error. For <code>outer(n)</code>, let
+<p>The <code>self</code> rule requires a receiver; absence is <code>InvalidReceiver</code>. For <code>outer(n)</code>, let
 \(\rho_j\) be the first declaration-relative view whose declaration has
 source name \(n\) in the retained lexical chain. No such view is <code>InvalidOuter</code>.
 At every depth, traversal follows the retained lexical parent of each activation
@@ -574,15 +607,18 @@ routine results are rejected before execution. Ordinary value sequencing uses
 It reserves all its local names in a fresh activation exactly as <code>let</code> does.
 The control <code>completed</code> carries no datum: it is neither a value identity nor a
 storage marker, and cannot be returned to a source caller, exported, compared,
-or supplied as a message argument. Write publication, empty work, and sequencing
-use it only in rule-generated administrative continuations.</p>
+or supplied as a message argument. Local publication in <code>work</code>, empty work,
+<code>slotsDone</code>, and completed sequencing use it only in rule-generated administrative
+continuations. The private slot-write rule below instead passes its operand value
+to <code>Sequence</code>, which discards it before continuing; neither form supplies an
+ordinary routine result.</p>
 <p>\[
 \begin{aligned}
 \langle\mathrm{work}(\bar b),\rho,\kappa\rangle_X
 &amp;\longrightarrow\langle\mathrm{workSteps}(\bar b),a,\mathrm{Restore}(\rho)::\kappa\rangle_{X[\sigma:=\sigma’]},\cr
 \langle\mathrm{workSteps}([]),\rho,\kappa\rangle_X
 &amp;\longrightarrow\langle\mathrm{completed},\rho,\kappa\rangle_X,\cr
-\langle\mathrm{workSteps}((x\leftarrow e)::\bar b),\rho,\kappa\rangle_X
+\langle\mathrm{workSteps}((x\leftarrow_m e)::\bar b),\rho,\kappa\rangle_X
 &amp;\longrightarrow\langle e,\rho,\mathrm{WorkBind}(x,\rho)::\mathrm{WorkSequence}(\bar b,\rho)::\kappa\rangle_X,\cr
 \langle\mathrm{val}(v),\rho’,\mathrm{WorkBind}(x,\rho)::\kappa\rangle_X
 &amp;\longrightarrow\langle\mathrm{completed},\rho,\kappa\rangle_{X[\sigma(\rho).U(x):=v]},\cr
@@ -1107,15 +1143,19 @@ actions, host waiting queues or a general scheduler.</p>
 <code>Barrier</code>, and the foreign action relation has no non-local-return transfer
 action. A future supporting boundary must define that transfer and its observable
 interaction with foreign execution; merely removing <code>Barrier</code> is insufficient.</p>
-<p>The adapter provides stateful, identity-preserving conversions
+<p>The adapter provides stateful conversions
 \(B,\sigma\vdash\bar v\Uparrow(\bar f,B’)\) and
 \(B,\sigma\vdash\bar f\Downarrow(\bar v,\sigma’,B’)\), or failure with the
 state reached before failure. Lists convert left-to-right. When the selected
 profile defines a scalar codec, admitted scalar payloads convert by that explicit
 agreement. Foreign null and Booleans retain Alien identity. Every native library
 object crosses as an Expat, regardless of its name or protocol. Other scalars
-follow <strong>S</strong>. Compatible identity
-round trips satisfy \(\Downarrow\Uparrow v=v\) and \(\Uparrow\Downarrow\phi=\phi\).
+follow <strong>S</strong>. For compatible by-reference crossings with valid lifetime evidence,
+identity round trips satisfy \(\Downarrow\Uparrow v=v\) and
+\(\Uparrow\Downarrow\phi=\phi\). These equations compare referent identities,
+not attachment receipts; receiving evidence may differ from sending evidence.
+By-value codec conversions instead satisfy their declared value relation and
+may normalize representations; they do not promise host object identity.
 These are boundary obligations, not privileged native service operations.</p>
 <p>Conversions and foreign actions also satisfy the
 <a href="foreign-objects.html#lifecycle-and-garbage-collection">lifetime agreement</a>.
@@ -1126,9 +1166,18 @@ root before sender protection ends. Callback exports attach to the enclosing NF
 invocation; independent host exports carry receipts. Completion closes only that
 invocation’s attachments after descendants and result conversion, including
 defined failure paths. Detachment and release are boundary bookkeeping, not
-additional ordinary native control tokens. These rules abstract the collector
-and foreign retention machinery; they do not formalize cooperative collection
-of cross-boundary cycles.</p>
+additional ordinary native control tokens. A protecting root here denotes the
+<a href="foreign-objects.html#memory-management-independence">live protection obligation</a>,
+realized by the participant’s collector root, retained reference or manual
+owner/lease. Borrowed lifetimes must cover admitted uses; unsupported mediated
+retention or transport fails before publication. Detachment permission alone
+cannot extend a borrow. Receipt closure preserves protection for already admitted
+uses through completion, including across representation-preserving relocation. Releasing
+one obligation leaves independent co-holds intact; it neither prescribes when
+storage is reclaimed nor implicitly closes the underlying resource. Resource
+shutdown follows its separately declared protocol. These rules require no common
+memory manager and do not formalize cooperative collection of cross-boundary
+cycles, a particular deallocator or arbitrary foreign cleanup.</p>
 <p>\[
 \frac{B,\sigma\vdash\bar v\Uparrow(\bar f,B’)}
 {\langle\mathrm{call}(\mathrm{foreignOp}(\phi,op),\bar v),\rho,\kappa\rangle_X
@@ -1156,19 +1205,20 @@ arrival of an answer from a foreign worker. Its completion rules are:</p>
 \longrightarrow\langle\mathrm{error}(\epsilon),\rho,\kappa\rangle_{X[B:=B’]}}.
 \end{gathered}
 \]</p>
-<p>For callback action <code>send(v,n,fs,ω′)</code>, allocate an empty
+<p>For an admitted callback action <code>send(v,n,fs,ω′)</code>, allocate an empty
 activation \(a\) with no parent, receiver or home:</p>
 <p>\[
-\begin{aligned}
-&amp;\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X\cr
-&amp;\quad\longrightarrow
-\langle\mathrm{callback}(v,n,\bar f),a,\mathrm{Barrier}(\omega’,\rho)::\kappa\rangle_{X’},\cr
-&amp;\frac{B,\sigma\vdash\bar f\Downarrow(\bar v,\sigma’,B’)}
+\begin{gathered}
+\frac{B\vdash\omega\leadsto(\mathrm{send}(v,n,\bar f,\omega’),B_1)}
+{\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
+\longrightarrow
+\langle\mathrm{callback}(v,n,\bar f),a,\mathrm{Barrier}(\omega’,\rho)::\kappa\rangle_{X’}},\cr
+\frac{B,\sigma\vdash\bar f\Downarrow(\bar v,\sigma’,B’)}
 {\langle\mathrm{callback}(v,n,\bar f),a,\kappa\rangle_X
 \longrightarrow\langle\mathrm{send}(\mathrm{recv}(v),n,\bar v,\mathrm{exact}),a,\kappa\rangle_{X[\sigma:=\sigma’,B:=B’]}}.
-\end{aligned}
+\end{gathered}
 \]</p>
-<p>Here \(X’\) includes the adapter step and fresh activation. Installing the
+<p>Here \(X’\) includes adapter state \(B_1\) and the fresh activation. Installing the
 barrier before import gives conversion failure the same failure path as the
 callback body. A previously handled failure does not prevent a new callback.</p>
 <p>\[

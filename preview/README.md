@@ -88,6 +88,9 @@ node scripts/render-reference.cjs /path/to/variohyve FULL_SOURCE_COMMIT VERSION 
 ```
 
 The renderer uses a fixed allowlist for release guides, changelogs and evidence.
+Releases that ship the station project also publish its pinned guide at
+`reference/world-first.html` and its native and JSON inputs under
+`reference/world-first/`. The guide lists individual files and offers a ZIP of the complete project, including its editor marker and original README.
 The evidence page exports selected exact theorem declarations and source hashes;
 it explicitly distinguishes statement inspection from independent proof replay. Tutorial links that point
 outside `learn/` to the packaging guides are translated into these public
@@ -104,9 +107,11 @@ release. This is a publication URL transformation, not a change to tagged source
 
 ## Release assets and evidence
 
-Starting with v0.3.2, publish both starter and packaging distributions. The
-`Starter slice` workflow produces one `variohyve-starter-<runner.os>` artifact per
-platform containing both ZIPs and the VSIX. Normally, extract these artifacts
+Starting with v0.3.2, publish both starter and packaging distributions. Build from the release tag. The
+`Starter slice` workflow checks strict release versions on tag runs. Its
+`variohyve-starter-<runner.os>` artifact contains the starter and packaging
+ZIPs. The VSIX is uploaded separately as `variohyve-extension-<runner.os>`.
+Use the tagged platform archives and the Linux extension artifact. Extract them
 without rebuilding or modifying their contents; renaming the outer download
 files is fine. Use this public naming convention:
 
@@ -118,7 +123,7 @@ files is fine. Use this public naming convention:
 | macOS tools | `variohyve-packaging-<version>-macos.zip` | `variohyve-starter-macOS` |
 | Linux tools | `variohyve-packaging-<version>-linux.zip` | `variohyve-starter-Linux` |
 | Windows tools | `variohyve-packaging-<version>-windows.zip` | `variohyve-starter-Windows` |
-| Universal extension | `vh-lsp-vscode-<extension-version>.vsix` | `variohyve-starter-Linux` |
+| Universal extension | `vh-lsp-vscode-<extension-version>.vsix` | `variohyve-extension-Linux` |
 
 The extension version is independent: preview v0.3.2 uses extension v0.4.0.
 Include `SHA256SUMS.txt` alongside the seven binaries. Use the actual byte counts
@@ -161,7 +166,13 @@ GitHub artifacts: quota recovery does not authorize deleting unrelated history.
 
 For a new release, the source tag, CI run head, packaged runtime and documentation must all resolve
 to the same source revision. Build the specification HTML/PDF from that revision
-and render the tutorial from its extracted starter. The current starter archive
+and render the tutorial from its extracted starter. Use the site publisher for the built book and its new dated PDF (Python with `pypdf`):
+
+```sh
+python3 scripts/publish-spec.py --source /path/to/tagged/source --commit FULL_SOURCE_COMMIT --version VERSION --pdf variohyve-spec-YYYY-MM-DD.pdf
+```
+
+It resolves HTML and PDF source links against the release revision and preserves historical PDFs. For an HTML-only build, omit `--pdf`. The current starter archive
 contains the whole `learn/` tree, including native `packages/`; its checker
 validates all marked excerpts and the original executable lessons. The separate
 packaging journey checks execute the new native package and custom-Alien flows.

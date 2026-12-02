@@ -69,7 +69,7 @@ they do not add global names or implicit imports to VarioHyve.
 
 ## Substitute an Alien without changing the application
 
-Follow [Bring your own Alien package](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.6.4/reference/custom-aliens.html#build-a-provider)
+Follow [Bring your own Alien package](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.7.1/reference/custom-aliens.html#build-a-provider)
 to compile the Java multiplier, package its separate dependency JAR and write
 `aliens/multiplier/alien.json` with their actual digests. That guide is also
 included as `CUSTOM-ALIENS.md` in the tools archive. The provider implements the
@@ -82,22 +82,26 @@ remain the same.
 
 <!-- example-file: projects/alien-project/World.vh -->
 ```vh
-{
+class World[files, importModule, loadAlien, provisions, nullValue, trueValue] {
+    reader = files;
+    importer = importModule;
+    absent = nullValue;
+    truth = trueValue;
     makeMultiplier = loadAlien("aliens/multiplier"); multiplier = makeMultiplier(3);
     application = importModule(files.resolve("Main.vh"), multiplier);
     makeConsole = loadAlien("aliens/console");
     console = makeConsole(provisions.input, provisions.output);
     pub run {
         let line = console.readLine;
-        null.equals(line).ifTrue(fun { console.printLine(application.answer.toString) },
+        absent.equals(line).ifTrue(fun { console.printLine(application.answer.toString) },
             fun { console.printLine(line.concat(": ").concat(application.answer.toString)) })
     }
     // Development dependencies are constructed only for this explicit entry.
     pub test {
-        let suiteKernel = importModule(files.resolve("lib/SuiteKernel.vh"));
-        let testing = importModule(files.resolve("lib/SUnit.vh"), suiteKernel);
-        let tests = importModule(files.resolve("Tests.vh"), application, testing);
-        let runner = importModule(files.resolve("SuiteReporter.vh"), console, true);
+        let suiteKernel = importer(reader.resolve("lib/SuiteKernel.vh"));
+        let testing = importer(reader.resolve("lib/SUnit.vh"), suiteKernel);
+        let tests = importer(reader.resolve("Tests.vh"), application, testing);
+        let runner = importer(reader.resolve("SuiteReporter.vh"), console, truth);
         runner.run(tests.tests)
     }
 }
@@ -123,12 +127,13 @@ class Package[sources, tools, importModule, output] {
         output.runtime("native/RuntimeIngredients.vh", runtimeSource);
         runtime.write;
         source("Main.vh");
+        source("Start.vh");
         source("World.vh");
         output.alien("aliens/starter-values", sources.alien("aliens/starter-values"));
         output.alien("aliens/console", sources.alien("aliens/console"));
         output.alien("aliens/multiplier", sources.alien("aliens/multiplier"));
         output.startup("aliens/starter-values", "host-values", "stdio", "discard");
-        output.launch("World.vh", "run");
+        output.launch("Start.vh", "run");
         output.finish()
     }
 }

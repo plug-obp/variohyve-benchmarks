@@ -1,7 +1,7 @@
 # Runnable lesson files
 
-Run programs with `vh run file.vh`; run `tests/lessons.vh` with
-`vh test tests/lessons.vh`. See [the installation lesson](../01-install.md)
+Run programs with `variohyve-java-cli starter run file.vh`; run `tests/lessons.vh` with
+`variohyve-java-cli starter test tests/lessons.vh`. See [the installation lesson](../01-install.md)
 for commands from the starter's `learn` folder.
 
 `intentional-failures/` is separate from the passing tests. Its assertion and
@@ -21,15 +21,15 @@ Examples that read input expect the supplied fixture or a typed line. To see
 the exact output without terminal echo, redirect input, for example:
 
 ```sh
-../bin/vh run examples/greeting.vh < examples/fixtures/greeting.in
+../bin/variohyve-java-cli starter run examples/greeting.vh < examples/fixtures/greeting.in
 ```
 
 That command assumes the current directory is `learn`, as in the lessons.
 
 The [starter practice path](../README.md#build-useful-programs) adds
 `receipt.vh`, `stock-list.vh`, `stock-report.vh` and `stock-format.vh`. Run each
-with `vh run`. After the review desk in `federation.vh`, run
-`../bin/vh test examples/tests/review-desk.vh` from `learn` to check its collaborators.
+with `variohyve-java-cli starter run`. After the review desk in `federation.vh`, run
+`../bin/variohyve-java-cli starter test examples/tests/review-desk.vh` from `learn` to check its collaborators.
 
 ## Course files and contributor checks
 

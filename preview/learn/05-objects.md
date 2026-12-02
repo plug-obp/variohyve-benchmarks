@@ -3,7 +3,7 @@
 Run [counter.vh](examples/counter.vh):
 
 ```sh
-../bin/vh run examples/counter.vh
+../bin/variohyve-java-cli starter run examples/counter.vh
 ```
 
 ```text

@@ -60,13 +60,13 @@ class Program[kernel] {
 From the starter's `learn` directory:
 
 ```sh
-../bin/vh run examples/federation.vh
+../bin/variohyve-java-cli starter run examples/federation.vh
 ```
 
 On Windows PowerShell:
 
 ```powershell
-..\bin\vh.bat run examples\federation.vh
+..\bin\variohyve-java-cli.bat starter run examples\federation.vh
 ```
 
 Or open the file in VS Code and choose **VarioHyve: Run File**.

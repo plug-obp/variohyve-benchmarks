@@ -9,8 +9,11 @@ const references = {
   'CHANGELOG.md': 'changelog.html',
   'vh-lsp-vscode/CHANGELOG.md': 'extension-changelog.html',
   'vh-packaging/GETTING-STARTED.md': 'getting-started.html',
-  'vh-packaging/CUSTOM-ALIENS.md': 'custom-aliens.html'
+  'vh-packaging/CUSTOM-ALIENS.md': 'custom-aliens.html',
+  'examples/world-first/README.md': 'world-first.html'
 };
+const worldProject = 'examples/world-first/';
+const worldInput = /^(?:[\w.-]+\.(?:vh|json)|\.variohyve-project)$/;
 
 function assignHeadingIds(tokens) {
   // Use rendered inline text, so emphasis and link destinations do not enter IDs.
@@ -39,6 +42,9 @@ function referenceTarget(href, version, commit, sourceFile = 'docs/conformance.m
   const pathname = decodeURIComponent(hash < 0 ? href : href.slice(0, hash));
   const source = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile), pathname));
   if (references[source]) return { href: references[source] + suffix, privateSource: false };
+  if (source.startsWith(worldProject) && worldInput.test(source.slice(worldProject.length))) {
+    return { href: 'world-first/' + source.slice(worldProject.length) + suffix, privateSource: false };
+  }
   if (source.startsWith('docs/spec/src/')) {
     const chapter = source.slice('docs/spec/src/'.length);
     return { href: '/variohyve-benchmarks/spec/' + (chapter === 'SUMMARY.md' ? 'index.html' : chapter.replace(/\.md$/, '.html')) + suffix, privateSource: false };
@@ -58,8 +64,29 @@ function render(sourceRepository, commit, version, destination, markdownModule) 
   const hljs = require(path.join(sourceRepository, 'docs/spec/theme/highlight.js'));
   const sharedHighlight = require(path.join(sourceRepository, 'docs/spec/highlighting/render.cjs'));
   fs.mkdirSync(destination, { recursive: true });
+  const show = file => execFileSync('git', ['-C',sourceRepository,'show',`${commit}:${file}`],{encoding:'utf8'});
+  const worldFiles = execFileSync('git', ['-C', sourceRepository, 'ls-tree', '-r', '--name-only',
+    commit, '--', worldProject], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const projectFiles = worldFiles.filter(file => file === worldProject + 'README.md'
+    || worldInput.test(file.slice(worldProject.length)));
+  let projectDownloads = '';
+  if (projectFiles.length) {
+    const folder = path.join(destination, 'world-first');
+    fs.mkdirSync(folder, { recursive: true });
+    const links = [];
+    for (const file of projectFiles) {
+      const name = file.slice(worldProject.length);
+      fs.writeFileSync(path.join(folder, name), show(file));
+      links.push(`<li><a href="world-first/${encodeURIComponent(name)}">${name}</a></li>`);
+    }
+    const zip = 'world-first-' + version + '.zip';
+    execFileSync('git', ['-C', sourceRepository, 'archive', '--format=zip',
+      '--output=' + path.resolve(destination, zip), commit, '--', ...projectFiles]);
+    projectDownloads = `<h2 id="project-files">Project files</h2><p><a class="button" download href="${zip}">Download the complete station project (ZIP)</a></p><ul>${links.join('')}</ul>`;
+  }
   for (const [sourceFile, output] of Object.entries(references)) {
-    const markdown = execFileSync('git', ['-C', sourceRepository, 'show', `${commit}:${sourceFile}`], { encoding: 'utf8' });
+    if (sourceFile === worldProject + 'README.md' && !worldFiles.includes(sourceFile)) continue;
+    const markdown = show(sourceFile);
     const md = new MarkdownIt({
       html: false, linkify: false,
       highlight(code, language) {
@@ -83,7 +110,7 @@ function render(sourceRepository, commit, version, destination, markdownModule) 
     fs.writeFileSync(path.join(destination, output), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · VarioHyve v${version}</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css"></head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V${version}</p><p>This public reference is rendered from the v${version} source commit <code>${commit}</code>. Code, test and design-note links point to that exact revision in the private source repository and require repository access. Specification, tutorial and packaging-guide links are public.</p>${md.render(markdown)}${output === 'evidence.html' ? '<h2 id=theorem-statements>Selected theorem statements</h2><p><a href=theorem-statements.json download>Download exact declarations, premises and source hashes</a>. The file identifies its source revision and toolchain. It is statement evidence, not a replayable proof bundle.</p><p><a href=../manifest.json>Release validation, commands and artifact hashes</a></p>' : ''}</main>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V${version}</p><p>This public reference is rendered from the v${version} source commit <code>${commit}</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p>${md.render(markdown)}${output === 'world-first.html' ? projectDownloads : ''}${output === 'evidence.html' ? '<h2 id=theorem-statements>Selected theorem statements</h2><p><a href=theorem-statements.json download>Download exact declarations, premises and source hashes</a>. The file identifies its source revision and toolchain. It is statement evidence, not a replayable proof bundle.</p><p><a href=../manifest.json>Release validation, commands and artifact hashes</a></p>' : ''}</main>
 <footer class="wrap"><p>Supplemental reference · VarioHyve v${version}</p><a href="${sourceUrl}" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
 `);
   }
@@ -92,7 +119,6 @@ function render(sourceRepository, commit, version, destination, markdownModule) 
     'vh-lean/semantics/VarioHyve/Semantics/Refinement/SourceAdequacy.lean',
     'vh-lean/semantics/VarioHyve/Semantics/Refinement/LanguageImmutable.lean'
   ];
-  const show = file => execFileSync('git', ['-C',sourceRepository,'show',`${commit}:${file}`],{encoding:'utf8'});
   const evidence = {source_commit:commit, release:version,
     lean_toolchain:show('vh-lean/lean-toolchain').trim(),
     scope:'Selected exact declarations and premises; definitions and proof dependencies are required for independent replay.',

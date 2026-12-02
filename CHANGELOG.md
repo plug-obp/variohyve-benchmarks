@@ -3,6 +3,34 @@
 User-visible changes to the public VarioHyve preview. Preview versions may change
 the Java embedding API. Java 23 is required and is not bundled.
 
+## 0.7.1 — 2026-12-02
+
+- Use one Java launcher, `variohyve-java-cli`, in the starter, packaging tools
+  and VS Code extension. From the starter's `learn/` directory, run
+  `../bin/variohyve-java-cli starter run examples/hello.vh`.
+- Run the same client in an application world and a test world. The bundled
+  `examples/world-first/` project includes both saved launches and a JSON
+  document with a project-defined interpretation. Select each world in VS Code
+  and inspect its entry while editing the client.
+- Pass capabilities explicitly to a module or factory at construction, then
+  select an action and its arguments. Use `package --world` and `launch --world`
+  to move a saved world with its pinned files and apply the destination's grants.
+- The Windows launcher checks the JDK selected by `JAVA_HOME` when the installation path contains spaces.
+- The separately maintained Lean CLI supports the same native world workflow.
+  The public archives and extension ship the Java implementation.
+
+## 0.6.4 — 2026-11-17
+
+- Give Learn VarioHyve a consecutive beginner path: lessons 1–6 establish the
+  basics; lessons 7–12 build useful programs and test collaborating objects.
+  Java integration and packaging follow as optional lessons 13–16.
+- Add complete receipt, stock-list, reorder-report, reusable-block and component
+  testing lessons, with downloadable examples, expected output and small exercises.
+- Simplify the course index and move advanced setter and collection-lifetime
+  details into the reference. Check both learning paths and all 22 executable cases.
+- Bundle the consolidated course and matching public help with the starter,
+  packaging tools and VS Code extension 0.6.4.
+
 ## 0.6.3 — 2026-11-07
 
 - Generate the starter quick-start download link from release metadata.

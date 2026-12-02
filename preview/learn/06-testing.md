@@ -3,7 +3,7 @@
 Open [tests/lessons.vh](examples/tests/lessons.vh), then run:
 
 ```sh
-../bin/vh test examples/tests/lessons.vh
+../bin/variohyve-java-cli starter test examples/tests/lessons.vh
 ```
 
 <!-- example: tests/lessons.vh -->
@@ -80,7 +80,7 @@ useful in a build script.
 To practice, run the deliberately incorrect example:
 
 ```sh
-../bin/vh test examples/intentional-failures/assertion.vh
+../bin/variohyve-java-cli starter test examples/intentional-failures/assertion.vh
 ```
 
 <!-- example: intentional-failures/assertion.vh -->
@@ -109,7 +109,7 @@ The [original report](examples/fixtures/assertion.out) makes the comparison easy
 
 The separate [runtime-error example](examples/intentional-failures/runtime-error.vh)
 contains a hole, `?`, as unfinished code. Run it with
-`../bin/vh test examples/intentional-failures/runtime-error.vh` to see one error
+`../bin/variohyve-java-cli starter test examples/intentional-failures/runtime-error.vh` to see one error
 and a later passing case. The checker validates its failure kind and reason too.
 
 <!-- example: intentional-failures/runtime-error.vh -->

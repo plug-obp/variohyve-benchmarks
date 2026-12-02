@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Run a project as a world · VarioHyve v0.7.1</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<link data-version-navigation rel="stylesheet" href="../../../versions.css">
+<script data-version-navigation src="../../../versions.js" defer></script>
+</head>
+<body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.7.1" data-page="reference/world-first.html"><span>Preview v0.7.1</span> · <a href="../../../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.7.1</p><p>This public reference is rendered from the v0.7.1 source commit <code>7cf68fb480bc48fb8513a595060a63fe49dffbf9</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="run-a-project-as-a-world">Run a project as a world</h1>
+<p>This project has one client, an application world, and a test world. Put the
+Java distribution's <code>bin</code> directory on your path and run these commands from
+the project directory (or pass absolute paths to the launch files). If you
+have the Lean CLI installed separately, you can also run every example here
+by using <code>variohyve-lean-cli</code> with the same arguments.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli run --launch Application.world.json
+variohyve-java-cli run --launch Tests.world.json
+variohyve-java-cli run --launch Station.world.json
+</code></pre>
+
+<p>The results are <code>&quot;Station ready&quot;</code>, <code>&quot;PASS&quot;</code>, and <code>42</code>. Each process resolves
+source paths relative to the saved file. The Java tools distribution includes
+this directory under <code>examples/world-first</code>.</p>
+<h2 id="choose-a-source-form">Choose a source form</h2>
+<p>Use a named module for a maintained world. <a href="world-first/Application.vh">Application.vh</a>
+starts with <code>class Application[files, importModule]</code>. The header tells a reader
+which capabilities the application receives. Its initializer uses both to
+construct the client, and its <code>run</code> method uses the resulting private slot.
+The test world and JSON model declare their own inputs in the same way.</p>
+<p>For a short anonymous factory, <a href="world-first/Probe.vh">Probe.vh</a> spells out
+<code>fun(reading) { { pub sample { reading } } }</code>. The fixture invokes the
+function once and then sends the requested action to the object it returns.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli run Probe.vh --reading=json:42 --send sample
+</code></pre>
+
+<p>This prints <code>42</code>. For a scratch version, save just
+<code>{ pub sample { reading } }</code> as <code>Scratch.vh</code>. On either host, <code>--show-entry</code>
+displays the implicit function the fixture supplies around the literal.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli run --show-entry Scratch.vh --reading=json:42
+</code></pre>
+
+<p>The preview shows <code>fun(reading)</code> surrounding the object. The object owns
+its normal receiver and methods. Removing <code>--show-entry</code> and adding
+<code>--send sample</code> runs the example.</p>
+<h2 id="keep-editing-the-client">Keep editing the client</h2>
+<p>In a trusted VS Code workspace, use <strong>Select Run World</strong> to choose
+<a href="world-first/Application.world.json">Application.world.json</a> and <strong>Select Test World</strong> to
+choose <a href="world-first/Tests.world.json">Tests.world.json</a>. Open <a href="world-first/Client.vh">Client.vh</a>.
+With the client still active, choose <strong>Show Run World Entry</strong> to see
+<code>class Application[files, importModule]</code>, then <strong>Show Test World Entry</strong> to
+see the test world's constructor. Each command uses the host selected by
+<code>vh.worldPlatform</code> and reads the saved world. Neither executes the action.
+<strong>Run World</strong> and <strong>Test World</strong> use those same selections when you want to
+execute them.</p>
+<p>The client sends one notification. <a href="world-first/ExpectReady.vh">ExpectReady.vh</a> checks
+that interaction by supplying an object that accepts <code>ready/0</code>. For a failing
+test, change <code>to.ready</code> in the client to <code>to.offline</code>, save, and choose
+<strong>Test World</strong>. On Java the diagnostic identifies the unexpected send in the
+executed revision of the client. Restore <code>to.ready</code> to make the assertion pass.</p>
+<p>Try changing these bindings in the test launch independently. The test world
+uses its explicitly supplied file reader and importer to construct the
+selected modules and passes the report object to the framework.</p>
+<table>
+<thead>
+<tr>
+<th>Framework source</th>
+<th>Output source</th>
+<th>Result for the original client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExpectReady.vh</code></td>
+<td><code>TextReport.vh</code></td>
+<td><code>&quot;PASS&quot;</code></td>
+</tr>
+<tr>
+<td><code>ExpectReady.vh</code></td>
+<td><code>CodeReport.vh</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>RecordEvent.vh</code></td>
+<td><code>TextReport.vh</code></td>
+<td><code>&quot;Event recorded&quot;</code></td>
+</tr>
+<tr>
+<td><code>RecordEvent.vh</code></td>
+<td><code>CodeReport.vh</code></td>
+<td><code>2</code></td>
+</tr>
+</tbody>
+</table>
+<p>The recording framework accepts either notification. An integer result of
+<code>1</code> is an ordinary successful return. The launcher assigns no test meaning
+to the selector, result, or filename.</p>
+<h2 id="give-a-document-a-project-interpretation">Give a document a project interpretation</h2>
+<p><a href="world-first/Station.world.json">Station.world.json</a> registers two ways to open
+<a href="world-first/station.json">station.json</a>. Its default entry constructs <a href="world-first/Pump.vh">Pump.vh</a>,
+whose header is <code>class Pump[document]</code>, and sends <code>validate/0</code> to the resulting model. That
+method returns the first pump's capacity as a signed 64-bit integer.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli run --json-entry data --json-entry project/pump=Pump.vh --<span class="hljs-built_in">source</span>-entry=data station.json --send kind
+variohyve-java-cli run --json-entry data --json-entry project/pump=Pump.vh --<span class="hljs-built_in">source</span>-entry=project/pump station.json --send station
+</code></pre>
+
+<p>These commands print <code>&quot;object&quot;</code> and <code>&quot;North&quot;</code>. Remove the explicit source
+entry from either command to see both candidate names. Automatic selection
+requires a single match or a configured default. A registered model receives
+only <code>document</code> and its explicitly supplied construction arguments.</p>
+<h2 id="relocate-a-saved-world">Relocate a saved world</h2>
+<p>From this project directory, package into two new destinations. Use a matching
+host CLI at the destination. These commands work with either platform name.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli package --world Station.world.json ../station-delivery
+variohyve-java-cli launch --world ../station-delivery --default-json-entry data
+variohyve-java-cli package --world Application.world.json ../app-delivery --include Client.vh
+variohyve-java-cli launch --world ../app-delivery --grant files --grant importModule
+</code></pre>
+
+<p>The first launch returns <code>42</code>. The deployment pins the pump recipe selected
+when the station was packaged. The second returns <code>&quot;Station ready&quot;</code>.
+<code>--include Client.vh</code> puts the imported module in the inventory. The two
+destination grants let the application read that module and construct it.
+Move either deployment to another directory and repeat its launch with the
+new path. No command requires the producing project after publication.</p>
+<h2 id="project-files">Project files</h2><p><a class="button" download href="world-first-0.7.1.zip">Download the complete station project (ZIP)</a></p><ul><li><a href="world-first/.variohyve-project">.variohyve-project</a></li><li><a href="world-first/Application.vh">Application.vh</a></li><li><a href="world-first/Application.world.json">Application.world.json</a></li><li><a href="world-first/Client.vh">Client.vh</a></li><li><a href="world-first/CodeReport.vh">CodeReport.vh</a></li><li><a href="world-first/ExpectReady.vh">ExpectReady.vh</a></li><li><a href="world-first/Probe.vh">Probe.vh</a></li><li><a href="world-first/Pump.vh">Pump.vh</a></li><li><a href="world-first/README.md">README.md</a></li><li><a href="world-first/RecordEvent.vh">RecordEvent.vh</a></li><li><a href="world-first/Station.world.json">Station.world.json</a></li><li><a href="world-first/Tests.vh">Tests.vh</a></li><li><a href="world-first/Tests.world.json">Tests.world.json</a></li><li><a href="world-first/TextReport.vh">TextReport.vh</a></li><li><a href="world-first/station.json">station.json</a></li></ul></main>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.7.1</p><a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/examples/world-first/README.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

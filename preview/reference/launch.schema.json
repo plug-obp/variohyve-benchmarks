@@ -28,13 +28,11 @@
     "selector": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 256,
       "pattern": "\\S",
       "description": "Public selector sent to the realized native world."
     },
     "arguments": {
       "type": "array",
-      "maxItems": 32,
       "items": {
         "type": [
           "string",
@@ -62,7 +60,7 @@
         "profile": {
           "enum": [
             "host-values",
-            "host-values"
+            "codec-values"
           ]
         },
         "provisioning": {
@@ -90,13 +88,11 @@
         "selector": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 256,
           "pattern": "\\S",
           "description": "Public selector sent to the realized native world."
         },
         "arguments": {
           "type": "array",
-          "maxItems": 32,
           "items": {
             "type": [
               "string",
@@ -124,7 +120,6 @@
         "selector": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 256,
           "pattern": "\\S",
           "description": "Public selector sent to the realized native world."
         }
@@ -138,15 +133,19 @@
     "execution": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "maxSteps"
-      ],
+      "minProperties": 1,
       "properties": {
         "maxSteps": {
-          "type": "integer",
+          "type": ["integer", "null"],
           "minimum": 1,
           "maximum": 9007199254740991,
-          "description": "Budget per independent VM entry; nested imports and callbacks share the remaining budget. Default: 100000."
+          "description": "Optional budget per independent VM entry; nested imports and callbacks share the remaining budget. Omitted or null means unlimited."
+        },
+        "maxCallbackDepth": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 2147483647,
+          "description": "Optional synchronous callback nesting limit. Omitted or null means no policy limit; host stack capacity still applies."
         }
       }
     }

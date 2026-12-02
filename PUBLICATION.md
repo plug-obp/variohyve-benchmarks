@@ -1,3 +1,27 @@
+# World-first public preview — 0.7.1
+
+Source tag `v0.7.1` pins `7cf68fb480bc48fb8513a595060a63fe49dffbf9`
+on `main`. The Java starter, packaging tools and VS Code extension use the
+same `variohyve-java-cli` launcher. [Lesson 15](preview/versions/0.7.1/learn/15-worlds.html)
+runs the same client in an application world and a test world. The
+[station project](preview/versions/0.7.1/reference/world-first.html) includes
+the versioned sources, launch files, JSON example and relocation commands.
+
+The [release manifest](preview/versions/0.7.1/manifest.json) records per-platform
+artifact hashes, toolchains and CI results. The release uses the two ZIPs built
+on each respective runner and the universal VSIX from the Linux extension
+artifact. The published Linux VSIX also passed its installed-editor smoke test on
+macOS 26.6 arm64 with VS Code 1.148.0. Windows launcher checks caught a batch preflight failure during
+release preparation. The corrected launcher preserves Windows line endings throughout the
+JDK preflight. Version 0.7.0 remained a source tag.
+
+The [specification PDF](spec/variohyve-spec-2026-12-02.pdf) and mdBook were
+built from the tagged source. All 152 PDF pages were rendered for review.
+The public edition resolves 105 PDF links to versioned references or the
+pinned source. The HTML book links the station example to the public project.
+
+---
+
 # Learn course consolidation — 0.6.4
 
 The 17 November 2026 release gives Learn VarioHyve consecutive numbering and a

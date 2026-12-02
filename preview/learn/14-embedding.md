@@ -83,12 +83,12 @@ From the starter's `learn` directory:
 
 ```sh
 mkdir -p out
-javac -cp '../lib/*' -d out examples/java/Embed.java
-java -cp 'out:../lib/*' Embed examples/java/calculator.vh
+javac -cp '../tools/starter/lib/*' -d out examples/java/Embed.java
+java -cp 'out:../tools/starter/lib/*' Embed examples/java/calculator.vh
 ```
 
 On Windows PowerShell, create `out` with `New-Item -ItemType Directory -Force out`
-and use `"out;../lib/*"` for the Java classpath.
+and use `"out;../tools/starter/lib/*"` for the Java classpath.
 
 ```text
 twice(21) = 42
@@ -102,8 +102,9 @@ the diagnostic also records the source location from the snapshot we supplied.
 Use those fields to handle failures, rather than comparing error messages.
 
 The `100_000` argument bounds module construction. Subsequent `ExpatReceipt.send`
-calls use the runtime's default entry budget; that construction argument does
-not configure every later call.
+calls use the runtime's entry policy (unlimited by default); that construction
+argument does not configure every later call. An explicit `ExecutionPolicy`
+selects optional limits when the runtime is created.
 
 You have now written programs, made objects, checked their behavior and connected
 both sides of the Java boundary. Try adding a second operation to the calculator,

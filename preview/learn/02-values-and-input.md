@@ -3,7 +3,7 @@
 Open [greeting.vh](examples/greeting.vh), then run it from the `learn` folder:
 
 ```sh
-../bin/vh run examples/greeting.vh
+../bin/variohyve-java-cli starter run examples/greeting.vh
 ```
 
 Type `Ada` and press Enter. The program prints:

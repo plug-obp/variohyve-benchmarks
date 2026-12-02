@@ -3,7 +3,7 @@
 Run [table.vh](examples/table.vh):
 
 ```sh
-../bin/vh run examples/table.vh
+../bin/variohyve-java-cli starter run examples/table.vh
 ```
 
 ```text
@@ -36,7 +36,7 @@ without an index, use `3.timesRepeat(fun { ... })`.
 Run [average.vh](examples/average.vh) to collect several scores:
 
 ```sh
-../bin/vh run examples/average.vh
+../bin/variohyve-java-cli starter run examples/average.vh
 ```
 
 ```text
@@ -77,7 +77,7 @@ start at zero, and `size` is the number of elements.
 Finally run [word-count.vh](examples/word-count.vh):
 
 ```sh
-../bin/vh run examples/word-count.vh
+../bin/variohyve-java-cli starter run examples/word-count.vh
 ```
 
 ```text

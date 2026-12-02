@@ -14,10 +14,10 @@ Save [stock-format.vh](examples/stock-format.vh) in `examples`, then run it
 from the starter's `learn` directory:
 
 ```sh
-../bin/vh run examples/stock-format.vh
+../bin/variohyve-java-cli starter run examples/stock-format.vh
 ```
 
-On Windows PowerShell, use `..\bin\vh.bat run examples\stock-format.vh`.
+On Windows PowerShell, use `..\bin\variohyve-java-cli.bat starter run examples\stock-format.vh`.
 You can also open the file in VS Code and choose **VarioHyve: Run File**.
 
 ```text

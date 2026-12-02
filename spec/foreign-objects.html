@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-75c83f8c.js";
+            window.path_to_searchindex_js = "searchindex-392139bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-11-07.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.6.4. Source <code>a5373379d438</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.7.1. Source <code>7cf68fb480bc</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="foreign-semantic-values-and-the-alienexpat-boundary"><a class="header" href="#foreign-semantic-values-and-the-alienexpat-boundary">Foreign Semantic Values and the Alien/Expat Boundary</a></h1>
 <p><a id="design-principles"></a></p>
 <p>Foreign systems retain their semantics and execution mechanisms. An <strong>Alien</strong>
@@ -318,21 +318,11 @@ further callbacks and return normally, or propagate a failure. The outer NF send
 observes the foreign operation’s completion, subject to normal result conversion
 and execution limits. A propagated diagnostic preserves its kind; a later foreign
 failure is reported as that failure, not replaced by an earlier handled one.</p>
-<p>The Java diagnostic also carries detached best-effort crossing evidence:
-direction (native to foreign, foreign to native, or host entry), phase, selector
-and arity, optional source site, and invocation progress. It distinguishes
-admission, selection, argument conversion, execution/callback and result
-conversion. Not dispatched describes this invocation only, not earlier argument
-effects. Completed records a normal invocation return even when result conversion
-then fails. A thrown foreign failure conservatively records completion unknown;
-these fields do not promise rollback, cancellation or safe retry.</p>
-<p>The original failure kind, reason, source and semantic trace survive propagation.
-Each actually crossed boundary adds its own evidence, innermost first. Reusing
-the same crossing during propagation does not duplicate it; recursive calls with
-the same selector remain distinct. Crossing evidence uses the configured trace
-limit (five by default, or all), independently of semantic and private physical
-frames, and reports truncation. Handling a callback failure adds no evidence to
-later independent outcomes.</p>
+<p>Diagnostics preserve the original failure kind, reason and available source
+evidence through propagation. Handling a callback failure does not attach that
+failure to later independent outcomes. The Java adapter’s detached crossing
+records, progress observations and bounded traces are described under
+<a href="interpreter-design.html#runtime-diagnostics">runtime diagnostics</a>.</p>
 <p>Selector absence remains a lookup result until lookup has finally failed; a
 foreign callable eligibility probe must not become fatal merely to produce a
 diagnostic. Explicit adapter rejection can carry <code>FOREIGN_REJECTION</code>; arbitrary
@@ -347,24 +337,11 @@ resource diagnostic; they offer no foreign continuation transfer. This differs
 from <a href="formal-core.html#execution-budgets-and-resumption">native session budget suspension</a>,
 which retains its continuation for explicit resume. Neither mechanism introduces
 source-level resumable conditions or revives an aborted callback. See the
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
-<h4 id="java-host-exit-limits"><a class="header" href="#java-host-exit-limits">Java host exit limits</a></h4>
-<p>The adapter preserves a supplied <code>BoundaryException</code> and its defined kind. It
-translates other <code>RuntimeException</code>s thrown by <code>ForeignObject.resolve</code> into
-<code>FOREIGN_FAILURE</code> with a resolution reason. Effect-free lifetime metadata
-selection uses the same failure category and selection evidence, before argument
-conversion or invocation. Host scalar protocol resolution
-remains outside that translation catch. Before invocation, argument export
-annotates defined boundary failures without broadening its catch to other host
-failures. The existing invocation catch translates <code>Exception</code> from suspension,
-the selected operation, resumption and result import into <code>FOREIGN_FAILURE</code>;
-defined conversion/ownership/policy exceptions retain their original kind.
-Phase/progress evidence locates the translated failure without retaining its
-host exception object or cause.</p>
-<p>JVM <code>Error</code> and native backend invariant failures outside these existing catches
-are not translated into ordinary language failures. No additional host-loss,
-cleanup or recovery contract is introduced here; abnormal host exit handling
-beyond today’s adapter remains deferred.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
+<p><a id="java-host-exit-limits"></a></p>
+<p>The boundary contract does not turn arbitrary host termination into a language
+failure. The Java adapter’s precise translation and cleanup scope is documented
+under <a href="interpreter-design.html#java-host-exit-limits">Java host exit limits</a>.</p>
 <h3 id="non-local-returns-across-the-boundary"><a class="header" href="#non-local-returns-across-the-boundary">Non-local Returns Across the Boundary</a></h3>
 <p>The boundary is the agreement between native and foreign participants. That
 agreement owns whether a non-local return may cross a foreign invocation and how
@@ -383,7 +360,7 @@ transfer. Such support does not change the lexical target of <code>^</code>, rev
 retired home, or bypass initializer phase restrictions. Crossing support and
 its transfer protocol are deferred; the default barrier must not be disabled
 without implementing a supporting agreement. See the
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
 <p><a id="execution-authority"></a></p>
 <h3 id="control-tokens-and-execution-agreements"><a class="header" href="#control-tokens-and-execution-agreements">Control Tokens and Execution Agreements</a></h3>
 <p>Ordinary native transitions require execution authority under an explicit
@@ -409,6 +386,14 @@ authority nor a snapshot of the mutable runtime. A resumable budgeted session
 retains an exclusive reservation for its pending entry across observations;
 unrelated entries cannot run until completion or explicit cancellation. The
 reservation permits coordinated representation maintenance such as GC.</p>
+<p>The native control token does not control an entire foreign runtime. Foreign
+worlds may continue their own computation and receive outside inputs while the
+native owner is idle or has no interaction with them. Holding native execution
+authority for a foreign invocation governs its native control transfers; it does
+not suspend unrelated foreign activity or grant that activity permission to
+advance native continuations. A foreign world’s independently changed state may
+affect a later capability invocation. An observation that omits such activity
+must still account for its relevant effects and possible future outcomes.</p>
 <p>This is an execution discipline, not exclusive physical access to all runtime
 memory. It permits three distinct forms of activity:</p>
 <div class="table-wrapper">
@@ -488,17 +473,24 @@ an admitted descendant may never finish, and foreign dependencies may deadlock.
 Independent-entry scheduling, detached asynchronous native tasks and parallel
 native execution remain outside this contract. Execution limits belong to
 <a href="./interpreter-design.html#java-boundary">the implementation policy</a>.</p>
-<h3 id="lifecycle-and-garbage-collection"><a class="header" href="#lifecycle-and-garbage-collection">Lifecycle and Garbage Collection</a></h3>
+<p><a id="lifecycle-and-garbage-collection"></a></p>
+<h3 id="lifecycle-memory-and-resource-management"><a class="header" href="#lifecycle-memory-and-resource-management">Lifecycle, Memory and Resource Management</a></h3>
 <p>The boundary registers <strong>shared retention obligations</strong>, independently of
 execution authority, mutation permission and resource validity. Several holders
 may retain the same referent. A holder releases its own obligation; it neither
 releases another holder’s claim nor closes a shared resource. Public raw
-addresses are not a substitute for a lifetime contract.</p>
+addresses are not a substitute for a lifetime contract. The agreement applies to
+tracing garbage collection, reference counting and manual memory management,
+including interactions between different policies. Their protection and release
+obligations are specified under <a href="#memory-management-independence">memory-management independence</a>;
+cooperative cycle collection is an optional extension.</p>
 <h4 id="invocation-attachment"><a class="header" href="#invocation-attachment">Invocation attachment</a></h4>
 <p>Expats exported as NF arguments are attached to that particular
 invocation by default. The attachment starts before exposure to foreign code
 and protects their native graphs until result conversion and all admitted
-descendants finish. Callback entry and return transfer the conceptual control
+descendants finish, unless the holder releases a particular attachment earlier.
+Early release ends only that obligation: other holders and already admitted
+uses retain their own protection. Callback entry and return transfer the conceptual control
 token but do not end the enclosing invocation’s attachments. Nested NF
 invocations register their own attachments independently. A live ancestor’s
 attachment also protects use and transport within its descendant interaction
@@ -530,6 +522,11 @@ does not replace runtime checks under this agreement.</p>
 outlive the callback but need a separate declared callback-result permission and
 explicit detachment to outlive that invocation. Permission to detach a parent
 argument does not authorize detaching every object returned by its accessors.
+A discarded result need not remain rooted merely because the invocation is
+still active. An adapter may discharge its attachment when the participant’s
+memory policy establishes that no usable reference remains for that obligation;
+it must preserve all other obligations and admitted uses. Tracing-host reachability
+is one realization of this existing early-release rule, not a new retention right.
 An independent host native result, including module construction, has no enclosing
 invocation: by-reference export delivers a host retention receipt. Public opaque
 boundary references likewise carry an explicit releasable hold. By-value codec
@@ -564,10 +561,61 @@ own attachments. A failed callback does not close its enclosing invocation, and
 an outer failure does not revoke detached receipts already published by foreign
 code. Such retention is an effect, not a transaction to roll back. Broader host
 termination remains subject to the <a href="#java-host-exit-limits">host exit limits</a>.</p>
+<h4 id="memory-management-independence"><a class="header" href="#memory-management-independence">Memory-management independence</a></h4>
+<p>The boundary must admit foreign domains managed by tracing garbage collection,
+reference counting or manual allocation, including mixtures of these policies.
+Its contract is stated in terms of identity, valid use evidence and retention
+obligations, not a shared heap representation or a required foreign collector.
+Each adapter declares how a live obligation protects its referent and how that
+protection ends. All policies must preserve independent co-holds, admitted uses
+after receipt closure, and receiving protection before sender release.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Participant policy</th><th>Protection for a live boundary obligation</th><th>Effect of releasing that obligation</th></tr>
+</thead>
+<tbody>
+<tr><td>Tracing garbage collection</td><td>A strong root or equivalent protection recognized by the participant’s collector.</td><td>Removes this protection; reclamation still depends on reachability and collection.</td></tr>
+<tr><td>Reference counting</td><td>A retained reference accounted for by the participant’s retain/release protocol.</td><td>Discharges this retained reference; other owners, co-holds and admitted uses continue to protect the allocation. Counts alone do not establish that a cross-boundary cycle is unreachable.</td></tr>
+<tr><td>Manual allocation, ownership or regions</td><td>An owner, lease or scoped borrow whose contract prevents deallocation throughout protected use.</td><td>Ends this lease or borrow; freeing or ending the region remains the owner’s operation and must respect all remaining protection.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The obligations concern crossings and admitted uses, not every local alias. A
+participant may implement several policies, but must identify which protection
+contract applies to each exported referent. No policy may invalidate a protected
+referent or admitted use; relocation must preserve the agreed identities and
+references.</p>
+<p>A borrowed pointer or region may cross only under a declared validity interval
+that covers all admitted uses. If its owner cannot extend that interval, the
+boundary must reject mediated retention or use beyond it, or use an explicitly
+declared copying conversion. Detachment permission does not extend a borrow:
+registration must also acquire the protection needed for the independent hold.
+Merely recording a receipt cannot make storage live. Physical
+addresses reused for new allocations must not make stale evidence valid for the
+new referent; identity includes the domain’s required provenance or generation.
+These conditions apply in both directions. They do not make unmediated foreign
+memory access safe or turn allocation retention into resource validity.</p>
+<p>No participant must adopt another participant’s memory-management algorithm.
+Releasing a boundary obligation does not prescribe immediate reclamation,
+resource shutdown or arbitrary finalizer execution. Cooperative cycle collection
+is an optional stronger agreement, not a prerequisite for foreign participation.</p>
+<h4 id="resource-validity-and-explicit-shutdown"><a class="header" href="#resource-validity-and-explicit-shutdown">Resource validity and explicit shutdown</a></h4>
+<p>Allocation lifetime and resource validity are separate. A live wrapper or
+retained allocation need not imply that a file, device or remote session remains
+usable. Such a resource’s explicit protocol defines any supported close,
+cancellation or revocation operations, and behavior after shutdown, including
+their interaction with already admitted operations. Releasing one boundary
+receipt ends only its retention obligation;
+it does not implicitly invoke that protocol or close another holder’s resource.
+If an adapter couples last release to cleanup, that behavior and its failure
+handling must be part of its declared resource agreement. Neither tracing GC nor
+reference counting supplies a universal prompt-cleanup or finalization guarantee.</p>
 <h4 id="alien-holds-and-cycles"><a class="header" href="#alien-holds-and-cycles">Alien holds and cycles</a></h4>
-<p>An imported Alien establishes an adapter hold before publication. Native GC
-traces references to it normally and relinquishes that hold when the Alien
-becomes unreachable. Slots, captures and returns need no native detachment
+<p>An imported Alien establishes an adapter hold before publication. The native
+runtime preserves it while the Alien is reachable; a tracing implementation
+relinquishes it when collection establishes that the Alien is unreachable.
+Slots, captures and returns need no native detachment
 annotation. The adapter counts obligations between participants, not every native
 alias. Java may realize a hold as a strong payload reference; a foreign reference
 counted domain may use its own retain/release protocol. Expiring resources and
@@ -594,14 +642,14 @@ observations, validation before reclamation, and agreed weak-reference,
 finalization and participant-loss behavior. Missing or incomplete cooperation
 retains conservatively. No universal foreign collector, introspection mechanism
 or cycle-collection algorithm is prescribed. See the
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
 <h3 id="foreign-kinds-and-capability-contracts"><a class="header" href="#foreign-kinds-and-capability-contracts">Foreign Kinds and Capability Contracts</a></h3>
 <p>An adapter may classify a value as callable, pointer, struct or endpoint; these
 are foreign contracts, not native classes. Analysis needs explicit assumptions
 about effects, callbacks, blocking, determinism and state changes. Unknown
 behavior stays opaque. General contract metadata, provenance registries and
 foreign reflection remain unimplemented; see the
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
 <h2 id="explicit-vm-service-capabilities"><a class="header" href="#explicit-vm-service-capabilities">Explicit VM Service Capabilities</a></h2>
 <p>The public foreign boundary exposes ordinary transport, explicit mirror grants
 and call-associated callback admission over a private backend owner. A host
@@ -624,19 +672,19 @@ or receipt evidence, so import recovers the object. Returning its raw backend
 representation as a foreign value is
 invalid. Any future representation-sensitive service requires explicit authority
 and private unwrapping without adding raw-world access to public Expats. See
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
 <p>The <a href="./tooling-architecture.html#admitted-source-services">admitted source services</a>
 use this route to evaluate captured source with an explicit object context or
 instantiate an isolated module. They share active admission, budgets, callback
 depth, roots and result lifetimes. They expose source snapshots and ordinary
 values, never syntax trees, activations or the runtime world.</p>
 <h2 id="identitymirror"><a class="header" href="#identitymirror">IdentityMirror</a></h2>
-<p><code>IdentityMirror</code> is an explicitly supplied capability for observations that must
-not dispatch through the subject. A host obtains it with
-<code>runtime.boundary().identityMirror()</code> and can pass it as an ordinary module
-constructor argument. It is not installed in the kernel or exposed by Object.
-The Java public interface uses the same <code>ForeignObject</code> selector protocol as
-other services; it grants no store, address or runtime access.</p>
+<p><code>IdentityMirror</code> is an explicitly supplied VM Alien. A world can receive it
+as an ordinary constructor argument and send observations to it without
+dispatching through the subject. The embedding may grant a subset of its
+operations and supply the two values returned by its predicates. A restricted
+view has its own identity and ordinary lookup applies to the operations it
+exposes. <a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -730,7 +778,7 @@ Aliens and codec values return false because they have no native membership.</p>
 <p>These are structural identity tests, not proofs that a selector is supported or
 that a contribution’s behavior remains effective after overriding. They do not
 establish trust in a subclass or authorize its behavior. The
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
 records the routing and capability tradeoffs.</p>
 
                     </main>

@@ -1,0 +1,7 @@
+d9ad929d506861d29f0fddb9f2cd3f08e1a03bc177d10d90531e35b5a7e509c9  variohyve-0.7.1-linux.zip
+d9ad929d506861d29f0fddb9f2cd3f08e1a03bc177d10d90531e35b5a7e509c9  variohyve-0.7.1-macos.zip
+a5b522ce9fcaf7c2fd01682ed14cecec9a06459acfc774e9c7e19f4b321d353e  variohyve-0.7.1-windows.zip
+f13c8458d3eb3d2cf2181fad9af6c42b6ad77827141f5963639e33099e454443  variohyve-packaging-0.7.1-linux.zip
+f13c8458d3eb3d2cf2181fad9af6c42b6ad77827141f5963639e33099e454443  variohyve-packaging-0.7.1-macos.zip
+5cae71bd3b5036d66275f39da84ec367c3a22d30972229c86f95af881947c606  variohyve-packaging-0.7.1-windows.zip
+d43b188bc12f83ff570716d0a748defef703d9d80c1dc16c4b9f4b725086363c  vh-lsp-vscode-0.7.1.vsix

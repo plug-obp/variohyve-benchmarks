@@ -12,11 +12,11 @@ Save [receipt.vh](examples/receipt.vh) in `examples`, then run it from the
 starter's `learn` folder:
 
 ```sh
-../bin/vh run examples/receipt.vh
+../bin/variohyve-java-cli starter run examples/receipt.vh
 ```
 
 On Windows PowerShell, use
-`..\bin\vh.bat run examples\receipt.vh`. You can also open the file in VS Code
+`..\bin\variohyve-java-cli.bat starter run examples\receipt.vh`. You can also open the file in VS Code
 and choose **VarioHyve: Run File**.
 
 ```text

@@ -4,6 +4,7 @@
 recipe-project files:
 
 - [Main.vh](recipe-project/Main.vh): application behavior.
+- [Start.vh](recipe-project/Start.vh): passes the fixture capabilities to the world constructor.
 - [World.vh](recipe-project/World.vh): native construction and development entries.
 - [Tests.vh](recipe-project/Tests.vh) and [SuiteReporter.vh](recipe-project/SuiteReporter.vh): assertions and native reporting.
 - [Main.vh.launch.json](recipe-project/Main.vh.launch.json): editor and command-line launch configuration.

@@ -12,7 +12,7 @@ without reading it from beginning to end.
 | Expose an operation | Write `pub count { current }` so another object can ask for the count. See [objects](05-objects.md). |
 | Keep or change state | Use `var current = start;` for a counter that changes, and `current = current.plus(1)` to increase it. See [objects](05-objects.md). |
 | Print something | Send `Console.printLine("Hello!")` to the console your program was given. See [values and input](02-values-and-input.md). |
-| Run a test | From the starter's `learn` directory, run `../bin/vh test examples/tests/lessons.vh` (Windows: `..\bin\vh.bat test examples\tests\lessons.vh`). See [testing](06-testing.md). |
+| Run a test | From the starter's `learn` directory, run `../bin/variohyve-java-cli starter test examples/tests/lessons.vh` (Windows: `..\bin\variohyve-java-cli.bat starter test examples\tests\lessons.vh`). See [testing](06-testing.md). |
 
 For larger programs, use the [receipt](07-named-methods.md) to organize work into
 methods, the [stock list](08-stock-list.md) to group related values, and the
@@ -76,7 +76,7 @@ callbacks are its library/boundary choices. Native number and text libraries
 have their own contracts; these lessons do not claim to run unchanged in a
 scalar-free Lean world. Java–Lean differential tests compare results, failures,
 aliases and effects on supported shared inputs. They do not prove the Java VM
-or arbitrary foreign adapters correct. The [conformance map](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.6.4/reference/conformance.html#specification-java-and-lean)
+or arbitrary foreign adapters correct. The [conformance map](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.7.1/reference/conformance.html#specification-java-and-lean)
 connects the specification, tests and Lean proof scope.
 
 ## Three layers of a world
@@ -164,8 +164,8 @@ hole. The separate `lib/SUnit.vh` resource is executable VarioHyve code.
 
 ## Running and diagnosing
 
-`vh run file.vh` constructs a module with the kernel, then sends `run/0`.
-`vh test file.vh` constructs a module with kernel and testing library, then
+`variohyve-java-cli starter run file.vh` constructs a module with the kernel, then sends `run/0`.
+`variohyve-java-cli starter test file.vh` constructs a module with kernel and testing library, then
 sends `tests/0`. Paths resolve against the terminal's current directory.
 A method's result is not automatically printed: use the console to show it.
 

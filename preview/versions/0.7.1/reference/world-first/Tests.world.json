@@ -1,0 +1,12 @@
+{
+  "format": "variohyve-world-1",
+  "target": "Tests.vh",
+  "sourceEntry": "host-scalars",
+  "bindings": {
+    "files": "files",
+    "importModule": "importModule",
+    "frameworkSource": "json:\"ExpectReady.vh\"",
+    "outputSource": "json:\"TextReport.vh\""
+  },
+  "action": {"selector": "check", "arguments": []}
+}

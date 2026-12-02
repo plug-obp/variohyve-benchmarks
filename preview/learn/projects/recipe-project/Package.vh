@@ -10,12 +10,13 @@ class Package[sources, tools, importModule, output] {
         output.runtime("native/RuntimeIngredients.vh", runtimeSource);
         runtime.write;
         source("Main.vh");
+        source("Start.vh");
         source("World.vh");
         source("packages/multiplier/Multiplier.vh");
         output.alien("aliens/starter-values", sources.alien("aliens/starter-values"));
         output.alien("aliens/console", sources.alien("aliens/console"));
         output.startup("aliens/starter-values", "host-values", "stdio", "discard");
-        output.launch("World.vh", "run");
+        output.launch("Start.vh", "run");
         output.finish()
     }
 }

@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-75c83f8c.js";
+            window.path_to_searchindex_js = "searchindex-392139bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-11-07.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.6.4. Source <code>a5373379d438</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.7.1. Source <code>7cf68fb480bc</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="literals"><a class="header" href="#literals">Literals</a></h1>
 <p>The literal forms are numbers, strings, holes, lambdas, classes and objects.
 Class and object syntax is defined in <a href="objects-and-classes.html">Objects and Classes</a>;
@@ -199,7 +199,7 @@ or overflow behavior. The prototype’s supported subset is documented under
 <p>The experimental <a href="tooling-architecture.html#optional-native-integer-elaboration">explicit native integer elaboration</a>
 translates integer spelling into ordinary sends to a supplied numeric kernel.
 It is an opt-in frontend policy; loading a kernel does not select it or change
-the default literal profile. The native <a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/vh-source/lib/native-numbers/README.md">Scott and Church client libraries</a> <small>(source access required)</small>
+the default literal profile. The native <a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/vh-source/lib/native-numbers/README.md">Scott and Church client libraries</a> <small>(source access required)</small>
 provide natural and signed-integer operations, not fractional or floating-point numbers.</p>
 <h2 id="string-literals"><a class="header" href="#string-literals">String Literals</a></h2>
 <p>Single and double quotes produce the same runtime kind of value. Both support:</p>
@@ -230,7 +230,7 @@ provide natural and signed-integer operations, not fractional or floating-point 
 <p>Raw newlines are allowed inside either quoted form. They preserve all whitespace
 between the quotes, including indentation; <code>"a\nb"</code> and the corresponding
 two-line literal have the same content. See the lexer in
-<a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/vh-core/src/main/antlr/vh.g4">vh.g4</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/vh-core/src/main/antlr/vh.g4">vh.g4</a> <small>(source access required)</small>.</p>
 <p>An explicit <a href="tooling-architecture.html#optional-native-unicode-string-elaboration">native Unicode frontend policy</a>
 interprets decoded text through an ordinary client library’s scalar construction
 protocol. Its Unicode scalar domain and rejection rules belong to that selected
@@ -245,12 +245,14 @@ for example <code>(? : expected(Controller) : reason("integration input"))</code
 Descriptors can inform diagnostics or a separately selected analysis tool;
 they do not silently change raw execution.</p>
 <h3 id="runtime-semantics"><a class="header" href="#runtime-semantics">Runtime Semantics</a></h3>
-<p>A hole supplies no normal value by itself. Reaching it must invoke the
-execution context’s explicit hole policy. The concrete bootstrap reports
-<code>UnresolvedHole</code>. Interactive suspension, externally supplied replacements,
-abstract values, branching and synthesis are possible richer tooling policies,
-not implemented guarantees. Their interpretation must be specified by that
-context; accepting partial syntax does not imply an abstract interpreter.</p>
+<p>A hole supplies no normal value. Reaching it fails under the
+<a href="formal-core.html#evaluation">ordinary evaluation rule</a>, and completed effects
+are not rolled back. The concrete bootstrap reports <code>UNRESOLVED_HOLE</code>; it has no
+configurable hole policy. Interactive suspension, externally supplied
+replacements, abstract values, branching and synthesis are possible richer
+tooling extensions, not current execution contracts. Such an extension would
+need its own explicit interpretation; accepting partial syntax does not imply
+an abstract interpreter.</p>
 <h3 id="hole-identity"><a class="header" href="#hole-identity">Hole Identity</a></h3>
 <p>Each syntactic occurrence denotes a distinct hole. Tools should retain a stable
 internal identity associated with its source occurrence for diagnostics,
@@ -261,7 +263,7 @@ one hole merely because their spelling is equal.</p>
 <p><code>fun</code> and <code>λ</code> introduce lambdas. Parentheses around the parameter list are
 optional when it is empty. Bodies are semicolon-separated statement lists;
 a body must be nonempty and end in an expression or <code>^ expression</code>. A trailing
-semicolon is allowed. A final <code>var</code> declaration is rejected even when initialized.
+semicolon is allowed. A final <code>let</code> or <code>var</code> declaration is rejected even when initialized.
 Formal lists follow the <a href="message-sends.html#list-separators">shared comma policy</a>:
 a trailing comma adds no parameter, while an interior missing parameter is an error.</p>
 <!-- example-id: vh-lambda-literals -->
@@ -344,7 +346,7 @@ manufacturing a language value. Empty class and object bodies remain valid:
 </code></pre>
 <p>Primary construction returns the allocated receiver, not <code>"done"</code>.
 No member, method, factory or slot declarations follow the delimiter;
-ordinary statements, including <code>var</code> and class expressions, are allowed.
+ordinary statements, including <code>let</code>, <code>var</code> and class expressions, are allowed.
 An empty <code>|</code> section is valid.</p>
 <p>Descriptor lists also use <code>|</code>. Terminate a preceding described member, method
 or factory with <code>;</code> to separate post-slot code:
@@ -363,7 +365,7 @@ the home. Escaped data remain usable without retaining return authority.</li>
 its original home. The default Alien callback barrier remains in force; any
 future crossing support must preserve these initializer phase restrictions.
 Failures neither replay initialization nor roll back effects or retract an
-escaped receiver. See the <a href="https://github.com/plug-obp/variohyve/blob/a5373379d438681a7dcee2c4363875820ecc32d6/docs/design-notes/initializer-return-homes.md">accepted policy</a> <small>(source access required)</small>.</p>
+escaped receiver. See the <a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/initializer-return-homes.md">accepted policy</a> <small>(source access required)</small>.</p>
 
                     </main>
 

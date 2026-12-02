@@ -3,7 +3,7 @@
 Numbers receive messages too. Run [arithmetic.vh](examples/arithmetic.vh):
 
 ```sh
-../bin/vh run examples/arithmetic.vh
+../bin/variohyve-java-cli starter run examples/arithmetic.vh
 ```
 
 <!-- example: arithmetic.vh -->
@@ -30,7 +30,7 @@ It prints `5`, `20`, `3` and `1`, each on a separate line.
 For a useful calculation, open [temperature.vh](examples/temperature.vh):
 
 ```sh
-../bin/vh run examples/temperature.vh
+../bin/variohyve-java-cli starter run examples/temperature.vh
 ```
 
 Enter `20`. The output is:
@@ -69,7 +69,7 @@ will compare decimal results with a tolerance.
 Next run [choices.vh](examples/choices.vh):
 
 ```sh
-../bin/vh run examples/choices.vh
+../bin/variohyve-java-cli starter run examples/choices.vh
 ```
 
 Enter `7`:

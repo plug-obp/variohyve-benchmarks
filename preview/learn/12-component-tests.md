@@ -93,13 +93,13 @@ Save [review-desk.vh](examples/tests/review-desk.vh) in `examples/tests`, then
 run it from the starter's `learn` directory:
 
 ```sh
-../bin/vh test examples/tests/review-desk.vh
+../bin/variohyve-java-cli starter test examples/tests/review-desk.vh
 ```
 
 On Windows PowerShell:
 
 ```powershell
-..\bin\vh.bat test examples\tests\review-desk.vh
+..\bin\variohyve-java-cli.bat starter test examples\tests\review-desk.vh
 ```
 
 ```text

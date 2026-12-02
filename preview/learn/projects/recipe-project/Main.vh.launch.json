@@ -1,7 +1,7 @@
 {
   "format": "variohyve-launch-1",
   "root": ".",
-  "recipe": "World.vh",
+  "recipe": "Start.vh",
   "selector": "run",
   "arguments": [],
   "startup": {
