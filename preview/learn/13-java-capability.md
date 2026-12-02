@@ -92,70 +92,46 @@ rebuild the JAR, update its digest here.
 
 ## Use it from VarioHyve
 
-`Welcome.vh` receives a label maker, keeps it in a slot, and sends it the
-ordinary message `label("Ada")`.
+Give `Welcome.vh` a loader and the folder name `labels` when it starts.
+It calls the loader once and keeps the Java object in a slot. When
+the desk receives `greet(name)`, it asks that object to format the name.
 
 <!-- example-file: projects/label-maker/Welcome.vh -->
 ```vh
-class Welcome[labels] {
-    labels = labels;
+class Welcome[loadAlien, provider] {
+    labels = loadAlien(provider);
 
-    pub greet {
-        labels.label("Ada")
+    pub greet(name) {
+        labels.label(name)
     }
 }
 ```
 
 [Download Welcome.vh](projects/label-maker/Welcome.vh)
 
-In the startup recipe, `loadAlien("labels")` opens the package, constructs
-its `LabelMaker` entry and returns that Java object. `importModule` reads
-the captured `Welcome.vh` source and constructs `Welcome` with the object
-as its `labels` argument.
-
-<!-- example-file: projects/label-maker/Start.vh -->
-```vh
-importModule(files.resolve("Welcome.vh"), loadAlien("labels"))
-```
-
-[Download Start.vh](projects/label-maker/Start.vh)
-
-The included launch file selects this directory for sources and Alien
-packages, starts with `Start.vh`, then sends `greet` to the application.
-
-<!-- example-file: projects/label-maker/Welcome.vh.launch.json -->
-```json
-{
-  "format": "variohyve-launch-1",
-  "root": ".",
-  "alienRoot": ".",
-  "recipe": "Start.vh",
-  "selector": "greet",
-  "arguments": []
-}
-```
-
-[Download Welcome.vh.launch.json](projects/label-maker/Welcome.vh.launch.json)
-
-Run the application from the same `learn/projects/label-maker` directory:
+Run this command from the same `learn/projects/label-maker` directory.
 
 ```sh
-../../../bin/variohyve-java-cli world ../../.. Welcome.vh.launch.json
+../../../bin/variohyve-java-cli run --alien-root . Welcome.vh --loadAlien=cap:loadAlien --provider=labels --send greet Ada
 ```
-
-On Windows PowerShell use `..\..\..\bin\variohyve-java-cli.bat world ..\..\.. Welcome.vh.launch.json`.
 
 ```text
 "Hello, Ada!"
 ```
 
-**Make it yours.** Change `"Ada"` to `"Grace Hopper"` in `Welcome.vh`.
-Run the same command again. It prints `"Hello, Grace Hopper!"` using the
-Java package you already built.
+`--alien-root .` limits the loader to packages under the current directory.
+`--loadAlien=cap:loadAlien` gives the desk that loader, and `--provider=labels`
+names the package. Finally, `--send greet Ada` calls the desk with the text
+`Ada`. In Windows PowerShell use `..\..\..\bin\variohyve-java-cli.bat` with
+the same arguments.
+
+**Make it yours.** Replace the final `Ada` with `"Grace Hopper"` and run
+the command again. The CLI displays `"Hello, Grace Hopper!"`. The quotes
+keep the name together as one argument.
 
 For the label maker’s VarioHyve API description, open
 [LabelMaker.vh](examples/java/LabelMaker.vh). For a provider with a separate
 dependency JAR or a deployable application, see the
-[custom Alien guide](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.1/reference/custom-aliens.html).
+[custom Alien guide](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.2/reference/custom-aliens.html).
 
 [Next: Use a VarioHyve calculator from Java](14-embedding.md)

@@ -1,0 +1,73 @@
+<!doctype html>
+  <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use a VarioHyve calculator from Java · Learn VarioHyve</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="./highlight.css"><link rel="stylesheet" href="./learn.css">
+<link data-version-navigation rel="stylesheet" href="../../../versions.css">
+<script data-version-navigation src="../../../versions.js" defer></script>
+</head>
+  <body><a class="skip" href="#lesson">Skip to lesson</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Tutorial navigation"><a href="./">All lessons</a><a href="../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.2" data-page="learn/14-embedding.html"><span>Preview v0.8.2</span> · <a href="../../../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+  <main id="lesson" class="lesson"><p class="eyebrow">LEARN VARIOHYVE · V0.8.2</p><h1 id="use-a-variohyve-calculator-from-java">Use a VarioHyve calculator from Java</h1>
+<p>A Java program needs to double a quantity. Give the calculation to a VarioHyve
+object and let Java print its answer. The starter includes both files for this
+lesson in <code>learn/examples/java</code>.</p>
+<h2 id="write-the-calculator-in-variohyve">Write the calculator in VarioHyve</h2>
+<p><code>Calculator</code> declares a public message, <code>twice(value)</code>. Its body sends
+<code>times(2)</code> to the supplied number. The class needs no constructor inputs.</p>
+<pre><code class="hljs language-vh"><span class="hljs-keyword">class</span> <span class="hljs-title">Calculator</span> {
+    <span class="hljs-keyword">pub</span> <span class="hljs-title">twice</span>(value) {
+        value<span class="hljs-title">.times</span>(<span class="hljs-number">2</span>)
+    }
+}
+</code></pre>
+
+<p><a href="examples/java/calculator.vh" class="button example-download" download="calculator.vh">Download calculator.vh</a></p>
+<h2 id="call-it-from-java">Call it from Java</h2>
+<p><code>Embed.java</code> reads the file and gives its name and contents to the starter
+runtime. Calling <code>instantiateModule(source)</code> constructs the calculator.
+Java can then send it <code>twice</code> with a number and use the returned <code>Long</code>.</p>
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.nio.file.Files;
+<span class="hljs-keyword">import</span> java.nio.file.Path;
+<span class="hljs-keyword">import</span> vh.host.JavaHostKernel;
+<span class="hljs-keyword">import</span> vh.vm.bootstrap.SourceSnapshot;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">final</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Embed</span> </span>{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">main</span><span class="hljs-params">(String[] arguments)</span> <span class="hljs-keyword">throws</span> Exception </span>{
+        <span class="hljs-keyword">var</span> file = Path.of(arguments[<span class="hljs-number">0</span>]);
+        <span class="hljs-keyword">var</span> source = <span class="hljs-keyword">new</span> SourceSnapshot(file.toString(), Files.readString(file));
+        <span class="hljs-keyword">var</span> runtime = <span class="hljs-keyword">new</span> JavaHostKernel(System.in, System.out).newRuntime();
+
+        <span class="hljs-keyword">try</span> (<span class="hljs-keyword">var</span> calculator = runtime.instantiateModule(source)) {
+            <span class="hljs-keyword">long</span> input = <span class="hljs-number">21L</span>;
+            <span class="hljs-keyword">long</span> answer = (Long) calculator.send(<span class="hljs-string">&quot;twice&quot;</span>, input);
+            System.out.println(<span class="hljs-string">&quot;twice(&quot;</span> + input + <span class="hljs-string">&quot;) = &quot;</span> + answer);
+        }
+    }
+}
+</code></pre>
+
+<p><a href="examples/java/Embed.java" class="button example-download" download="Embed.java">Download Embed.java</a></p>
+<p>The runtime supplies the number operations used by <code>value.times(2)</code>. The
+<code>calculator</code> variable holds a receipt for the VarioHyve object, called an
+<strong>Expat</strong> when Java calls it. The <code>try</code> block keeps the calculator available
+for the call and closes the receipt when Java finishes.</p>
+<h2 id="run-it">Run it</h2>
+<p>From the extracted starter’s <code>learn</code> directory, compile the Java caller and
+give it the calculator source file.</p>
+<pre><code class="hljs language-sh">mkdir -p out
+javac -cp <span class="hljs-string">&#x27;../tools/starter/lib/*&#x27;</span> -d out examples/java/Embed.java
+java -cp <span class="hljs-string">&#x27;out:../tools/starter/lib/*&#x27;</span> Embed examples/java/calculator.vh
+</code></pre>
+
+<p>In Windows PowerShell, create <code>out</code> with <code>New-Item -ItemType Directory -Force out</code>
+and use <code>&quot;out;../tools/starter/lib/*&quot;</code> for the <code>java</code> classpath.</p>
+<pre><code class="hljs language-text">twice(21) = 42
+</code></pre>
+
+<p><strong>Make it yours.</strong> In <code>Embed.java</code>, change <code>21L</code> to <code>7L</code>. Repeat the
+<code>javac</code> and <code>java</code> commands. The same VarioHyve method now returns <code>14</code>,
+and Java prints <code>twice(7) = 14</code>.</p>
+<p><a href="15-worlds.html">Next: From starter to your own world</a></p>
+<p><a href="reference.html">Starter reference</a> · <a href="index.html">Back to the lessons</a></p>
+</main>
+  <footer class="wrap"><p>Public preview v0.8.2 · Download the files shown in each lesson. Recipe projects use the packaging tools.</p><a href="../">Back to the preview</a></footer></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+  <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runnable lesson files · Learn VarioHyve</title><link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../highlight.css"><link rel="stylesheet" href="../learn.css">
+<link data-version-navigation rel="stylesheet" href="../../../../versions.css">
+<script data-version-navigation src="../../../../versions.js" defer></script>
+</head>
+  <body><a class="skip" href="#lesson">Skip to lesson</a><header class="site-header wrap"><a class="wordmark" href="../../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Tutorial navigation"><a href="../">All lessons</a><a href="../../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.2" data-page="learn/examples/index.html"><span>Preview v0.8.2</span> · <a href="../../../../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+  <main id="lesson" class="lesson"><p class="eyebrow">LEARN VARIOHYVE · V0.8.2</p><h1 id="runnable-lesson-files">Runnable lesson files</h1>
+<p>Run programs with <code>variohyve-java-cli starter run file.vh</code>; run <code>tests/lessons.vh</code> with
+<code>variohyve-java-cli starter test tests/lessons.vh</code>. See <a href="../01-install.html">the installation lesson</a>
+for commands from the starter's <code>learn</code> folder.</p>
+<p><code>intentional-failures/</code> is separate from the passing tests. Its assertion and
+runtime-error cases are teaching exercises and must return a nonzero status.</p>
+<p>In <a href="../13-java-capability.html">lesson 13</a>, the VarioHyve application
+<a href="../projects/label-maker/Welcome.vh">Welcome.vh</a> calls the Java adapter
+<a href="java/LabelMaker.java">LabelMaker.java</a>. <a href="java/LabelMaker.vh">LabelMaker.vh</a>
+describes the adapter’s public protocol. In <a href="../14-embedding.html">lesson 14</a>,
+the Java caller <a href="java/Embed.java">Embed.java</a> constructs
+<a href="java/calculator.vh">calculator.vh</a> and sends it <code>twice</code>.</p>
+<p><a href="manifest.json">manifest.json</a> identifies every complete VarioHyve example,
+input/output fixtures and expected exit status. The repository checker runs
+the real files, compiles all Java clients against the installed starter jars,
+and compares results. It also verifies tutorial code excerpts against their
+source files. It never rewrites expected output automatically.</p>
+<p>Examples that read input expect the supplied fixture or a typed line. To see
+the exact output without terminal echo, redirect input, for example:</p>
+<pre><code class="hljs language-sh">../bin/variohyve-java-cli starter run examples/greeting.vh &lt; examples/fixtures/greeting.in
+</code></pre>
+
+<p>That command assumes the current directory is <code>learn</code>, as in the lessons.</p>
+<p>The <a href="../index.html#build-useful-programs">starter practice path</a> adds
+<code>receipt.vh</code>, <code>stock-list.vh</code>, <code>stock-report.vh</code> and <code>stock-format.vh</code>. Run each
+with <code>variohyve-java-cli starter run</code>. After the review desk in <code>federation.vh</code>, run
+<code>../bin/variohyve-java-cli starter test examples/tests/review-desk.vh</code> from <code>learn</code> to check its collaborators.</p>
+<h2 id="course-files-and-contributor-checks">Course files and contributor checks</h2>
+<p>This folder contains the starter programs for lessons 1–12, the Java adapter
+for lesson 13, the Java caller and VarioHyve calculator for lesson 14, and
+their test and output fixtures. The <a href="../projects/index.html">recipe projects</a>
+include the label maker application and the worlds for lessons 15 and 16.
+Lesson 16 also uses the
+<a href="../packages/multiplier/index.html">native multiplier package</a>.</p>
+<p>From the source repository root, after building the starter distribution, run:</p>
+<pre><code class="hljs language-sh">python3 scripts/check-learn.py --distribution vh-host/build/install/vh-host
+</code></pre>
+
+<p>This checks every example and compiles the Java clients against the packaged
+jars. <code>python3 scripts/check-learn.py --source-only</code> checks the inline files,
+downloads, lesson navigation and canonical recipe copies without a JDK.</p>
+</main>
+  <footer class="wrap"><p>Public preview v0.8.2 · Download the files shown in each lesson. Recipe projects use the packaging tools.</p><a href="../../">Back to the preview</a></footer></body></html>

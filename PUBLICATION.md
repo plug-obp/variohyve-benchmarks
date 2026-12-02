@@ -1,3 +1,22 @@
+# Direct command-line launches in preview 0.8.2
+
+Source tag `v0.8.2` pins `fc5defceca9706a899db9a40b83f745c42197764`.
+[Lesson 13](preview/versions/0.8.2/learn/13-java-capability.html) packages the
+Java label maker and runs `Welcome.vh` directly. The named constructor inputs
+supply the package loader and provider name. The action `--send greet Ada`
+supplies the name for the greeting. The exercise changes that argument to
+`"Grace Hopper"` and runs the same application again.
+
+The [release manifest](preview/versions/0.8.2/manifest.json) records the
+tagged platform builds, distribution hashes, editor runs and comparison of the
+three starter courses. On macOS, both greeting commands ran from the extracted
+starter with the locally compiled and hashed provider JAR. Lesson 14’s Java
+caller also produced its two documented calculator results.
+
+The HTML specification was rebuilt from the tag. The PDF retains the verified original bytes because the specification input trees match. [HTML book](spec/index.html) · [PDF](spec/variohyve-spec-2026-12-02-v0.8.0.pdf)
+
+---
+
 # Java interoperability in preview 0.8.1
 
 Source tag `v0.8.1` pins `934374ed4d462d9a904e6876d1a0d337f969a766`.

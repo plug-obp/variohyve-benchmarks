@@ -32,11 +32,22 @@ enable the text literals used in its source with `--source-entry=host-scalars`.
 
 The application prints `"Station ready"`. Its client sends `ready` to the
 receiver the application gives it. The test world supplies a receiver that
-checks for the same notification.
+checks for the same notification. Run that world with the framework and
+reporter you want to use.
+
+```sh
+../../bin/variohyve-java-cli run --source-entry=host-scalars Tests.vh --files=cap:files --importModule=cap:importModule --frameworkSource=ExpectReady.vh --outputSource=TextReport.vh --send check
+```
+
+The test prints `"PASS"`. **Make it yours.** Change the command to
+`--outputSource=CodeReport.vh` and run it again. It prints `1`. The client
+and its test are the same. You chose how the test reports its result.
+
+## Share a run with the editor
 
 When you want to share a command or run it from the editor, a saved world
-keeps the arguments together. The project includes one saved launch for the
-application above and another for its tests.
+keeps the arguments together. The project includes the original working
+application and test commands in this form.
 
 ```sh
 ../../bin/variohyve-java-cli run --launch Application.world.json
@@ -51,18 +62,15 @@ for `Tests.world.json`. Keep `Client.vh` open and choose **Run World** or
 **Test World**. The matching **Show Run World Entry** and **Show Test World
 Entry** commands display the source each action would run.
 
-**Make it yours.** In `Tests.world.json`, change `TextReport.vh` to
-`CodeReport.vh`, save, and rerun the test. It now prints `1`. You changed
-how the result is reported without editing the client. Restore `TextReport.vh`
-to get `"PASS"` again.
-
-## Start a project
+## Start a project for deployment
 
 Next, assemble a project that you can deploy with its own runtime. In VS Code
 run **VarioHyve: New Recipe Project** in a trusted workspace and choose a new
 folder. For the command line, extract the matching packaging archive and copy
-its `examples/project` folder to a writable location. Set `VH` to the extracted tools and
-`PROJECT` to that copy:
+its `examples/project` folder to a writable location. The supplied launch file
+records the console streams, value adapter, test entry and packaging policy
+used by this project. The `world` commands below exercise those settings before
+you package it. Set `VH` to the extracted tools and `PROJECT` to that copy.
 
 ```sh
 export JAVA_HOME=/path/to/jdk-23

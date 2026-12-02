@@ -1,0 +1,8 @@
+{
+  "format": "variohyve-java-alien-1",
+  "boundary": "variohyve-java-boundary-1",
+  "java": 23,
+  "entry": "LabelMaker",
+  "jars": [{"path": "provider.jar", "sha256": "<JAR-SHA256>"}],
+  "deployment": {"provisioning": "none", "resources": []}
+}

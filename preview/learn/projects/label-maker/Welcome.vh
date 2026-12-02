@@ -1,7 +1,7 @@
-class Welcome[labels] {
-    labels = labels;
+class Welcome[loadAlien, provider] {
+    labels = loadAlien(provider);
 
-    pub greet {
-        labels.label("Ada")
+    pub greet(name) {
+        labels.label(name)
     }
 }

@@ -2,10 +2,9 @@
 
 [Lesson 13](../13-java-capability.md) builds a Java label maker into a JAR.
 The [package manifest](label-maker/labels/alien.json) names its entry class
-and records the hash of the JAR you build. [Start.vh](label-maker/Start.vh)
-loads the package and passes its export to [Welcome.vh](label-maker/Welcome.vh).
-The [saved launch](label-maker/Welcome.vh.launch.json) selects the application's
-`greet` method.
+and records the hash of the JAR you build. [Welcome.vh](label-maker/Welcome.vh)
+receives its loader and package name from the command line. It sends the Java
+object `label(name)` when the caller sends `greet` with a name.
 
 [Lesson 15](../15-worlds.md) displays and links these exact copies of the shipping
 recipe-project files:

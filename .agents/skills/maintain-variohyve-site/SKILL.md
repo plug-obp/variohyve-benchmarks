@@ -46,6 +46,13 @@ Mark the basic-course milestone and optional Java, packaging and component paths
 without renumbering lessons unnecessarily. Match homepage card labels to their
 destinations and put common editing questions before deep reference rules.
 
+Show the runnable command with its target, explicit inputs, capabilities and
+action first in tutorials, examples and release references. Introduce a saved
+launch only after that command works, when it helps people share or reuse the
+same invocation. Keep any package manifest needed to build or verify an Alien
+distinct from the optional saved invocation. During publication, exercise the
+direct command from the extracted tools without a saved launch file.
+
 Follow site `preview/README.md` for commands, manifests and version conventions.
 Distinguish a new software release from an explicitly requested tutorial
 correction:

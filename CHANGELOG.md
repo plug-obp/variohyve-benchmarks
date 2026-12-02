@@ -3,6 +3,33 @@
 User-visible changes to the public VarioHyve preview. Preview versions may change
 the Java embedding API. Java 23 is required and is not bundled.
 
+## 0.8.2 — 2026-12-02
+
+- Run the lesson 13 label maker with explicit CLI arguments. The Java CLI can
+  supply a rooted package loader as `cap:loadAlien` to a VarioHyve module.
+  Pass the name after `--send greet` and change it at the terminal.
+- Learn introduces saved launches when a project needs to share or reuse its
+  settings. Ordinary run instructions use a direct command.
+
+## 0.8.1 — 2026-12-02
+
+- Learn VarioHyve lesson 13 follows a Java Alien from its source to a JAR and
+  package manifest, then loads it into a VarioHyve application to make a greeting.
+- Lesson 14 shows the other direction. A Java application constructs a
+  VarioHyve calculator and sends it a message.
+
+## 0.8.0 — 2026-12-02
+
+- Pass ordinary text directly to a world. `--reading=007` keeps its leading
+  zeros. Use `int:42` for an integer and `cap:files` for a file reader.
+  The same spellings work for ordered arguments after `--send`. The optional
+  `json:` form still accepts a string or signed 64-bit integer.
+- Learn VarioHyve introduces direct commands before saving a world for VS Code
+  or deployment. To migrate a saved world, prefix each provision reference in
+  its bindings and action arguments with `cap:`, then set its format to
+  `variohyve-world-2`. Existing `json:` operands retain their meaning.
+  Repackage saved-world deployments for this release.
+
 ## 0.7.1 — 2026-12-02
 
 - Use one Java launcher, `variohyve-java-cli`, in the starter, packaging tools

@@ -51,6 +51,13 @@ button delivers its original text. The renderer adds stable heading anchors for 
 the conformance map resolve to the versioned public reference; specification
 links resolve to the public book. The renderer does not change `spec/`.
 
+When teaching a world launch, give readers a command they can run directly
+with their target, inputs, capabilities and action. Run this example from the
+extracted distribution without a saved launch. Introduce a saved invocation
+afterward for sharing or repeated use. When an Alien package needs a manifest,
+explain how that file describes the provider and how the command supplies it
+to the application.
+
 The current course uses consecutive lessons 1–12 and optional lessons 13–16.
 Source-only `<!-- learning-path: starter -->` and `<!-- learning-path: optional -->`
 markers separate their navigation checks; they are removed from rendered prose.

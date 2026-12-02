@@ -1,0 +1,7 @@
+{
+  "format": "variohyve-world-2",
+  "target": "station.json",
+  "jsonEntries": [{"name": "data"}, {"name": "project/pump", "recipe": "Pump.vh"}],
+  "defaultJsonEntry": "project/pump",
+  "action": {"selector": "validate", "arguments": []}
+}
