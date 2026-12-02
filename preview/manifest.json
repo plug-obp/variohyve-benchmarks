@@ -1,38 +1,81 @@
 {
   "schema_version": 1,
   "name": "VarioHyve public preview",
-  "version": "0.7.1",
-  "extension_version": "0.7.1",
+  "version": "0.8.0",
+  "extension_version": "0.8.0",
   "date": "2026-12-02",
   "source": {
     "repository": "https://github.com/plug-obp/variohyve",
     "visibility": "private",
-    "tag": "v0.7.1",
-    "commit": "7cf68fb480bc48fb8513a595060a63fe49dffbf9"
+    "tag": "v0.8.0",
+    "commit": "af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d"
   },
   "java_requirement": "JDK 23 or newer. Install the JDK separately.",
-  "release_notes": "The Java starter, packaging tools and VS Code extension share one CLI. Lesson 15 runs a client in an application world and a test world. Saved worlds and project-interpreted JSON can be inspected, run and packaged for relocation.",
-  "packaging": "ZIPs are the original bytes of each listed hosted runner artifact, renamed for download. The universal extension comes from the Linux job. Each ZIP includes both POSIX and Windows launchers. The separately maintained Lean host is not distributed here.",
+  "release_notes": "The Java CLI accepts plain text, int: integers and cap: capabilities as world inputs. Learn lesson 15 introduces direct commands before the optional saved world. The separately maintained Lean CLI accepts the same inputs.",
+  "packaging": "Each platform ZIP comes from its corresponding tagged GitHub Actions build. The universal VSIX comes from the Linux job. Only the outer ZIP filenames were changed.",
   "build": {
     "origin": "GitHub Actions",
-    "source_commit": "7cf68fb480bc48fb8513a595060a63fe49dffbf9",
-    "tag": "v0.7.1",
+    "source_commit": "af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d",
+    "tag": "v0.8.0",
     "jdk": "Temurin 23.0.2",
     "gradle": "9.1.0",
     "node": "26.8.2"
   },
   "ci": {
     "workflow": "Starter slice",
-    "run_id": 46874859135,
-    "url": "https://github.com/plug-obp/variohyve/actions/runs/46874859135",
+    "run_id": 46951945709,
+    "url": "https://github.com/plug-obp/variohyve/actions/runs/46951945709",
     "event": "push",
-    "ref": "v0.7.1",
-    "head_sha": "7cf68fb480bc48fb8513a595060a63fe49dffbf9",
+    "ref": "v0.8.0",
+    "head_sha": "af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d",
     "conclusion": "success",
     "platforms": [
       {
+        "name": "starter (windows-2022)",
+        "job_id": 143715444012,
+        "conclusion": "success",
+        "checks": [
+          {
+            "name": "Verify checkout preserves pinned source bytes",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify tutorial downloads and recipe sources",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check documentation and standalone bootstrap",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Test all Java modules and package the starter",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the extracted starter without the checkout or build tools",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check and package the extension",
+            "conclusion": "success"
+          },
+          {
+            "name": "Exercise the packaged extension in a fresh VS Code profile",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
         "name": "starter (macos-15)",
-        "job_id": 143438258332,
+        "job_id": 143715444708,
         "conclusion": "success",
         "checks": [
           {
@@ -75,7 +118,7 @@
       },
       {
         "name": "starter (ubuntu-24.04)",
-        "job_id": 143438258900,
+        "job_id": 143715444837,
         "conclusion": "success",
         "checks": [
           {
@@ -105,49 +148,6 @@
           {
             "name": "Exercise the packaged extension in a fresh VS Code profile",
             "conclusion": "success"
-          },
-          {
-            "name": "Run actions/upload-artifact@v6",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run actions/upload-artifact@v6",
-            "conclusion": "success"
-          }
-        ]
-      },
-      {
-        "name": "starter (windows-2022)",
-        "job_id": 143438258944,
-        "conclusion": "success",
-        "checks": [
-          {
-            "name": "Verify checkout preserves pinned source bytes",
-            "conclusion": "success"
-          },
-          {
-            "name": "Verify tutorial downloads and recipe sources",
-            "conclusion": "success"
-          },
-          {
-            "name": "Check documentation and standalone bootstrap",
-            "conclusion": "skipped"
-          },
-          {
-            "name": "Test all Java modules and package the starter",
-            "conclusion": "success"
-          },
-          {
-            "name": "Validate the extracted starter without the checkout or build tools",
-            "conclusion": "success"
-          },
-          {
-            "name": "Check and package the extension",
-            "conclusion": "success"
-          },
-          {
-            "name": "Exercise the packaged extension in a fresh VS Code profile",
-            "conclusion": "skipped"
           },
           {
             "name": "Run actions/upload-artifact@v6",
@@ -162,197 +162,198 @@
     ]
   },
   "additional_validation": {
+    "source_commit": "af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d",
     "documentation": {
+      "result": "passed",
       "command": "python3 scripts/check-docs.py",
       "markdown_files": 263,
-      "spec_pdf": {
-        "pages": 152,
-        "visual_review": "Rendered all 152 pages. All page PNGs were byte-identical to the reviewed candidate. All pages were reviewed on contact sheets; pages 21, 110 and 144 were inspected in detail for code, tables and formal rules.",
-        "publication_links": "105 PDF links mapped; 516 named destinations and 152 page drawing streams preserved.",
-        "source_commit": "7cf68fb480bc48fb8513a595060a63fe49dffbf9",
-        "path": "spec/variohyve-spec-2026-12-02.pdf",
-        "bytes": 894061,
-        "sha256": "d9a62940808bde9ad32d9016540dbaaaa9be99ae2ca1aeeca6f5bf7220e96ffc"
-      },
-      "result": "passed",
-      "tutorial_origin": "Learn rendered from the extracted macOS Starter slice ZIP for v0.7.1.",
-      "html": "mdBook built from the release source; source links mapped for publication.",
+      "tutorial_origin": "Rendered from the extracted macOS starter ZIP built by the tagged workflow.",
       "packaged_course_comparison": {
         "macos": {
           "files": 84,
-          "platform_line_ending_differences": 0
+          "line_ending_differences": 0
         },
         "linux": {
           "files": 84,
-          "platform_line_ending_differences": 0
+          "line_ending_differences": 0
         },
         "windows": {
           "files": 84,
-          "platform_line_ending_differences": 30
+          "line_ending_differences": 30
+        }
+      },
+      "spec_pdf": {
+        "source_commit": "af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d",
+        "path": "spec/variohyve-spec-2026-12-02-v0.8.0.pdf",
+        "bytes": 897375,
+        "sha256": "c2b72bd7edd30196bd53d028c59b698557e25f27c79bfd7119ac7ebe20e591b7",
+        "pages": 153,
+        "visual_review": "All pages rendered on eight contact sheets. Pages 109, 111 and 116 inspected at reading size for argument tables, saved-world migration and the deployment ABI.",
+        "publication_links": "105 PDF source links resolved; all 137 external URI annotations use absolute URLs.",
+        "html_review": "The tooling chapter was rendered in Chrome. Four operand rows and the saved-world migration link were checked."
+      }
+    },
+    "local_checks": {
+      "java": {
+        "command": "./gradlew test",
+        "result": "passed",
+        "tests_in_gradle_reports": 1733,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "incremental_build": true
+      },
+      "standalone_bootstrap": {
+        "command": "bash scripts/check-bootstrap.sh",
+        "result": "passed"
+      },
+      "lean": {
+        "command": "bash scripts/check-lean.sh",
+        "result": "passed"
+      },
+      "platform": {
+        "command": "bash scripts/check-lean-platform.sh",
+        "result": "passed",
+        "world_invocations": 234,
+        "hosts": [
+          "Java",
+          "Lean prepared",
+          "Lean reference"
+        ],
+        "also_checked": [
+          "project JSON entries",
+          "saved world substitution",
+          "pinned deployment relocation and grants",
+          "native plugin activation"
+        ]
+      },
+      "extension": {
+        "tests": 89,
+        "result": "passed",
+        "typecheck": "passed"
+      },
+      "python": {
+        "tests": 243,
+        "skipped": 9,
+        "result": "passed"
+      },
+      "site_unit_tests": {
+        "python": 14,
+        "node": 14,
+        "result": "passed"
+      },
+      "learn": {
+        "command": "python3 scripts/check-learn.py --source-only",
+        "result": "passed"
+      },
+      "release_artifacts_on_macos": {
+        "host": "macOS 26.6 arm64",
+        "jdk": "GraalVM Community JDK 23.0.2",
+        "source_commit": "af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d",
+        "starter": {
+          "archive": "variohyve-0.8.0-macos.zip",
+          "sha256": "bb42773642ddf988fa49bd38267473c1b65ad6d22693c3017fe2c7f2f07f45c9",
+          "result": "passed",
+          "tutorial_cases": 22,
+          "world_first_cases": 7
+        },
+        "packaging": {
+          "archive": "variohyve-packaging-0.8.0-macos.zip",
+          "sha256": "add8116425b4c7a342c11065ea3de9bfa7c97640bfcebc5c8582961f441311c1",
+          "result": "passed",
+          "native_journey_checks": 15,
+          "custom_alien_journey_checks": 26
+        },
+        "editor": {
+          "archive": "vh-lsp-vscode-0.8.0.vsix",
+          "sha256": "2aa6289327fb882b16916dbe0e6daa144d73248d18014d5f24ef03f32f06f832",
+          "result": "passed",
+          "vscode": "1.148.0",
+          "isolated_profile": true,
+          "checks": 43,
+          "world_entry_hosts": [
+            "java"
+          ],
+          "wrong_targets": 0
         }
       }
     },
-    "learn_source_check": {
-      "command": "python3 scripts/check-learn.py --source-only",
-      "result": "passed"
-    },
-    "gradle": {
-      "command": "./gradlew test",
-      "modules": [
-        "vh-benchmarks",
-        "vh-core",
-        "vh-host",
-        "vh-lsp",
-        "vh-packaging"
-      ],
-      "result": "passed",
-      "tests": 1731,
-      "failures": 0,
-      "errors": 0,
-      "skipped": 0,
-      "platform": "macOS arm64, JDK 23.0.2",
-      "execution": "Fresh checkout, --rerun-tasks, 46 tasks executed"
-    },
-    "python_regressions": {
-      "command": "python3 -m unittest discover -s scripts/tests -p 'test_*.py'",
-      "result": "passed",
-      "tests": 243,
-      "skipped": 9,
-      "platform": "macOS arm64"
-    },
-    "bootstrap": {
-      "command": "bash scripts/check-bootstrap.sh",
-      "result": "passed",
-      "platform": "macOS arm64"
-    },
-    "lean": {
-      "command": "bash scripts/check-lean.sh",
-      "result": "passed",
-      "platform": "macOS arm64",
-      "scope": "Pinned Lean workspace, 5006- and 447-job builds, structural checks, host parity, 10 negative-audit and 6 inventory regressions. The result here is from the local run; follow the hosted run for its separate status.",
-      "hosted_run": "https://github.com/plug-obp/variohyve/actions/runs/46874859043"
-    },
-    "cross_platform_worlds": {
-      "command": "bash scripts/check-lean-platform.sh",
-      "result": "passed",
-      "launches": 150,
-      "provider_observations": 17,
-      "scope": "Java and both Lean evaluators, saved launch relocation, external providers and plugin lifecycle."
-    },
-    "public_distribution": {
-      "command": "python3 scripts/check-public-distribution.py --version 0.7.1 (all seven downloads)",
-      "result": "passed"
-    },
-    "installed_macos": {
-      "result": "passed",
-      "os": "macOS 26.6 arm64",
-      "jdk": "GraalVM CE 23.0.2",
-      "starter_examples": 22,
-      "native_packaging_checks": 15,
-      "custom_alien_checks": 26,
-      "editor": "VS Code 1.148.0 with the release VSIX from Linux"
-    },
-    "vscode_unit": {
-      "result": "passed",
-      "tests": 89,
-      "command": "npm run typecheck && npm test && npm run compile"
-    },
-    "site_regressions": {
-      "python": 14,
-      "node": 14,
-      "result": "passed"
+    "benchmarks": {
+      "latest_measured_commit": "ab03bee2d4c66b3cbbc465ae0e144092f6bab029",
+      "release_run": false
     },
     "site_validation": {
-      "releases": 9,
-      "pages": 226,
+      "result": "passed",
+      "releases": 10,
+      "preview_pages": 259,
       "public_entry_and_spec_pages": 30,
-      "local_links": 1943,
+      "local_links": 1945,
       "learn_download_buttons": 35,
       "complete_file_excerpts": 17,
       "chapter_transitions": 16,
-      "highlighted_vh_blocks": 30,
-      "highlighted_java_blocks": 3,
-      "public_help_destinations": 16,
-      "archived_pages_with_only_navigation_changes": 159
-    },
-    "installed_linux": {
-      "result": "passed",
-      "platform": "Linux arm64, offline Docker/Colima on macOS",
-      "jdk": "Temurin 23.0.2+7",
-      "starter_examples": 22,
-      "native_packaging_checks": 15,
-      "custom_alien_checks": 26,
-      "editor": "VS Code 1.90.0",
-      "isolated_editor_checks": 43,
-      "world_platform": "Java",
-      "sha256": "Release asset digests verified in the container."
-    },
-    "source_commit": "7cf68fb480bc48fb8513a595060a63fe49dffbf9",
-    "benchmarks": {
-      "latest_measured_commit": "ab03bee2d4c66b3cbbc465ae0e144092f6bab029",
-      "schedule": "Monday 04:17 UTC; main only",
-      "release_run": false
+      "archived_pages_with_only_navigation_changes": 192,
+      "browser": "Chrome 158 at 1280x900 and 390x844; lesson 15, chapter selection and fallback, Next link, downloaded source, JSON and complete station ZIP verified."
     }
   },
   "assets": [
     {
-      "name": "variohyve-0.7.1-linux.zip",
-      "bytes": 5564778,
-      "sha256": "d9ad929d506861d29f0fddb9f2cd3f08e1a03bc177d10d90531e35b5a7e509c9",
+      "name": "variohyve-0.8.0-linux.zip",
+      "bytes": 5566228,
+      "sha256": "bb42773642ddf988fa49bd38267473c1b65ad6d22693c3017fe2c7f2f07f45c9",
       "kind": "starter",
       "platform": "linux",
       "ci_artifact": "variohyve-starter-Linux"
     },
     {
-      "name": "variohyve-0.7.1-macos.zip",
-      "bytes": 5564778,
-      "sha256": "d9ad929d506861d29f0fddb9f2cd3f08e1a03bc177d10d90531e35b5a7e509c9",
+      "name": "variohyve-0.8.0-macos.zip",
+      "bytes": 5566228,
+      "sha256": "bb42773642ddf988fa49bd38267473c1b65ad6d22693c3017fe2c7f2f07f45c9",
       "kind": "starter",
       "platform": "macos",
       "ci_artifact": "variohyve-starter-macOS"
     },
     {
-      "name": "variohyve-0.7.1-windows.zip",
-      "bytes": 5565865,
-      "sha256": "a5b522ce9fcaf7c2fd01682ed14cecec9a06459acfc774e9c7e19f4b321d353e",
+      "name": "variohyve-0.8.0-windows.zip",
+      "bytes": 5567326,
+      "sha256": "69bc6b4f741a1dd9ece02d431e76171909ab2c85c4e3d896ceee1f6b51058d70",
       "kind": "starter",
       "platform": "windows",
       "ci_artifact": "variohyve-starter-Windows"
     },
     {
-      "name": "variohyve-packaging-0.7.1-linux.zip",
-      "bytes": 5455452,
-      "sha256": "f13c8458d3eb3d2cf2181fad9af6c42b6ad77827141f5963639e33099e454443",
+      "name": "variohyve-packaging-0.8.0-linux.zip",
+      "bytes": 5456215,
+      "sha256": "add8116425b4c7a342c11065ea3de9bfa7c97640bfcebc5c8582961f441311c1",
       "kind": "packaging",
       "platform": "linux",
       "ci_artifact": "variohyve-starter-Linux"
     },
     {
-      "name": "variohyve-packaging-0.7.1-macos.zip",
-      "bytes": 5455452,
-      "sha256": "f13c8458d3eb3d2cf2181fad9af6c42b6ad77827141f5963639e33099e454443",
+      "name": "variohyve-packaging-0.8.0-macos.zip",
+      "bytes": 5456215,
+      "sha256": "add8116425b4c7a342c11065ea3de9bfa7c97640bfcebc5c8582961f441311c1",
       "kind": "packaging",
       "platform": "macos",
       "ci_artifact": "variohyve-starter-macOS"
     },
     {
-      "name": "variohyve-packaging-0.7.1-windows.zip",
-      "bytes": 5456267,
-      "sha256": "5cae71bd3b5036d66275f39da84ec367c3a22d30972229c86f95af881947c606",
+      "name": "variohyve-packaging-0.8.0-windows.zip",
+      "bytes": 5457043,
+      "sha256": "009ee2a7cc6099ffc626cad346dec5c1f987a26f208d8ab89bb920bc54e98d1c",
       "kind": "packaging",
       "platform": "windows",
       "ci_artifact": "variohyve-starter-Windows"
     },
     {
-      "name": "vh-lsp-vscode-0.7.1.vsix",
-      "bytes": 5617292,
-      "sha256": "d43b188bc12f83ff570716d0a748defef703d9d80c1dc16c4b9f4b725086363c",
+      "name": "vh-lsp-vscode-0.8.0.vsix",
+      "bytes": 5618292,
+      "sha256": "2aa6289327fb882b16916dbe0e6daa144d73248d18014d5f24ef03f32f06f832",
       "kind": "extension",
       "platform": "universal",
       "ci_artifact": "variohyve-extension-Linux"
     }
   ],
   "release_limitations": [
-    "Windows validation covers the command line and VSIX packaging. The installed editor was exercised on the Linux and macOS configurations recorded above."
+    "The public archives ship the Java implementation. The release VSIX ran on Ubuntu with VS Code 1.90.0 and on macOS with VS Code 1.148.0. Windows CI exercised the CLI, the extension tests and VSIX packaging."
   ]
 }

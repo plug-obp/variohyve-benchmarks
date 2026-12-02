@@ -76,7 +76,7 @@ callbacks are its library/boundary choices. Native number and text libraries
 have their own contracts; these lessons do not claim to run unchanged in a
 scalar-free Lean world. Java–Lean differential tests compare results, failures,
 aliases and effects on supported shared inputs. They do not prove the Java VM
-or arbitrary foreign adapters correct. The [conformance map](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.7.1/reference/conformance.html#specification-java-and-lean)
+or arbitrary foreign adapters correct. The [conformance map](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.0/reference/conformance.html#specification-java-and-lean)
 connects the specification, tests and Lean proof scope.
 
 ## Three layers of a world

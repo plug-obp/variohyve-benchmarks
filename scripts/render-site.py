@@ -16,8 +16,9 @@ def render(root=ROOT):
     pdf = manifest['additional_validation']['documentation']['spec_pdf']['path']
     if not (root / pdf).is_file():
         raise ValueError('Current specification PDF is missing')
+    pdf_label = Path(pdf).stem.removeprefix('variohyve-spec-')
     values = dict(version=manifest['version'], date=manifest['date'], spec_pdf=pdf,
-                  spec_date=Path(pdf).stem.removeprefix('variohyve-spec-'))
+                  spec_date=re.sub(r'-v\d+\.\d+\.\d+$', '', pdf_label))
     template = Template((root / 'templates/home.html').read_text())
     (root / 'index.html').write_text(template.substitute({key:html.escape(value, quote=True) for key,value in values.items()}))
     navigation = (START + '<aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em">'

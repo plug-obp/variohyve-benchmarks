@@ -4,21 +4,46 @@ The starter lessons supply a ready-made JavaHostKernel. In your own world, you
 choose the objects an application receives. You can even run the same client
 with a test collaborator that checks what the client did.
 
-## Run the same client in two worlds
+## Pass a value from the command line
 
-From the starter's `learn` directory, run the two saved worlds in the included
-station project. The packaging archive also includes this project under
-`examples/world-first`.
+From the starter's `learn` directory, open the station project and try its probe.
+On Windows use `..\..\bin\variohyve-java-cli.bat` for the launcher in this section.
 
 ```sh
-../bin/variohyve-java-cli run --launch ../examples/world-first/Application.world.json
-../bin/variohyve-java-cli run --launch ../examples/world-first/Tests.world.json
+cd ../examples/world-first
+../../bin/variohyve-java-cli run Probe.vh --reading="Pump 17" --send sample
 ```
 
-The first command prints `"Station ready"`. The second prints `"PASS"`. Both
-worlds load `Client.vh`, whose `announce(to)` method sends `ready` to its
-argument. The application supplies a receiver that returns the station message.
-The test supplies a receiver that expects the notification and reports success.
+The command prints `"Pump 17"`. The probe receives one input called `reading`.
+Once the probe exists, `--send sample` asks it to return the reading. The
+quotes keep the words together in the shell. Try `--reading=007` and you get
+`"007"`, with both leading zeros. Change it to `--reading=int:7` to pass
+the number `7`.
+
+## Run the same client in two worlds
+
+`Application.vh` loads `Client.vh` using a file reader and a module importer.
+Its header declares both inputs. Give it those capabilities with `cap:` and
+enable the text literals used in its source with `--source-entry=host-scalars`.
+
+```sh
+../../bin/variohyve-java-cli run --source-entry=host-scalars Application.vh --files=cap:files --importModule=cap:importModule --send run
+```
+
+The application prints `"Station ready"`. Its client sends `ready` to the
+receiver the application gives it. The test world supplies a receiver that
+checks for the same notification.
+
+When you want to share a command or run it from the editor, a saved world
+keeps the arguments together. The project includes one saved launch for the
+application above and another for its tests.
+
+```sh
+../../bin/variohyve-java-cli run --launch Application.world.json
+../../bin/variohyve-java-cli run --launch Tests.world.json
+```
+
+The application prints the same message. The test prints `"PASS"`.
 
 To try this in VS Code, open the installation's `examples/world-first` folder.
 Use **Select Run World** for `Application.world.json` and **Select Test World**

@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-392139bd.js";
+            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.7.1. Source <code>7cf68fb480bc</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.0. Source <code>af0266082ba0</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="foreign-semantic-values-and-the-alienexpat-boundary"><a class="header" href="#foreign-semantic-values-and-the-alienexpat-boundary">Foreign Semantic Values and the Alien/Expat Boundary</a></h1>
 <p><a id="design-principles"></a></p>
 <p>Foreign systems retain their semantics and execution mechanisms. An <strong>Alien</strong>
@@ -337,7 +337,7 @@ resource diagnostic; they offer no foreign continuation transfer. This differs
 from <a href="formal-core.html#execution-budgets-and-resumption">native session budget suspension</a>,
 which retains its continuation for explicit resume. Neither mechanism introduces
 source-level resumable conditions or revives an aborted callback. See the
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
 <p><a id="java-host-exit-limits"></a></p>
 <p>The boundary contract does not turn arbitrary host termination into a language
 failure. The Java adapter’s precise translation and cleanup scope is documented
@@ -360,7 +360,7 @@ transfer. Such support does not change the lexical target of <code>^</code>, rev
 retired home, or bypass initializer phase restrictions. Crossing support and
 its transfer protocol are deferred; the default barrier must not be disabled
 without implementing a supporting agreement. See the
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
 <p><a id="execution-authority"></a></p>
 <h3 id="control-tokens-and-execution-agreements"><a class="header" href="#control-tokens-and-execution-agreements">Control Tokens and Execution Agreements</a></h3>
 <p>Ordinary native transitions require execution authority under an explicit
@@ -642,14 +642,14 @@ observations, validation before reclamation, and agreed weak-reference,
 finalization and participant-loss behavior. Missing or incomplete cooperation
 retains conservatively. No universal foreign collector, introspection mechanism
 or cycle-collection algorithm is prescribed. See the
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
 <h3 id="foreign-kinds-and-capability-contracts"><a class="header" href="#foreign-kinds-and-capability-contracts">Foreign Kinds and Capability Contracts</a></h3>
 <p>An adapter may classify a value as callable, pointer, struct or endpoint; these
 are foreign contracts, not native classes. Analysis needs explicit assumptions
 about effects, callbacks, blocking, determinism and state changes. Unknown
 behavior stays opaque. General contract metadata, provenance registries and
 foreign reflection remain unimplemented; see the
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
 <h2 id="explicit-vm-service-capabilities"><a class="header" href="#explicit-vm-service-capabilities">Explicit VM Service Capabilities</a></h2>
 <p>The public foreign boundary exposes ordinary transport, explicit mirror grants
 and call-associated callback admission over a private backend owner. A host
@@ -672,7 +672,7 @@ or receipt evidence, so import recovers the object. Returning its raw backend
 representation as a foreign value is
 invalid. Any future representation-sensitive service requires explicit authority
 and private unwrapping without adding raw-world access to public Expats. See
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
 <p>The <a href="./tooling-architecture.html#admitted-source-services">admitted source services</a>
 use this route to evaluate captured source with an explicit object context or
 instantiate an isolated module. They share active admission, budgets, callback
@@ -684,7 +684,7 @@ as an ordinary constructor argument and send observations to it without
 dispatching through the subject. The embedding may grant a subset of its
 operations and supply the two values returned by its predicates. A restricted
 view has its own identity and ordinary lookup applies to the operations it
-exposes. <a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
+exposes. <a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -778,7 +778,7 @@ Aliens and codec values return false because they have no native membership.</p>
 <p>These are structural identity tests, not proofs that a selector is supported or
 that a contribution’s behavior remains effective after overriding. They do not
 establish trust in a subclass or authorize its behavior. The
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
 records the routing and capability tradeoffs.</p>
 
                     </main>

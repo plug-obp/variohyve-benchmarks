@@ -1,3 +1,21 @@
+# Plain command-line arguments in preview 0.8.0
+
+Source tag `v0.8.0` pins `af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d`.
+[Lesson 15](preview/versions/0.8.0/learn/15-worlds.html) starts with a terminal
+command and a text reading. The next examples introduce a typed integer,
+a file reader, and a saved launch. Existing launch descriptions have a
+[migration example](preview/versions/0.8.0/reference/changelog.html).
+
+The [build manifest](preview/versions/0.8.0/manifest.json) records the three
+tagged platform builds, seven download hashes, 234 cross-host launches, and
+the extracted starter, packaging and editor checks. The published course was
+rendered from the macOS starter and compared with the Linux and Windows ZIPs.
+The revised specification includes the saved-world format and deployment ABI.
+It has a [separate PDF](spec/variohyve-spec-2026-12-02-v0.8.0.pdf) for this
+edition. Earlier downloads, lessons and PDFs retain their versioned URLs.
+
+---
+
 # World-first public preview — 0.7.1
 
 Source tag `v0.7.1` pins `7cf68fb480bc48fb8513a595060a63fe49dffbf9`

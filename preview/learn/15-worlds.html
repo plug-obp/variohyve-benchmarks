@@ -5,24 +5,42 @@
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
   <body><a class="skip" href="#lesson">Skip to lesson</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Tutorial navigation"><a href="./">All lessons</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.7.1" data-page="learn/15-worlds.html"><span>Preview v0.7.1</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.0" data-page="learn/15-worlds.html"><span>Preview v0.8.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-  <main id="lesson" class="lesson"><p class="eyebrow">LEARN VARIOHYVE · V0.7.1</p><h1 id="from-starter-to-your-own-world">From starter to your own world</h1>
+  <main id="lesson" class="lesson"><p class="eyebrow">LEARN VARIOHYVE · V0.8.0</p><h1 id="from-starter-to-your-own-world">From starter to your own world</h1>
 <p>The starter lessons supply a ready-made JavaHostKernel. In your own world, you
 choose the objects an application receives. You can even run the same client
 with a test collaborator that checks what the client did.</p>
-<h2 id="run-the-same-client-in-two-worlds">Run the same client in two worlds</h2>
-<p>From the starter's <code>learn</code> directory, run the two saved worlds in the included
-station project. The packaging archive also includes this project under
-<code>examples/world-first</code>.</p>
-<pre><code class="hljs language-sh">../bin/variohyve-java-cli run --launch ../examples/world-first/Application.world.json
-../bin/variohyve-java-cli run --launch ../examples/world-first/Tests.world.json
+<h2 id="pass-a-value-from-the-command-line">Pass a value from the command line</h2>
+<p>From the starter's <code>learn</code> directory, open the station project and try its probe.
+On Windows use <code>..\..\bin\variohyve-java-cli.bat</code> for the launcher in this section.</p>
+<pre><code class="hljs language-sh"><span class="hljs-built_in">cd</span> ../examples/world-first
+../../bin/variohyve-java-cli run Probe.vh --reading=<span class="hljs-string">&quot;Pump 17&quot;</span> --send sample
 </code></pre>
 
-<p>The first command prints <code>&quot;Station ready&quot;</code>. The second prints <code>&quot;PASS&quot;</code>. Both
-worlds load <code>Client.vh</code>, whose <code>announce(to)</code> method sends <code>ready</code> to its
-argument. The application supplies a receiver that returns the station message.
-The test supplies a receiver that expects the notification and reports success.</p>
+<p>The command prints <code>&quot;Pump 17&quot;</code>. The probe receives one input called <code>reading</code>.
+Once the probe exists, <code>--send sample</code> asks it to return the reading. The
+quotes keep the words together in the shell. Try <code>--reading=007</code> and you get
+<code>&quot;007&quot;</code>, with both leading zeros. Change it to <code>--reading=int:7</code> to pass
+the number <code>7</code>.</p>
+<h2 id="run-the-same-client-in-two-worlds">Run the same client in two worlds</h2>
+<p><code>Application.vh</code> loads <code>Client.vh</code> using a file reader and a module importer.
+Its header declares both inputs. Give it those capabilities with <code>cap:</code> and
+enable the text literals used in its source with <code>--source-entry=host-scalars</code>.</p>
+<pre><code class="hljs language-sh">../../bin/variohyve-java-cli run --<span class="hljs-built_in">source</span>-entry=host-scalars Application.vh --files=<span class="hljs-built_in">cap</span>:files --importModule=<span class="hljs-built_in">cap</span>:importModule --send run
+</code></pre>
+
+<p>The application prints <code>&quot;Station ready&quot;</code>. Its client sends <code>ready</code> to the
+receiver the application gives it. The test world supplies a receiver that
+checks for the same notification.</p>
+<p>When you want to share a command or run it from the editor, a saved world
+keeps the arguments together. The project includes one saved launch for the
+application above and another for its tests.</p>
+<pre><code class="hljs language-sh">../../bin/variohyve-java-cli run --launch Application.world.json
+../../bin/variohyve-java-cli run --launch Tests.world.json
+</code></pre>
+
+<p>The application prints the same message. The test prints <code>&quot;PASS&quot;</code>.</p>
 <p>To try this in VS Code, open the installation's <code>examples/world-first</code> folder.
 Use <strong>Select Run World</strong> for <code>Application.world.json</code> and <strong>Select Test World</strong>
 for <code>Tests.world.json</code>. Keep <code>Client.vh</code> open and choose <strong>Run World</strong> or
@@ -242,4 +260,4 @@ budget of their active entry; neither resets it.</p>
 <p>Next: <a href="16-native-packages.html">Publish and consume a tiny native package</a> ·
 <a href="index.html">Back to the lessons</a>.</p>
 </main>
-  <footer class="wrap"><p>Public preview v0.7.1 · Download the files shown in each lesson. Recipe projects use the packaging tools.</p><a href="../">Back to the preview</a></footer></body></html>
+  <footer class="wrap"><p>Public preview v0.8.0 · Download the files shown in each lesson. Recipe projects use the packaging tools.</p><a href="../">Back to the preview</a></footer></body></html>

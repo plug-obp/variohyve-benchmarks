@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changelog · VarioHyve v0.7.1</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changelog · VarioHyve v0.8.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
 <link data-version-navigation rel="stylesheet" href="../versions.css">
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.7.1" data-page="reference/changelog.html"><span>Preview v0.7.1</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.0" data-page="reference/changelog.html"><span>Preview v0.8.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.7.1</p><p>This public reference is rendered from the v0.7.1 source commit <code>7cf68fb480bc48fb8513a595060a63fe49dffbf9</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="changelog">Changelog</h1>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.8.0</p><p>This public reference is rendered from the v0.8.0 source commit <code>af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="changelog">Changelog</h1>
 <p>User-visible changes to the public VarioHyve preview. Preview versions may change
 the Java embedding API. Java 23 is required and is not bundled.</p>
+<h2 id="080--2026-12-02">0.8.0 — 2026-12-02</h2>
+<ul>
+<li>Pass ordinary text directly to a world. <code>--reading=007</code> keeps its leading
+zeros. Use <code>int:42</code> for an integer and <code>cap:files</code> for a file reader.
+The same spellings work for ordered arguments after <code>--send</code>. The optional
+<code>json:</code> form still accepts a string or signed 64-bit integer.</li>
+<li>Learn VarioHyve introduces direct commands before saving a world for VS Code
+or deployment. To migrate a saved world, prefix each provision reference in
+its bindings and action arguments with <code>cap:</code>, then set its format to
+<code>variohyve-world-2</code>. Existing <code>json:</code> operands retain their meaning.
+Repackage saved-world deployments for this release.</li>
+</ul>
 <h2 id="071--2026-12-02">0.7.1 — 2026-12-02</h2>
 <ul>
 <li>Use one Java launcher, <code>variohyve-java-cli</code>, in the starter, packaging tools
@@ -87,7 +99,7 @@ extension <strong>0.6.0</strong>; the installation lesson points to this release
 </ul>
 <p>Source/native proof integration, the full Lean audit, Java tests and cross-VM
 conformance checks pass. The
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/seedless-language-and-explicit-values.md" title="Private source repository; access required">accepted design note</a>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/seedless-language-and-explicit-values.md" title="Private source repository; access required">accepted design note</a>
 records the contract, validation evidence and proof boundaries.</p>
 <h2 id="050--2026-10-28">0.5.0 — 2026-10-28</h2>
 <p>Release the native execution and frontend refinements before the seedless
@@ -242,4 +254,4 @@ Run/Test/Stop commands.</li>
 <p>Downloads and per-release checksums:
 <a href="https://github.com/plug-obp/variohyve-benchmarks/releases">public preview releases</a>.</p>
 </main>
-<footer class="wrap"><p>Supplemental reference · VarioHyve v0.7.1</p><a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/CHANGELOG.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.8.0</p><a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/CHANGELOG.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

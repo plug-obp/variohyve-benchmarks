@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-392139bd.js";
+            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.7.1. Source <code>7cf68fb480bc</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.0. Source <code>af0266082ba0</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="message-sends"><a class="header" href="#message-sends">Message Sends</a></h1>
 <p>A selector is a name/arity pair. Ordinary access, invocation and assignment
 all send messages; there is no public direct field access or separate binding
@@ -344,7 +344,7 @@ failure is cached and propagated.</p>
 target; their computations may have effects and must produce native classes,
 excluding metaclasses. Explicit bracketed constructor arguments remain deferred until
 construction. See <a href="objects-and-classes.html">class realization</a> and the
-<a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/docs/design-notes/unified-callable-lookup.md">accepted decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/docs/design-notes/unified-callable-lookup.md">accepted decision</a> <small>(source access required)</small>.</p>
 <h2 id="cascade-"><a class="header" href="#cascade-">Cascade (<code>..</code>)</a></h2>
 <p>A cascade evaluates its receiver once and sends every arm to that saved receiver.
 Arms execute left-to-right; each arm’s arguments execute immediately before its
@@ -387,7 +387,7 @@ send select different receivers.</p>
 </div>
 <p>There is no <code>super..a..b</code> syntax: <code>super</code> is not a receiver value.
 Assignment has a separate <a href="syntactic-sugar.html#the-cascade-fence">cascade fence</a>.
-The precise grammar is <a href="https://github.com/plug-obp/variohyve/blob/7cf68fb480bc48fb8513a595060a63fe49dffbf9/vh-core/src/main/antlr/vh.g4">vh.g4</a> <small>(source access required)</small>.</p>
+The precise grammar is <a href="https://github.com/plug-obp/variohyve/blob/af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d/vh-core/src/main/antlr/vh.g4">vh.g4</a> <small>(source access required)</small>.</p>
 
                     </main>
 

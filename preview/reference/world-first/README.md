@@ -1,20 +1,17 @@
 # Run a project as a world
 
-This project has one client, an application world, and a test world. Put the
-Java distribution's `bin` directory on your path and run these commands from
-the project directory (or pass absolute paths to the launch files). If you
-have the Lean CLI installed separately, you can also run every example here
-by using `variohyve-lean-cli` with the same arguments.
+Put the Java distribution's `bin` directory on your path, change into its
+`examples/world-first` directory, and pass a station label to [Probe.vh](Probe.vh).
+If you use the Lean CLI, substitute `variohyve-lean-cli` in every example.
 
 ```sh
-variohyve-java-cli run --launch Application.world.json
-variohyve-java-cli run --launch Tests.world.json
-variohyve-java-cli run --launch Station.world.json
+variohyve-java-cli run Probe.vh --reading="Pump 17" --send sample
 ```
 
-The results are `"Station ready"`, `"PASS"`, and `42`. Each process resolves
-source paths relative to the saved file. The Java tools distribution includes
-this directory under `examples/world-first`.
+This prints `"Pump 17"`. The named input `reading` supplies the value during
+construction. The optional `--send sample` asks the result for that value.
+Try `--reading=007` to get the text `"007"`, or `--reading=int:7` to get
+the number `7`.
 
 ## Choose a source form
 
@@ -22,22 +19,27 @@ Use a named module for a maintained world. [Application.vh](Application.vh)
 starts with `class Application[files, importModule]`. The header tells a reader
 which capabilities the application receives. Its initializer uses both to
 construct the client, and its `run` method uses the resulting private slot.
-The test world and JSON model declare their own inputs in the same way.
+To run the application, give it the project reader and module importer.
+`--source-entry=host-scalars` lets its source use text literals.
+
+```sh
+variohyve-java-cli run --source-entry=host-scalars Application.vh --files=cap:files --importModule=cap:importModule --send run
+```
+
+The application prints `"Station ready"`. The `cap:` prefix requests a
+capability by name. Both the test world and the JSON model declare their own
+inputs in the same way.
 
 For a short anonymous factory, [Probe.vh](Probe.vh) spells out
 `fun(reading) { { pub sample { reading } } }`. The fixture invokes the
 function once and then sends the requested action to the object it returns.
 
-```sh
-variohyve-java-cli run Probe.vh --reading=json:42 --send sample
-```
-
-This prints `42`. For a scratch version, save just
+For a scratch version, save just
 `{ pub sample { reading } }` as `Scratch.vh`. On either host, `--show-entry`
 displays the implicit function the fixture supplies around the literal.
 
 ```sh
-variohyve-java-cli run --show-entry Scratch.vh --reading=json:42
+variohyve-java-cli run --show-entry Scratch.vh --reading="Pump 17"
 ```
 
 The preview shows `fun(reading)` surrounding the object. The object owns
@@ -45,6 +47,19 @@ its normal receiver and methods. Removing `--show-entry` and adding
 `--send sample` runs the example.
 
 ## Keep editing the client
+
+When you want to repeat or share an invocation, a saved world records the
+target, bindings and action. These launches run the same application as above
+and a test of its client. They print `"Station ready"` and `"PASS"`.
+
+```sh
+variohyve-java-cli run --launch Application.world.json
+variohyve-java-cli run --launch Tests.world.json
+```
+
+Paths in a saved world resolve relative to that file. Its operands use the same
+spelling as the CLI. For example, the test's `frameworkSource` is simply
+`"ExpectReady.vh"` in the JSON file.
 
 In a trusted VS Code workspace, use **Select Run World** to choose
 [Application.world.json](Application.world.json) and **Select Test World** to
@@ -85,12 +100,13 @@ whose header is `class Pump[document]`, and sends `validate/0` to the resulting 
 method returns the first pump's capacity as a signed 64-bit integer.
 
 ```sh
+variohyve-java-cli run --launch Station.world.json
 variohyve-java-cli run --json-entry data --json-entry project/pump=Pump.vh --source-entry=data station.json --send kind
 variohyve-java-cli run --json-entry data --json-entry project/pump=Pump.vh --source-entry=project/pump station.json --send station
 ```
 
-These commands print `"object"` and `"North"`. Remove the explicit source
-entry from either command to see both candidate names. Automatic selection
+These commands print `42`, `"object"` and `"North"`. Remove the explicit source
+entry from either direct command to see both candidate names. Automatic selection
 requires a single match or a configured default. A registered model receives
 only `document` and its explicitly supplied construction arguments.
 

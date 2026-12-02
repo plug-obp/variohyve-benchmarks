@@ -28,3 +28,9 @@ class SiteTests(unittest.TestCase):
             renderer.render(root)
             self.assertIn('v0.7.0',(root/'index.html').read_text())
             self.assertNotIn('v0.6.1',(root/'index.html').read_text())
+            pdf = 'spec/variohyve-spec-2026-12-02-v0.8.0.pdf'
+            (root/pdf).write_bytes(b'new edition')
+            record['additional_validation']['documentation']['spec_pdf']['path'] = pdf
+            (root/'preview/manifest.json').write_text(json.dumps(record))
+            renderer.render(root)
+            self.assertIn(f'{pdf} 2026-12-02 ', (root/'index.html').read_text())
