@@ -1,8 +1,8 @@
 # Install and say hello
 
 To run your first program, install JDK 23 or newer (tested with JDK 23) and
-download the VarioHyve 0.8.0 starter archive. If you use VS Code, download
-the matching extension (`.vsix`) as well. [Public release downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.0/)
+download the VarioHyve 0.8.1 starter archive. If you use VS Code, download
+the matching extension (`.vsix`) as well. [Public release downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.1/)
 
 Extract the starter archive into a folder of your choice. It contains `bin`,
 `lib`, `contracts` and `learn`. Check your Java installation:
@@ -61,7 +61,7 @@ and use `variohyve-java-cli starter` from any directory.
 ## Use VS Code
 
 1. Open VS Code's Extensions view, choose **Install from VSIX...**, and select
-   `vh-lsp-vscode-0.8.0.vsix`.
+   `vh-lsp-vscode-0.8.1.vsix`.
 2. Open the starter's `learn` folder and trust it when you want to run its code.
 3. If Java is not found, set **Vh: Java Home** (`vh.javaHome`) to the JDK folder.
 4. Open `examples/hello.vh`. In the Command Palette select
@@ -121,7 +121,7 @@ that file alone is not evidence of a Windows smoke test.
 [Next: Values, messages and input](02-values-and-input.md)
 
 For an application with explicit native dependencies and a portable deployment,
-use the [packaging distribution or the bundled VS Code tools](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.0/reference/getting-started.html).
+use the [packaging distribution or the bundled VS Code tools](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.1/reference/getting-started.html).
 The public release downloads include `variohyve-packaging-*.zip` alongside the
 starter archive and VSIX. The packaging guide covers creating a project, native
 tests, packaging and running the output without the original installation.

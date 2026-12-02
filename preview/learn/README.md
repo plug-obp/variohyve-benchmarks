@@ -38,12 +38,14 @@ You can now organize a small application and check how its pieces work together.
 
 ## Go further when you need it
 
-These lessons are optional. Choose Java integration when you have an existing
-tool to connect. In lesson 15, pass a value on the command line, give a world
-its capabilities, then save the settings you want to share.
+Choose the lesson that matches what you want to build. In lesson 13, a
+VarioHyve application asks a Java label maker for a greeting. In lesson 14,
+a Java application asks a VarioHyve calculator for a number. You can try
+either direction first. In lesson 15, pass a value on the command line, give
+a world its capabilities, then save the settings you want to share.
 
-13. [Add a capability written in Java](13-java-capability.md)
-14. [Call VarioHyve from Java](14-embedding.md)
+13. [Use a Java Alien from VarioHyve](13-java-capability.md)
+14. [Use a VarioHyve calculator from Java](14-embedding.md)
 15. [From starter to your own world](15-worlds.md)
 16. [Publish and consume a tiny native package](16-native-packages.md)
 
@@ -51,4 +53,4 @@ Keep the [starter reference](reference.md) handy while editing. The
 [runnable examples](examples/README.md) and [recipe projects](projects/README.md)
 collect the lesson files and contributor checks.
 
-This edition accompanies VarioHyve **0.8.0**. [Matching downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.0/)
+This edition accompanies VarioHyve **0.8.1**. [Matching downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.1/)

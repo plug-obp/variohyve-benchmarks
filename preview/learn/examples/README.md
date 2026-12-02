@@ -7,9 +7,12 @@ for commands from the starter's `learn` folder.
 `intentional-failures/` is separate from the passing tests. Its assertion and
 runtime-error cases are teaching exercises and must return a nonzero status.
 
-`java/use-label.vh` and `java/calculator.vh` are components launched by their
-Java clients. `java/LabelMaker.vh` is a documentation-only API declaration:
-the checker parses it without executing its holes.
+In [lesson 13](../13-java-capability.md), the VarioHyve application
+[Welcome.vh](../projects/label-maker/Welcome.vh) calls the Java adapter
+[LabelMaker.java](java/LabelMaker.java). [LabelMaker.vh](java/LabelMaker.vh)
+describes the adapter’s public protocol. In [lesson 14](../14-embedding.md),
+the Java caller [Embed.java](java/Embed.java) constructs
+[calculator.vh](java/calculator.vh) and sends it `twice`.
 
 [manifest.json](manifest.json) identifies every complete VarioHyve example,
 input/output fixtures and expected exit status. The repository checker runs
@@ -33,9 +36,11 @@ with `variohyve-java-cli starter run`. After the review desk in `federation.vh`,
 
 ## Course files and contributor checks
 
-Lessons 1–14 use the Java starter with JavaHostKernel. This folder contains their
-programs, Java clients, test suites and reviewed output fixtures. Lessons 15 and
-16 use the [recipe projects](../projects/README.md) and the separate
+This folder contains the starter programs for lessons 1–12, the Java adapter
+for lesson 13, the Java caller and VarioHyve calculator for lesson 14, and
+their test and output fixtures. The [recipe projects](../projects/README.md)
+include the label maker application and the worlds for lessons 15 and 16.
+Lesson 16 also uses the
 [native multiplier package](../packages/multiplier/README.md).
 
 From the source repository root, after building the starter distribution, run:

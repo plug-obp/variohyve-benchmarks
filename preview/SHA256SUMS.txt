@@ -1,7 +1,7 @@
-bb42773642ddf988fa49bd38267473c1b65ad6d22693c3017fe2c7f2f07f45c9  variohyve-0.8.0-linux.zip
-bb42773642ddf988fa49bd38267473c1b65ad6d22693c3017fe2c7f2f07f45c9  variohyve-0.8.0-macos.zip
-69bc6b4f741a1dd9ece02d431e76171909ab2c85c4e3d896ceee1f6b51058d70  variohyve-0.8.0-windows.zip
-add8116425b4c7a342c11065ea3de9bfa7c97640bfcebc5c8582961f441311c1  variohyve-packaging-0.8.0-linux.zip
-add8116425b4c7a342c11065ea3de9bfa7c97640bfcebc5c8582961f441311c1  variohyve-packaging-0.8.0-macos.zip
-009ee2a7cc6099ffc626cad346dec5c1f987a26f208d8ab89bb920bc54e98d1c  variohyve-packaging-0.8.0-windows.zip
-2aa6289327fb882b16916dbe0e6daa144d73248d18014d5f24ef03f32f06f832  vh-lsp-vscode-0.8.0.vsix
+db3a9c961c3a342700b12779a831e69bd68046411815659667a34fb4edfc2206  variohyve-0.8.1-linux.zip
+db3a9c961c3a342700b12779a831e69bd68046411815659667a34fb4edfc2206  variohyve-0.8.1-macos.zip
+9e7723e59d7d99bdbb0fa1ded0f5a3493eb3cfe6d106897df16480acda3c1827  variohyve-0.8.1-windows.zip
+98c8b0ff1e4912433add51f508a098fe2df5adb2420f50a145e4d310d8e441c9  variohyve-packaging-0.8.1-linux.zip
+98c8b0ff1e4912433add51f508a098fe2df5adb2420f50a145e4d310d8e441c9  variohyve-packaging-0.8.1-macos.zip
+758be6c2ec1de09b57a4a59e467173077bac6731d0679bddbe7618c3174028b5  variohyve-packaging-0.8.1-windows.zip
+4e01e7c7460fb0cca08152fca025d2e52b09a958dfe7cfd65d4c335234f91b3b  vh-lsp-vscode-0.8.1.vsix

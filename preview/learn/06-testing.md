@@ -141,6 +141,6 @@ the same starter throughout. The [course contents](README.md#build-useful-progra
 shows the steps and their outcomes.
 
 If you already have an external tool in mind, you can go straight to
-[Add a capability written in Java](13-java-capability.md).
+[Use a Java Alien from VarioHyve](13-java-capability.md).
 
 [Next: Give each step a name](07-named-methods.md)

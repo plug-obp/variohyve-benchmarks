@@ -14,8 +14,10 @@ manifest = json.loads((ROOT / 'preview/manifest.json').read_text())
 version = manifest['version']
 pdf = manifest['additional_validation']['documentation']['spec_pdf']['path']
 home = (ROOT / 'index.html').read_text()
-assert f'v{version}' in home and pdf in home, 'Homepage release/PDF disagrees with manifest'
-assert set(re.findall(r'v(\d+\.\d+\.\d+)', home)) == {version}, 'Stale homepage release label'
+pdf_link = f'href="{pdf}"'
+assert f'v{version}' in home and pdf_link in home, 'Homepage release/PDF disagrees with manifest'
+# A tutorial release may link the specification PDF from the edition that built it.
+assert set(re.findall(r'v(\d+\.\d+\.\d+)', home.replace(pdf_link, ''))) == {version}, 'Stale homepage release label'
 paths = [ROOT / 'index.html', ROOT / 'dev/bench/index.html', ROOT / 'dev/bench/test-reports/index.html', *sorted((ROOT / 'spec').glob('*.html'))]
 count = 0
 for path in paths:

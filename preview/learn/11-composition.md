@@ -88,8 +88,8 @@ Try changing the friendly checker's message, adding a fourth review, or giving
 the second desk a new `Notebook()`. Predict the output, then run the program.
 You already have the pieces to make these choices yourself.
 
-When you are ready to connect a real external tool, [lesson 13](13-java-capability.md)
-shows how a Java capability answers an ordinary VarioHyve message.
+When you are ready to connect an external tool, [lesson 13](13-java-capability.md)
+shows how a VarioHyve application uses a Java label maker.
 [Lessons 15](15-worlds.md) and [16](16-native-packages.md) take that idea into a
 recipe: the same application can receive a native package or a Java provider,
 then carry its chosen ingredients in a deployment.

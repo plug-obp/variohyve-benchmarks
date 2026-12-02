@@ -1,0 +1,8 @@
+{
+  "format": "variohyve-launch-1",
+  "root": ".",
+  "alienRoot": ".",
+  "recipe": "Start.vh",
+  "selector": "greet",
+  "arguments": []
+}

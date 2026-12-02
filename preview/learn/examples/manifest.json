@@ -2,7 +2,6 @@
   "version": 1,
   "java_sources": [
     "java/LabelMaker.java",
-    "java/UseLabel.java",
     "java/Embed.java",
     "java/CheckContract.java"
   ],
@@ -107,14 +106,6 @@
           "reason": "UNRESOLVED_HOLE"
         }
       ]
-    },
-    {
-      "name": "java-capability",
-      "mode": "java",
-      "main": "UseLabel",
-      "source": "java/use-label.vh",
-      "stdout": "fixtures/use-label.out",
-      "exit": 0
     },
     {
       "name": "java-embedding",

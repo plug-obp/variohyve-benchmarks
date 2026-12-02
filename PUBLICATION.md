@@ -1,3 +1,27 @@
+# Java interoperability in preview 0.8.1
+
+Source tag `v0.8.1` pins `934374ed4d462d9a904e6876d1a0d337f969a766`.
+[Lesson 13](preview/versions/0.8.1/learn/13-java-capability.html) builds a Java
+label maker, packages its JAR with a SHA-256 digest, and imports it into a
+VarioHyve application. [Lesson 14](preview/versions/0.8.1/learn/14-embedding.html)
+takes the other direction. A Java caller sends `twice(21)` to a VarioHyve
+calculator and prints `42`.
+
+The [release manifest](preview/versions/0.8.1/manifest.json) identifies the
+tagged jobs, downloadable archives, and course comparison across the platform
+starter ZIPs. The extracted-starter check builds the lesson 13 provider using
+the shipped Java API, runs the two documented greetings, and verifies the
+provider’s rejection of a blank name. It also compiles and runs the Java
+caller from lesson 14.
+
+The [HTML specification](spec/index.html) was rebuilt with links to the 0.8.1
+public references and the tagged private source. The
+[specification PDF](spec/variohyve-spec-2026-12-02-v0.8.0.pdf) retains the
+0.8.0 bytes and source revision. Both tags identify the same `docs/spec`
+tree, `f8498b64cd06a774f33ebf2e159e60381d8911f1`.
+
+---
+
 # Plain command-line arguments in preview 0.8.0
 
 Source tag `v0.8.0` pins `af0266082ba0eeee347a3f915f6f2c8bbf1a7a6d`.

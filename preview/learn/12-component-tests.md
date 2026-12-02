@@ -138,10 +138,11 @@ You can organize calculations, keep related data together, select and summarize
 it, customize a report, and test components together. Try applying that sequence
 to a book list or a supply cupboard of your own.
 
-For an external collaborator, continue to the Java capability lesson. To move
+To give a VarioHyve application a Java collaborator, try the label maker below. To call a
+VarioHyve component from an existing Java program, try [the calculator](14-embedding.md). To move
 shared code into separate source files, the [worlds lesson](15-worlds.md) shows
 an application assembled from explicit inputs.
 
-[Try next: Add a capability written in Java](13-java-capability.md)
+[Try next: Use a Java Alien from VarioHyve](13-java-capability.md)
 
 [Next: Choose your next learning path](README.md)
