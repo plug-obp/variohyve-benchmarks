@@ -135,6 +135,11 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
+        "tailCalls": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use compact native continuations. Step limits then count compact transitions."
+        },
         "maxSteps": {
           "type": ["integer", "null"],
           "minimum": 1,

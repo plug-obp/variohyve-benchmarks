@@ -64,3 +64,10 @@ test('heading anchors deduplicate collisions per document and preserve the skip 
   assignHeadingIds(nextPage);
   assert.equal(nextPage[0].id, 'build-a-provider');
 });
+
+test('Lean preview links stay with the release that shipped the runner', () => {
+  const bundle = '../vh-lean/semantics/native-artifacts.md#relocatable-native-bundle';
+  assert.deepEqual(referenceTarget(bundle, '0.9.0', commit, 'docs/release-evidence.md'),
+    { href: '../#lean', privateSource: false });
+  assert.equal(referenceTarget(bundle, '0.8.2', commit, 'docs/release-evidence.md').privateSource, true);
+});

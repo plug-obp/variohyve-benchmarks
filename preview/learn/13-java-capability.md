@@ -132,6 +132,6 @@ keep the name together as one argument.
 For the label maker’s VarioHyve API description, open
 [LabelMaker.vh](examples/java/LabelMaker.vh). For a provider with a separate
 dependency JAR or a deployable application, see the
-[custom Alien guide](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.2/reference/custom-aliens.html).
+[custom Alien guide](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.9.0/reference/custom-aliens.html).
 
 [Next: Use a VarioHyve calculator from Java](14-embedding.md)

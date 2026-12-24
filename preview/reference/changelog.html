@@ -1,14 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changelog · VarioHyve v0.8.2</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changelog · VarioHyve v0.9.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
 <link data-version-navigation rel="stylesheet" href="../versions.css">
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.2" data-page="reference/changelog.html"><span>Preview v0.8.2</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.9.0" data-page="reference/changelog.html"><span>Preview v0.9.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.8.2</p><p>This public reference is rendered from the v0.8.2 source commit <code>fc5defceca9706a899db9a40b83f745c42197764</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="changelog">Changelog</h1>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.9.0</p><p>This public reference is rendered from the v0.9.0 source commit <code>95149827aba3c25310abf567ef935a2dbc10eeb2</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="changelog">Changelog</h1>
 <p>User-visible changes to the public VarioHyve preview. Preview versions may change
-the Java embedding API. Java 23 is required and is not bundled.</p>
+the Java embedding API. The Java tools require a separate Java 23 installation.</p>
+<h2 id="090--2026-12-24">0.9.0 — 2026-12-24</h2>
+<ul>
+<li>
+<p>The separate Lean preview archive includes the native CLI, the session VM,
+runnable examples and a manifest for its operating system and CPU. Run the
+included examples without a development toolchain. Java Alien packages still
+require the Java host and Lean plugins require a matching Lean host.</p>
+</li>
+<li>
+<p>Lean shares optimized message lookup and activation setup across execution
+paths, reduces work during provider handoffs and traces heap and metadata
+together. Automatic collection remains enabled.</p>
+</li>
+<li>
+<p>Select compact native continuations with <code>--tail-calls</code> on the Java or Lean CLI,
+or turn on <code>vh.worldTailCalls</code> for saved Run and Test worlds in VS Code.
+Ordinary execution remains the default. Choose step limits for the selected
+engine. Synchronous foreign callbacks still use the host stack.</p>
+</li>
+<li>
+<p>Java providers can opt into <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/README.md#delegating-an-alien-result" title="Private source repository; access required">terminal delegation</a>
+with <code>ForeignOperation.completing</code>. Return <code>call.tailSend(...)</code> or
+<code>call.tailApply(...)</code> to let the VM deliver the answer directly to the
+caller. Both execution modes support this. The starter's <code>ifTrue</code> still
+waits for a callback.</p>
+</li>
+<li>
+<p>Java now settles failed provider selection and lifetime checks without
+replaying earlier effects. Aborted execution retires pending return homes.</p>
+</li>
+<li>
+<p>Saved world launches accept capture limits, the package root and the launch
+digest on either side of <code>--launch FILE</code>. Existing world files keep their format.</p>
+</li>
+</ul>
 <h2 id="082--2026-12-02">0.8.2 — 2026-12-02</h2>
 <ul>
 <li>Run the lesson 13 label maker with explicit CLI arguments. The Java CLI can
@@ -114,7 +149,7 @@ extension <strong>0.6.0</strong>; the installation lesson points to this release
 </ul>
 <p>Source/native proof integration, the full Lean audit, Java tests and cross-VM
 conformance checks pass. The
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/seedless-language-and-explicit-values.md" title="Private source repository; access required">accepted design note</a>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/seedless-language-and-explicit-values.md" title="Private source repository; access required">accepted design note</a>
 records the contract, validation evidence and proof boundaries.</p>
 <h2 id="050--2026-10-28">0.5.0 — 2026-10-28</h2>
 <p>Release the native execution and frontend refinements before the seedless
@@ -269,4 +304,4 @@ Run/Test/Stop commands.</li>
 <p>Downloads and per-release checksums:
 <a href="https://github.com/plug-obp/variohyve-benchmarks/releases">public preview releases</a>.</p>
 </main>
-<footer class="wrap"><p>Supplemental reference · VarioHyve v0.8.2</p><a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/CHANGELOG.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.9.0</p><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/CHANGELOG.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="slots-and-accessors"><a class="header" href="#slots-and-accessors">Slots and Accessors</a></h1>
 <p>Slots hold object state and expose it through generated accessor messages.</p>
 <p>Operational definition: <a href="./formal-core.html#calls-and-generated-accessors">SOS accessor rules</a>.</p>
@@ -286,7 +286,7 @@ mutable copy. Constructor-parameter lifetime is specified with
 <h2 id="the--convention"><a class="header" href="#the--convention">The <code>!</code> Convention</a></h2>
 <p><code>!</code> suffixes are allowed only on method/message selectors, including repeated
 suffixes. Slot, parameter and local names are plain identifiers.
-A slot <code>x</code> thus generates unambiguous selector <code>x!</code>.</p>
+A mutable slot <code>var x = value;</code> generates the setter selector <code>x!/1</code>.</p>
 <p>The suffix convention signals mutation or effects; it is not a static effect
 system. A plain-named slot may hold an effectful lambda, and invoking that
 lambda need not display <code>!</code> at the call site. An explicit forwarding method

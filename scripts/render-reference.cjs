@@ -41,6 +41,12 @@ function referenceTarget(href, version, commit, sourceFile = 'docs/conformance.m
   const suffix = hash < 0 ? '' : href.slice(hash);
   const pathname = decodeURIComponent(hash < 0 ? href : href.slice(0, hash));
   const source = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile), pathname));
+  // The download page has a Lean quick start from v0.9.0 onward.
+  const [major, minor] = version.split('.').map(Number);
+  if (source === 'vh-lean/semantics/native-artifacts.md' && suffix === '#relocatable-native-bundle'
+      && sourceFile === 'docs/release-evidence.md' && (major > 0 || minor >= 9)) {
+    return { href: '../#lean', privateSource: false };
+  }
   if (references[source]) return { href: references[source] + suffix, privateSource: false };
   if (source.startsWith(worldProject) && worldInput.test(source.slice(worldProject.length))) {
     return { href: 'world-first/' + source.slice(worldProject.length) + suffix, privateSource: false };

@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="name-resolution"><a class="header" href="#name-resolution">Name Resolution</a></h1>
 <p>Implicit sends select original lexical declarations. Private selection enters the
 exact operation; public selection dispatches virtually on its selected receiver.
@@ -322,7 +322,7 @@ Member classes also retain their bound receiver and declaration origin.
 This holds at every nesting depth: a member selected from the second of two
 applications retains that application’s farther enclosing objects, even when
 both applications share the same declaration and immediate receiver. The
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/outer-newspeak-comparison.md#deeper-repeated-parent-diagnostic">repeated-parent example</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/outer-newspeak-comparison.md#deeper-repeated-parent-diagnostic">repeated-parent example</a> <small>(source access required)</small>
 therefore returns <code>42</code>, preserving the selected <code>b.Family</code> ancestry. This is an
 intentional difference from Newspeak’s deeper nearest-parent reselection rule.</p>
 <p><code>outer C</code> is a standalone receiver value: grouping, passing it as an argument
@@ -345,6 +345,9 @@ scopes described above. Qualifying a normal module’s own declaration
 can select its instance; it cannot expose the instantiation service, tooling
 capabilities or empty top activation.</p>
 <h2 id="super--lookup-redirector"><a class="header" href="#super--lookup-redirector"><code>super</code> — Lookup Redirector</a></h2>
+<p><code>super</code> requires both a current receiver and an executing contribution before
+any argument runs. Once that origin is established, selector lookup follows
+argument evaluation. A missing selector therefore preserves argument effects.</p>
 <p><code>super.m(args)</code> retains <code>self</code> and searches the lower public input retained by
 the executing operation’s original application occurrence. That input contains
 the later mixin positions and complete superclass as they stood at that boundary,

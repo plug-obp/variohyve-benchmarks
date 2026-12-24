@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="foreign-semantic-values-and-the-alienexpat-boundary"><a class="header" href="#foreign-semantic-values-and-the-alienexpat-boundary">Foreign Semantic Values and the Alien/Expat Boundary</a></h1>
 <p><a id="design-principles"></a></p>
 <p>Foreign systems retain their semantics and execution mechanisms. An <strong>Alien</strong>
@@ -223,10 +223,12 @@ foreign identity law or an implemented C FFI.</p>
 <p>An Expat reenters native semantics through a behavioral interface. Its public
 contract exposes no store, address, activation, private initializer or VM
 representation. Adapters may privately retain what execution requires.
-The exact-send interfaces, <code>VHExpat.send</code> within an attached invocation and
-<code>ExpatReceipt.send</code> under an explicit retention receipt, include zero-argument
-access; they do not apply source invocation’s callable-binding fallback. To use a
-stored callable, read the binding and send <code>apply/N</code> to the result explicitly.</p>
+An Expat send selects the exact public selector and arity, including
+zero-argument access. To use a stored callable, read the binding and send
+<code>apply/N</code> to the result explicitly. The source invocation fallback does
+not apply. The <a href="interpreter-design.html#java-boundary">Java boundary</a> exposes
+this operation through <code>VHExpat.send</code> within an attached invocation and
+<code>ExpatReceipt.send</code> under an explicit retention receipt.</p>
 <h3 id="expat-surface"><a class="header" href="#expat-surface">Expat Surface</a></h3>
 <p>An Expat exposes the receiver’s public interface, including public generated
 accessors. It carries no lexical member authority and cannot select a private
@@ -267,7 +269,8 @@ sum result. Such an outcome protocol is one optional contract an operation may
 explicitly promise, equally for native and foreign implementations. The boundary
 does not infer failure from an ordinary returned object’s shape, class name or
 truth value. Defined exceptional completions remain diagnostics under
-<a href="#error-propagation">Error Propagation</a>.</p>
+<a href="#error-propagation">Error Propagation</a>. The optional <a href="#tail-sends">tail-send agreement</a>
+introduces a control action distinct from every ordinary result.</p>
 <h2 id="primitive-marshalling"><a class="header" href="#primitive-marshalling">Primitive Marshalling</a></h2>
 <p>An adapter must state its supported scalar domains, preservation or codec
 policy, and rejected conversions. A numeric encoding must not silently turn a
@@ -304,6 +307,49 @@ The same conversion contract applies in richer
 add capabilities to an isolated module root.</p>
 <p><a id="design-considerations"></a></p>
 <h2 id="control-and-failure-agreements"><a class="header" href="#control-and-failure-agreements">Control and Failure Agreements</a></h2>
+<h3 id="tail-sends"><a class="header" href="#tail-sends">Tail sends</a></h3>
+<p>An Alien operation may explicitly opt into a third terminal action alongside
+return and failure. <code>TailSend(receiver, selector, arguments)</code> delegates the
+result to one <strong>public exact send</strong> after that foreign invocation finishes.
+<code>tailApply(f, arguments)</code> abbreviates a tail send to <code>f</code> with selector
+<code>apply</code>. The ordered arguments are already evaluated and determine the
+arity, including zero.</p>
+<p>Only the selected invocation can supply its completion. A callback context
+confers no completion authority. Returning an ordinary function or a value
+that resembles a request still returns that value. A callback still reports
+a result or failure to its foreign caller. No source annotation or execution
+profile changes a callback into a tail send.</p>
+<ol>
+<li>Accept one terminal answer correlated to the outstanding invocation.
+Preserve the supplied operands and close admission on arrival. Reject
+stale, duplicate or misdirected answers without replacing an accepted
+answer. Reject queued and late callbacks and join admitted descendants.
+Arrival alone grants no execution authority.</li>
+<li>At delivery, with the invocation innermost and the serial token available,
+check the request and validate the receiver and each argument in order.
+Each mediated reference needs applicable attachment or receipt evidence.
+Acquire protected uses before codec conversion. Closure before admission
+invalidates that evidence even if another holder keeps the referent alive.
+Closure after admission cannot revoke the use. Import the receiver then
+arguments under the agreed codecs, preserving aliases. Establish receiving
+protection before sender protection ends. No implicit detachment occurs.</li>
+<li>Finish the invocation. On success, use the current state and the original
+result destination for the new send. On admission or conversion failure,
+release partial protection, deliver the diagnostic once and perform no
+target selection. Prior effects and independent holds survive either exit.</li>
+<li>Select the new operation once. A native receiver exposes only its
+<a href="#expat-surface">Expat surface</a>, without the suspended caller’s private
+authority or invocation fallback. An Alien uses <a href="#alien-dispatch">Alien dispatch</a>
+and a fresh invocation, even for the same receiver. Cross-runtime references
+require an explicit bridge. Missing selectors and selected failures keep
+their ordinary meanings. Neither failure replays the sender.</li>
+</ol>
+<p>The sender has no remaining handler, cleanup or result conversion around the
+target. The native caller keeps any pending work. The send creates no callback
+barrier and crosses no active barrier. Lexical return targets, home lifetime
+and initializer phases are unchanged. Each hop shares the remaining execution
+allowance and incurs the usual dispatch and foreign-attempt costs. See the
+<a href="recursion.html#tail-call-optimization">control-space guarantee</a>.</p>
 <h3 id="error-propagation"><a class="header" href="#error-propagation">Error Propagation</a></h3>
 <p>Selector absence is distinct from a selected operation’s failure. Failures cross
 as defined diagnostics, never as retained host exception objects, classes or
@@ -337,7 +383,7 @@ resource diagnostic; they offer no foreign continuation transfer. This differs
 from <a href="formal-core.html#execution-budgets-and-resumption">native session budget suspension</a>,
 which retains its continuation for explicit resume. Neither mechanism introduces
 source-level resumable conditions or revives an aborted callback. See the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
 <p><a id="java-host-exit-limits"></a></p>
 <p>The boundary contract does not turn arbitrary host termination into a language
 failure. The Java adapter’s precise translation and cleanup scope is documented
@@ -360,7 +406,7 @@ transfer. Such support does not change the lexical target of <code>^</code>, rev
 retired home, or bypass initializer phase restrictions. Crossing support and
 its transfer protocol are deferred; the default barrier must not be disabled
 without implementing a supporting agreement. See the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
 <p><a id="execution-authority"></a></p>
 <h3 id="control-tokens-and-execution-agreements"><a class="header" href="#control-tokens-and-execution-agreements">Control Tokens and Execution Agreements</a></h3>
 <p>Ordinary native transitions require execution authority under an explicit
@@ -375,8 +421,10 @@ actual synchronization and state.</p>
 assigned to a foreign invocation. Independent FN entry acquires the existing
 idle token. NF transfers it to the selected foreign invocation; admitted callback
 entry transfers it to a new native continuation. Callback success or failure
-returns it to that invocation; foreign completion transfers it to the suspended
-native caller only after admitted descendants finish. Independent native
+returns it to that invocation. After admitted descendants finish, delivery
+transfers control back to the suspended native caller. An ordinary completion
+delivers a value or failure. A successful <a href="#tail-sends">tail-send handoff</a>
+leaves a public exact send ready on that caller’s continuation. Independent native
 completion returns it to the idle boundary. Nested calls retain suspended
 continuations and interaction state, not additional control tokens.
 Backend tooling may also yield after a requested step and later reacquire
@@ -444,17 +492,15 @@ roots its native caller, transfers the conceptual control token, and records its
 call ancestry. An admitted FN callback acquires that authority, runs a separate
 native continuation, and shares the active budget. Nested NF calls repeat this
 protocol.</p>
-<p>Foreign code captures a <code>CallbackContext</code> on its own active operation thread and
-may explicitly pass it to a worker. Its <code>send</code> requires an Expat from the same
-runtime with valid attachment or receipt evidence; the context grants permission
-to request admission, not receiver authority or possession of the control token.
-Contexts may be copied among
-workers; competing requests negotiate access to the unique token. Expats obtained
+<p>An active operation can delegate callback requests to a worker. The worker
+needs both the invocation’s admission authority and an Expat from the same
+runtime with valid attachment or receipt evidence. Delegating the right to
+request admission conveys neither the receiver nor the control token.
+Workers may share that right and compete for the unique token. Expats obtained
 before the NF invocation remain valid targets under open retention receipts.
 Unassociated entry on another thread during an active execution is rejected,
-as is callback entry during
-selection. Neither thread identity alone nor possession of an Expat grants
-admission to an outstanding foreign call.</p>
+as is callback entry during selection. Neither thread identity alone nor
+possession of an Expat grants admission to an outstanding foreign call.</p>
 <p>Only callbacks associated with the innermost active foreign invocation may
 acquire native execution permission. Other associated requests wait for their
 turn without running native code. A descendant operation cannot synchronously
@@ -463,11 +509,11 @@ There is no FIFO or fairness guarantee. A future FIFO policy must respect call
 eligibility: a waiting ancestor request cannot block a needed descendant callback
 merely because it arrived first. Foreign completion closes admission, rejects
 queued or late requests and waits for already admitted descendants to finish
-before importing the result and resuming its native caller. A foreign result can
-arrive while a callback owns the token; arrival is recorded, and delivery waits
-for ownership transfer. Retained call contexts cannot attach to a later
-invocation. This preserves the existing NLR
-barriers and callback-local failure contract.</p>
+before importing a result or the operands of a tail send. A completion can
+arrive while a callback owns the token. Recording that arrival closes
+admission but cannot resume the caller or dispatch the delegated send.
+Retained call contexts cannot attach to a later invocation. This preserves
+the existing NLR barriers and callback-local failure contract.</p>
 <p>This protocol provides no preemption or termination guarantee: foreign work or
 an admitted descendant may never finish, and foreign dependencies may deadlock.
 Independent-entry scheduling, detached asynchronous native tasks and parallel
@@ -642,14 +688,14 @@ observations, validation before reclamation, and agreed weak-reference,
 finalization and participant-loss behavior. Missing or incomplete cooperation
 retains conservatively. No universal foreign collector, introspection mechanism
 or cycle-collection algorithm is prescribed. See the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
 <h3 id="foreign-kinds-and-capability-contracts"><a class="header" href="#foreign-kinds-and-capability-contracts">Foreign Kinds and Capability Contracts</a></h3>
 <p>An adapter may classify a value as callable, pointer, struct or endpoint; these
 are foreign contracts, not native classes. Analysis needs explicit assumptions
 about effects, callbacks, blocking, determinism and state changes. Unknown
 behavior stays opaque. General contract metadata, provenance registries and
 foreign reflection remain unimplemented; see the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
 <h2 id="explicit-vm-service-capabilities"><a class="header" href="#explicit-vm-service-capabilities">Explicit VM Service Capabilities</a></h2>
 <p>The public foreign boundary exposes ordinary transport, explicit mirror grants
 and call-associated callback admission over a private backend owner. A host
@@ -672,7 +718,7 @@ or receipt evidence, so import recovers the object. Returning its raw backend
 representation as a foreign value is
 invalid. Any future representation-sensitive service requires explicit authority
 and private unwrapping without adding raw-world access to public Expats. See
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
 <p>The <a href="./tooling-architecture.html#admitted-source-services">admitted source services</a>
 use this route to evaluate captured source with an explicit object context or
 instantiate an isolated module. They share active admission, budgets, callback
@@ -684,7 +730,7 @@ as an ordinary constructor argument and send observations to it without
 dispatching through the subject. The embedding may grant a subset of its
 operations and supply the two values returned by its predicates. A restricted
 view has its own identity and ordinary lookup applies to the operations it
-exposes. <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
+exposes. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -692,6 +738,7 @@ exposes. <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899d
 </thead>
 <tbody>
 <tr><td><code>same(a, b)</code></td><td>Whether supported values have the same logical identity</td></tr>
+<tr><td><code>sameSelect(a, b, yes, no)</code></td><td>The supplied <code>yes</code> or <code>no</code> value according to <code>same(a, b)</code>, without invoking either alternative</td></tr>
 <tr><td><code>identityHash(a)</code></td><td>Integer stable for that identity’s lifetime</td></tr>
 <tr><td><code>kind(a, name)</code></td><td>Membership in the semantic kind named by a string</td></tr>
 <tr><td><code>isAlien(a)</code></td><td><code>kind(a, "Alien")</code></td></tr>
@@ -707,10 +754,8 @@ ordinary message-send rules, which may themselves realize a member class.
 All explicit sends on an Alien retain their foreign meaning, even for these
 same selector names. The structural root has no equality or hash methods.
 Optional library classes may define them using an explicitly supplied mirror.</p>
-<p><code>sameSelect(left, right, whenSame, whenDifferent)</code> compares identities under the
-same supported-domain and failure rules as <code>same</code>, then returns exactly one
-supplied outcome. It invokes neither outcome. This lets a caller select native
-library values without a VM-global Boolean mapping or callback.</p>
+<p><code>sameSelect</code> has the same comparison domain and failures as <code>same</code>. Its two
+outcomes come from the caller even when the mirror has custom predicate results.</p>
 <h3 id="identity-and-kinds"><a class="header" href="#identity-and-kinds">Identity and kinds</a></h3>
 <p>Identity comparison is reflexive, symmetric and transitive on its supported
 domain. It observes native identity or adapter-preserved Alien identity, never
@@ -732,8 +777,10 @@ class or mixin membership. Identity operations on them, including mixed <code>sa
 queries, fail with <code>CONVERSION</code>; interning does not specify scalar identity.
 Preserved foreign scalars instead use their adapter’s identity and Alien kind;
 see <a href="possible-seeds-and-worlds.html">Explicit Worlds and Value Libraries</a>.
-Thus <code>isNative</code> is not implemented as the negation of <code>isAlien</code>. An explicitly defined library’s
-<code>equals</code> with a codec scalar still returns false because its receiver is native.
+Both <code>isNative</code> and <code>isAlien</code> return the negative predicate result for a codec
+scalar. The library defines <code>equals</code>. For example, an implementation that
+directly sends <code>mirror.same(self, other)</code> propagates the conversion failure
+when <code>other</code> is a codec scalar.
 An unknown kind label fails with <code>LANGUAGE_FAILURE</code>, a non-string kind label
 with <code>CONVERSION</code>, and a missing selector/arity follows ordinary lookup failure.</p>
 <h3 id="class-and-contribution-references"><a class="header" href="#class-and-contribution-references">Class and contribution references</a></h3>
@@ -778,7 +825,7 @@ Aliens and codec values return false because they have no native membership.</p>
 <p>These are structural identity tests, not proofs that a selector is supported or
 that a contribution’s behavior remains effective after overriding. They do not
 establish trust in a subclass or authorize its behavior. The
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
 records the routing and capability tradeoffs.</p>
 
                     </main>

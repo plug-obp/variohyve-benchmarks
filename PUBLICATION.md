@@ -1,3 +1,30 @@
+# Java and Lean in preview 0.9.0
+
+The [preview](preview/versions/0.9.0/) pairs the Java starter with a separate
+[Lean VM for Apple Silicon](preview/versions/0.9.0/#lean). Both extracted
+archives ran the same Probe.vh example with compact tail calls and returned
+"Pump 17". The relocated Lean installation also passed the automatic GC check
+and 50 wire commands. Its executables have ad hoc signatures and no Apple
+notarization.
+
+The [manifest](preview/versions/0.9.0/manifest.json) records the local macOS
+ARM64 build from source tag v0.9.0 at
+`95149827aba3c25310abf567ef935a2dbc10eeb2`. Each set of three Java ZIP
+names shares one archive. Local checks included 1,847 Gradle tests, 90
+extension tests, both deployment journeys, the installed VSIX with both
+runtimes and the full Lean check.
+
+The tagged Java jobs passed their tests on Linux, macOS and Windows before
+artifact uploads hit the quota. Only the Linux and macOS ZIP hashes matched
+the published ZIPs. The separate Lean runner shut down during the proof
+build, before producing a Linux archive.
+
+The [HTML book](spec/index.html) and [165-page PDF](spec/variohyve-spec-2026-12-24.pdf)
+were rebuilt from this tag. The [course](preview/versions/0.9.0/learn/)
+comes from the extracted Java starter.
+
+---
+
 # Direct command-line launches in preview 0.8.2
 
 Source tag `v0.8.2` pins `fc5defceca9706a899db9a40b83f745c42197764`.

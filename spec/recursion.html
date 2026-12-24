@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="recursion"><a class="header" href="#recursion">Recursion</a></h1>
 <p>Recursion uses ordinary message selection and lexical captures; it requires
 no special recursive declaration form. It remains subject to
@@ -221,10 +221,46 @@ ordinary results remain valid, while <code>^</code> to a retired home fails.</p>
 <p>For name-based recursion, place the lambda in a captured slot or local.
 An unbound anonymous lambda has no automatically provided name for itself.</p>
 <h2 id="tail-call-optimization"><a class="header" href="#tail-call-optimization">Tail-Call Optimization</a></h2>
-<p>The prototype uses explicit continuations for native execution but does not
-implement tail-call elimination. This is not a bounded-memory guarantee.
-Foreign callback depth and other execution limits are separate; see
-<a href="interpreter-design.html">implementation</a> and <a href="future.html#tail-call-optimization">future TCO</a>.</p>
+<p>The <strong>proper-tail-call profile</strong> guarantees bounded live control for a
+fixed admitted native program whenever the number of suspended callers
+with work left to do stays bounded. The bound holds at every point of
+execution, even if the program never returns. There is no limit on the
+number of consecutive tail calls. This profile is optional. Selection,
+effects, captures, return targets and failures agree across profiles.</p>
+<p>A call is in tail position when the caller can forward its result without
+further work. Apply this test after evaluating the receiver and arguments
+and selecting the operation.</p>
+<ul>
+<li>A method or lambda forwards its final expression. Parentheses and the
+final expression of a local block preserve that position. In a cascade
+only the last arm inherits the position of the cascade.</li>
+<li>A getter that must still supply a callable has a waiting caller. Once
+the callable is selected, its invocation inherits the position of the
+original send. The same rule applies at each link of a callable chain.</li>
+<li>A lambda can capture data and an older method’s return target. The
+operand of <code>^</code> inherits tail position when the live target is reachable
+by forwarding alone. This includes a return followed by statements
+that the return itself discards. A pending operation that could still
+run, an initializer completion or an active callback barrier prevents
+forwarding to a target beyond it. The operand still runs before
+delivery, including for a stale target.</li>
+</ul>
+<p>For example, the recursive call inside <code>n.times(fact(n.minus(1)))</code> above
+leaves a multiplication pending. Repeating that pattern can grow control
+with recursion depth. Captured data can also keep growing in a tail loop.
+The guarantee covers one native execution and excludes heap size, saved
+histories, foreign work and parked callers across callbacks. See the
+<a href="formal-core.html#tail-positions-and-pending-work">formal counting rule</a>
+and <a href="interpreter-design.html#tco-and-continuations">implementation profiles</a>.</p>
+<p>Under the <a href="foreign-objects.html#tail-sends">tail-send agreement</a>, a cooperating
+foreign operation can delegate its answer without leaving a waiting callback.
+Each handoff reuses the suspended native continuation. In the proper-tail-call
+profile a chain of such sends adds bounded live control independently of its
+length, provided pending native work, simultaneous callback nesting and
+handoff sizes stay bounded. This includes the handoff itself. Retaining a
+waiting control record per completed hop violates the guarantee. Ordinary
+synchronous callbacks, retained application data and work internal to a
+foreign runtime keep their separate resource obligations.</p>
 
                     </main>
 

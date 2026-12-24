@@ -131,11 +131,13 @@ files is fine. Use this public naming convention:
 | Linux tools | `variohyve-packaging-<version>-linux.zip` | `variohyve-starter-Linux` |
 | Windows tools | `variohyve-packaging-<version>-windows.zip` | `variohyve-starter-Windows` |
 | Universal extension | `vh-lsp-vscode-<extension-version>.vsix` | `variohyve-extension-Linux` |
+| Lean CLI and VM, per supported target | `variohyve-lean-<version>-<platform>-<architecture>.tar.gz` | `native-reference-<commit>` for a successful tagged Lean build, or the checked local build below |
 
 The extension version is independent: preview v0.3.2 uses extension v0.4.0.
-Include `SHA256SUMS.txt` alongside the seven binaries. Use the actual byte counts
+Include `SHA256SUMS.txt` alongside the seven Java downloads and any Lean archives.
+Use the actual byte counts
 and SHA-256 values of the renamed downloads in `manifest.json`; its `assets`
-entries contain `name`, `kind` (`starter`, `packaging`, or `extension`),
+entries contain `name`, `kind` (`starter`, `packaging`, `extension` or `lean`),
 `platform`, `bytes`, `sha256` and `ci_artifact` (or the local-build provenance
 below). Never copy an old release's hashes
 or validation counts into a new record.
@@ -170,6 +172,32 @@ the same verified local archive may be offered under all three platform download
 names. Say that the files are byte-identical aliases of a universal local build;
 do not imply that each archive was built on its named platform. Preserve existing
 GitHub artifacts: quota recovery does not authorize deleting unrelated history.
+
+### Lean native archives
+
+The first Lean download in v0.9.0 targets macOS on Apple Silicon. Set
+`platform` to `macos` and `architecture` to `arm64` for that archive. Each
+native target needs its own build, digest and installation evidence. Keep
+the toolchain, provider interface, signing status and platform limitations
+visible. Link the exact versioned asset from the preview page. The standalone
+runner needs no JDK, while the VS Code language server still requires Java.
+
+For a local build, use a clean checkout at the source release tag and a
+new output path. From the source repository, run
+
+```sh
+python3 scripts/package-native-vm.py --release "$archive"
+python3 scripts/tests/native_vm_install.py "$archive" --version "$version" --revision "$(git rev-parse HEAD)"
+```
+
+Set `ci_artifact` to `null` and include the full source commit in
+`build_origin` (or its `source_commit` field). Record hosted checks and
+local checks separately. The site checker with `--assets` verifies the
+download size and SHA-256, reads the archive's release and platform
+identity, and checks its executable entries and payload digests without
+running them. Repeat the check on the downloaded release.
+
+### Specification and tutorial
 
 For a new release, the source tag, CI run head, packaged runtime and documentation must all resolve
 to the same source revision. Build the specification HTML/PDF from that revision

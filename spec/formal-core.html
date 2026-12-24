@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="formal-rules"><a class="header" href="#formal-rules">Formal Rules</a></h1>
 <p>This appendix presents a reference structural operational semantics (SOS) for
 the behavior described in the <strong>Specification</strong> chapters. Its expressions and
@@ -285,7 +285,8 @@ it is not a structural-equality test for realized definitions.</p>
 \(\mathrm{Top}\notin A\) is not a store node, source value, lookup miss
 \(\bot\), uninitialized marker \(u\), or a language value.</p>
 <p>The <a href="./objects-and-classes.html#top-and-the-class-algebra">class algebra</a> has a
-grouped view \(G\) retaining each class boundary and a binary expansion \(Q\):</p>
+grouped view \(G\) retaining each class boundary and a binary expansion \(Q\).
+Write \(\bar\mu=[\mu_1,\ldots,\mu_m]\) for the ordered direct applications.</p>
 <p>\[
 \begin{aligned}
 G&amp;::=\mathrm{Top}\mid\mathrm{Apply}(\mu,\bar\mu,G),\cr
@@ -294,7 +295,7 @@ Q&amp;::=\mathrm{Top}\mid\mathrm{Apply}(\mu,Q),\cr
 \mathrm{groupedShape}(C)&amp;=\mathrm{Apply}(\mu_C,
 [\mu_{o_1},\ldots,\mu_{o_m}],\mathrm{groupedShape}(S_C)),\cr
 \mathrm{expand}(\mathrm{Top})&amp;=\mathrm{Top},\cr
-\mathrm{expand}(\mathrm{Apply}(\mu,[\mu_1,\ldots,\mu_m],G))
+\mathrm{expand}(\mathrm{Apply}(\mu,\bar\mu,G))
 &amp;=\mathrm{Apply}(\mu,\mathrm{Apply}(\mu_1,\ldots
 \mathrm{Apply}(\mu_m,\mathrm{expand}(G))\ldots)),\cr
 \mathrm{shape}(\mathrm{Top})&amp;=\mathrm{Top},\cr
@@ -311,12 +312,16 @@ the corresponding application occurrences. The existing binary projection is the
 \(\mathrm{shape}(C)=\mathrm{Apply}(\mu_C,
 \mathrm{Apply}(\mu_{o_1},\ldots
 \mathrm{Apply}(\mu_{o_m},\mathrm{shape}(S_C))\ldots))\).</p>
-<p>The distinguished root class is the particular case
-\(\mathrm{groupedShape}(\mathrm{Object})
-=\mathrm{Apply}(\mu_{\mathrm{Object}},[],\mathrm{Top})\), hence
-\(\mathrm{shape}(\mathrm{Object})
-=\mathrm{Apply}(\mu_{\mathrm{Object}},\mathrm{Top})\).
-Its owned contribution has empty payload and its own identity; an empty
+<p>For the distinguished root class the two projections give</p>
+<p>\[
+\begin{aligned}
+\mathrm{groupedShape}(\mathrm{Object})
+&amp;=\mathrm{Apply}(\mu_{\mathrm{Object}},[],\mathrm{Top}),\cr
+\mathrm{shape}(\mathrm{Object})
+&amp;=\mathrm{Apply}(\mu_{\mathrm{Object}},\mathrm{Top}).
+\end{aligned}
+\]</p>
+<p>Its owned contribution has empty payload and its own identity; an empty
 contribution is not <code>Top</code>. Object has no direct applications, slots, methods,
 member declarations, captured library scope or initialization work. An object
 literal instead realizes a fresh anonymous class with the general grouped shape;
@@ -367,8 +372,8 @@ e::={}&amp;l\mid ?\mid\mathrm{self}\mid\mathrm{outer}(n)\cr
 &amp;\mid\mathrm{alloc}(C)\mid\mathrm{init}(\tau;e_r,\bar e)
 \mid\mathrm{write}(j,e)\mid\mathrm{slotsDone},\cr
 q::={}&amp;\mathrm{implicit}\mid\mathrm{explicit}(e)\mid\mathrm{super},\cr
-\iota::={}&amp;\mathrm{exact}\mid\mathrm{invoke}\mid\mathrm{publicExact},\qquad
-b::=x\leftarrow_m e\mid_\leftarrow e,\qquad m\in{\mathrm{mutable},\mathrm{immutable}}.
+\iota::={}&amp;\mathrm{exact}\mid\mathrm{invoke}\mid\mathrm{publicExact},\cr
+b::={}&amp;x\leftarrow_m e\mid\star\leftarrow e,\qquad m\in{\mathrm{mutable},\mathrm{immutable}}.
 \end{aligned}
 \]</p>
 <p>This display is an abbreviation scheme, subject to all source restrictions;
@@ -388,9 +393,10 @@ only the contributor clauses permitted for an object literal.</p>
 <p>The return form \(\mathrm{ret}(e)\) denotes source <code>^e</code>. Bare access uses
 <code>exact/0</code>; ordinary parentheses use <code>invoke/k</code>. Leading-dot sends denote an
 explicit <code>self</code> receiver; the special <code>self(args)</code> form denotes <code>publicExact</code> at
-<code>apply/k</code>. This mode abbreviates only that admitted source form. Generated
-construction sends use ordinary <code>exact</code> lookup from their actual caller scope,
-as shown in the construction rules below.
+<code>apply/k</code>. Only this source form requests that mode. The <a href="#alienexpat-transitions">foreign delivery
+rule</a> can also generate a <code>publicExact</code> control for
+a delegated selector. Generated construction sends use ordinary <code>exact</code>
+lookup from their actual caller scope.
 Selector names and receiver forms must be derivable from the message syntax;
 parameter, local, declaration and qualifier names obey their respective source
 restrictions. In particular, arbitrary selector strings or mode/arity
@@ -410,8 +416,10 @@ the right-hand expression as its sole argument. A
 <a href="./message-sends.html#cascade-">cascade</a> denotes <code>let</code> sequencing that saves its
 receiver once in a fresh immutable temporary, discards intermediate arm results,
 and returns the last arm’s result. Every arm retains its exact/invocation mode
-and evaluates its arguments only when reached; leading <code>..</code> saves <code>self</code>.
-These abbreviations preserve captures and return homes. Parentheses only group
+and evaluates its arguments only when reached. Leading <code>..</code> saves <code>self</code>.
+The temporary is a sequencing abbreviation. Saving the receiver contributes
+no source write or binding that an arm can name. These abbreviations preserve
+captures and return homes. Parentheses only group
 source expressions; they introduce no scope.</p>
 <p>Every slot and local declaration supplies its initializer expression. An ordinary
 routine body is nonempty and ends with an expression or explicit return; its
@@ -438,6 +446,41 @@ c::={}&amp;e\mid\mathrm{val}(v)\mid\mathrm{collect}(a;\bar v;\bar e)
 used below; these names add no surface expressions. Frames appearing below are
 exhaustive for these forms: <code>Recv</code>, <code>Args</code>, <code>Bind</code>, <code>Restore</code>, <code>Done</code>, <code>Return</code>, <code>Write</code>, <code>Cache</code>,
 <code>Apply</code>, <code>Module</code>, <code>Sequence</code>, <code>WorkBind</code>, <code>WorkSequence</code>, and <code>Barrier</code>. Their fields are given by their rules; the tail is \(\kappa\).</p>
+<h3 id="tail-positions-and-pending-work"><a class="header" href="#tail-positions-and-pending-work">Tail positions and pending work</a></h3>
+<p>For the <a href="recursion.html#tail-call-optimization">proper-tail-call profile</a>,
+count pending work on one native continuation from the outside inward.
+Start a new local evaluation context at method, lambda, local block,
+initializer and member-realization entry. Suspend the previous context
+at a cost of one level exactly when it still has work. The current
+context and each suspended level hold a finite number of local operations
+determined by the program and its literal expansions.</p>
+<p><code>Restore</code> forwards a result. An ordinary method’s <code>Done</code> also forwards
+it and adds its live home to the set of adjacent return targets. A
+<code>Return</code> to such a target forwards through that same set. A return can
+also discharge its own immediately enclosing discard step when the
+target is adjacent beyond that step. This accounts for a non-final
+return statement whose remaining statements cannot run. In all cases
+the ordinary <a href="#completion-return-and-failure">return rules</a> determine
+operand effects, target validation and retirement.</p>
+<p>Every other waiting operation counts as local work and interrupts
+adjacency. Examples include an outstanding receiver, argument, binding,
+later cascade arm, deferred <code>Apply</code>, write, initializer completion or
+cache publication. Once consumed, that operation contributes no further
+work. For fixed code, bounding suspended levels at every entry bounds live
+control on that native continuation independently of the number of
+forwarding steps. Logical homes, scopes and captures retain their ordinary
+meaning.</p>
+<p>This count is conservative. Once a return starts, some pending operations
+can no longer consume an ordinary value. For example, a return from a
+lambda can abandon the argument evaluation that invoked the lambda.
+An intervening method can still receive a different return from the
+operand. Its completion and the work below it must remain available.</p>
+<p>A callback starts a separate count while the caller waits. Delivery of a
+terminal foreign tail send reuses the caller’s continuation and leaves no
+waiting foreign resumption. For a chain of handoffs, count pending work on
+all active and suspended native continuations, each once. The
+<a href="recursion.html#tail-call-optimization">bound across participants</a> also
+requires bounded simultaneous callback nesting and handoff sizes.</p>
 <h3 id="runtime-admission-and-conceptual-control"><a class="header" href="#runtime-admission-and-conceptual-control">Runtime admission and conceptual control</a></h3>
 <p>The following transition rules describe ordinary execution under the
 <a href="./foreign-objects.html#execution-authority">sequential execution agreement</a>.
@@ -467,16 +510,18 @@ required field or language value; initializer target \(\tau\) is unrelated.</p>
 <tr><td>Committed NF invocation</td><td>Native caller to its fresh foreign invocation</td></tr>
 <tr><td>Admitted callback</td><td>Current foreign invocation to the fresh callback continuation</td></tr>
 <tr><td>Callback result or failure delivered at its barrier</td><td>Callback continuation to the associated foreign invocation</td></tr>
-<tr><td>Foreign <code>done</code> or <code>fail</code> delivered</td><td>Foreign invocation to its suspended native caller, after admitted descendants finish</td></tr>
+<tr><td>Foreign <code>done</code> or <code>fail</code> delivered</td><td>Foreign invocation to its suspended native caller with a value or failure</td></tr>
+<tr><td>Foreign <code>tailSend</code> delivered</td><td>Foreign invocation to the same native continuation with a pending public exact send or an import failure</td></tr>
 <tr><td>Independent final result or failure delivered</td><td>Native continuation to <code>idle</code></td></tr>
 <tr><td>Backend driver yields after a requested step</td><td>Native continuation to <code>idle</code>, retaining the successor for later readmission</td></tr>
 <tr><td>Resumable session exhausts its observation budget</td><td>Retain the same native continuation and its exclusive entry reservation</td></tr>
 </tbody>
 </table>
 </div>
-<p>All other ordinary steps retain ownership. Pending/rejected requests and
-completion arrival are adapter bookkeeping; <code>done</code>/<code>fail</code> below denotes delivery
-after descendant completion. The
+<p>All other ordinary steps retain ownership. Pending and rejected requests
+leave the owner unchanged. Arrival of a completion closes callback admission
+for that invocation. Only delivery transfers control back to the caller,
+after all admitted descendants finish. The
 <a href="./foreign-objects.html#concurrency-boundary">admission contract</a> supplies nesting
 eligibility and rules out confusing a copied context with control ownership.</p>
 <p>Backend one-step yield may leave a nonterminal successor without retiring its
@@ -536,8 +581,8 @@ chain, followed by ordinary dispatch on the selected receiver.</p>
 <p><code>send</code> retains its mode and origin: \(r=\mathrm{lex}(\rho)\),
 \(\mathrm{recv}(v)\), or \(\mathrm{super}(v,o)\). In the following first rule,
 \(q\in{\mathrm{implicit},\mathrm{super}}\), and \(r\) is <code>lex(ρ)</code> for implicit sends
-and <code>super(σ(ρ).v,σ(ρ).o)</code> for <code>super</code>;
-an absent required receiver/origin is an error.</p>
+and <code>super(σ(ρ).v,σ(ρ).o)</code> for <code>super</code>. A <code>super</code> send with no receiver or
+executing origin raises <code>InvalidReceiver</code> before <code>collect</code> begins.</p>
 <p>\[
 \begin{aligned}
 \langle q.n(\bar e)<em>\iota,\rho,\kappa\rangle_X
@@ -594,8 +639,12 @@ self reads select the reserved cell and fail while it is uninitialized.</p>
 &amp;\longrightarrow\langle\mathrm{val}(v),\rho,\kappa\rangle_X.
 \end{aligned}
 \]</p>
-<p>For \(x=_\), the <code>Bind</code> rule discards the value and leaves storage unchanged.
-Successful <code>Bind</code> publication initializes the selected own cell directly,
+<p>For an unnamed step \(\star\leftarrow e_0\), use the same transitions
+with \(\star\) in the frame’s name position and omit the storage update.
+The marker reserves no cell. The source identifier <code>_</code> is an ordinary
+name, so <code>let _ = x; _</code> binds and reads a cell. The same distinction
+applies to <code>WorkBind</code> below.</p>
+<p>Successful <code>Bind</code> publication initializes the selected own cell directly,
 regardless of its mutability tag; it does not invoke a setter. The tag remains
 unchanged. Failure or a return signal during the operand prevents publication
 and subsequent steps. Source assignment remains a setter send. An immutable
@@ -619,7 +668,7 @@ ordinary routine result.</p>
 \langle\mathrm{workSteps}([]),\rho,\kappa\rangle_X
 &amp;\longrightarrow\langle\mathrm{completed},\rho,\kappa\rangle_X,\cr
 \langle\mathrm{workSteps}((x\leftarrow_m e)::\bar b),\rho,\kappa\rangle_X
-&amp;\longrightarrow\langle e,\rho,\mathrm{WorkBind}(x,\rho)::\mathrm{WorkSequence}(\bar b,\rho)::\kappa\rangle_X,\cr
+&amp;\longrightarrow\langle e,\rho,\mathrm{WorkBind}(x,\rho)::\kappa_b\rangle_X,\cr
 \langle\mathrm{val}(v),\rho’,\mathrm{WorkBind}(x,\rho)::\kappa\rangle_X
 &amp;\longrightarrow\langle\mathrm{completed},\rho,\kappa\rangle_{X[\sigma(\rho).U(x):=v]},\cr
 \langle\mathrm{completed},\rho’,\mathrm{WorkSequence}(\bar b,\rho)::\kappa\rangle_X
@@ -628,7 +677,8 @@ ordinary routine result.</p>
 &amp;\longrightarrow\langle\mathrm{completed},\rho,\kappa\rangle_X.
 \end{aligned}
 \]</p>
-<p>For a discard step, <code>WorkBind</code> leaves storage unchanged. An explicit return uses
+<p>Here \(\kappa_b=\mathrm{WorkSequence}(\bar b,\rho)::\kappa\).
+For a discard step, <code>WorkBind</code> leaves storage unchanged. An explicit return uses
 the existing return-home rules and never continues to the next work step.
 Construction schedules also sequence private actions. For
 \(d\in{\mathrm{val}(v),\mathrm{completed}}\):</p>
@@ -720,12 +770,13 @@ arity; invocation retains the captures in the lambda rule below. Intrinsic
 apply has no invented method/contribution origin; inherited Object methods use
 their normal origin and the lambda object as receiver.</p>
 <p>Exact native callable eligibility requires a public method or lambda intrinsic;
-foreign callable selection follows the boundary agreement. Compute \(E(v,(\mathrm{apply},k))\)
-once and match its retained outcome against these cases:</p>
+foreign callable selection follows the boundary agreement. Let \(T\) be
+the set of methods, lambda intrinsics and selected foreign operations.
+Compute \(E(v,(\mathrm{apply},k))\) once and retain the outcome.</p>
 <p>\[
 P(v,k)=
 \begin{cases}
-t&amp;E(v,(\mathrm{apply},k))=t\text{ and }t\text{ is a method, lambda intrinsic, or foreign operation},\cr
+t&amp;E(v,(\mathrm{apply},k))=t\text{ and }t\in T,\cr
 !\epsilon&amp;E(v,(\mathrm{apply},k))=!\epsilon,\cr
 \bot&amp;\text{otherwise}.
 \end{cases}
@@ -795,8 +846,9 @@ reads or callable probes. Incompatibility does not search another private role.
 The compatible private branch commits before eligibility: misses and errors
 cannot retry publicly. Otherwise use the original public request. Explicit
 Aliens always retain their foreign selection protocol.</p>
-<p><code>publicExact</code> selects exact public <code>apply/k</code> for the special source <code>self(args)</code>;
-it cannot acquire private authority. <code>super(v,o)</code> searches the retained public
+<p><code>publicExact</code> selects the exact public operation without private authority.
+The special source <code>self(args)</code> uses it for <code>apply/k</code>. A terminal foreign
+tail send uses it for the supplied selector. <code>super(v,o)</code> searches the retained public
 input \(I_o\) of the executing operation, with fresh getter masking, rather
 than a suffix of the receiver’s later adapted output. Invalid origins fail.
 Write \(r\vdash(n,k,\iota)\Downarrow R\) for this complete selection judgment.</p>
@@ -976,19 +1028,22 @@ invariant checks, rollback or initialization repair.</p>
 &amp;&amp;P(C,|\bar v|)=t.
 \end{aligned}
 \]</p>
-<p><code>busy</code> raises <code>CyclicRealization</code>; <code>failed(ε)</code> raises that error without retry.
+<p><code>busy</code> raises <code>CyclicRealization</code> without changing the entry. Only completion
+or <a href="#completion-return-and-failure">unwinding</a> of the owning <code>Cache</code> frame
+settles it. A failure handled at an intervening callback barrier leaves that
+frame pending. <code>failed(ε)</code> raises the recorded error without retry.
 <code>Apply</code> commits to the realized class’s exact callable operation: miss/error
 fails, never resumes outer lookup. A member that loses virtual dispatch or
 fails arity eligibility never enters these cache rules.</p>
 <h3 id="generated-constructor-code"><a class="header" href="#generated-constructor-code">Generated constructor code</a></h3>
 <p>Let \(\tau=\mathrm{whole}(C)\) select the complete coordinator and
-\(\tau=\mathrm{owned}(o)\) select one owned contribution. With <code>;</code> denoting the
-private construction sequencing defined above. Let \(\bar b_\mu\) be the explicit
-initializer statements (possibly empty):</p>
+\(\tau=\mathrm{owned}(o)\) select one owned contribution. Write \(W_\mu\)
+for the ordered slot writes and \(\bar b_\mu\) for the explicit initializer
+statements. Either list may be empty.</p>
 <p>\[
 \begin{aligned}
-I_\mu&amp;=\mathrm{sequence}([\mathrm{write}(0,e_0),\ldots,\mathrm{write}(r-1,e_{r-1}),
-\mathrm{slotsDone},\mathrm{work}(\bar b_\mu)]),\cr
+W_\mu&amp;=[\mathrm{write}(0,e_0),\ldots,\mathrm{write}(r-1,e_{r-1})],\cr
+I_\mu&amp;=\mathrm{sequence}(W_\mu\cdot[\mathrm{slotsDone},\mathrm{work}(\bar b_\mu)]),\cr
 \mathrm{superRoute}(\mathrm{Top},[])&amp;=[],\cr
 \mathrm{superRoute}(S,\bar a_S)&amp;=[(\mathrm{whole}(S),\bar a_S)]
 \quad(S\in A_{\mathrm{cls}}),\cr
@@ -998,12 +1053,14 @@ R_C&amp;=[(\tau_1,\bar\beta_1),\ldots,(\tau_q,\bar\beta_q)],\cr
 I_C&amp;=\mathrm{sequence}([\mathrm{init}(\tau_1;\mathrm{self},\bar\beta_1),\ldots,
 \mathrm{init}(\tau_q;\mathrm{self},\bar\beta_q),I_{\mu_C}]),\cr
 \mathrm{new}_C(\bar x)&amp;=\mathrm{let}(z\leftarrow\mathrm{alloc}(C),
-_\leftarrow\mathrm{init}(\mathrm{whole}(C);z,\bar x);z),\cr
+\star\leftarrow\mathrm{init}(\mathrm{whole}(C);z,\bar x);z),\cr
 \mathrm{apply}<em>C(\bar x)&amp;=\mathrm{explicit}(\mathrm{self}).\mathrm{new}(\bar x)</em>{\mathrm{exact}}.
 \end{aligned}
 \]</p>
-<p>Names \(z,\bar x\) in generated code denote exact accessor sends; \(z\) is
-fresh. An owned <code>apply/k</code> replaces the generated default at that arity. Object’s
+<p>Names \(z,\bar x\) in generated code denote exact accessor sends.
+The untagged binding of \(z\) saves the fresh receiver for construction.
+No source expression can name or rebind that temporary. An owned
+<code>apply/k</code> replaces the generated default at that arity. Object’s
 superclass is <code>Top</code>, so it has no superclass dependency by <code>superRoute</code>. Its
 owned contribution is empty, has no captured library capability, and has no
 direct mixins; an empty implicit Object call may be omitted. No route
@@ -1135,7 +1192,7 @@ Admission serializes the native transitions of accepted callbacks.
 Each admitted callback belongs to the current foreign invocation, retains its
 suspended caller and budget, and creates the barrier below. Closing a foreign
 invocation disallows further callback actions for it and joins admitted
-descendants before delivering <code>done</code> or <code>fail</code>. Host requests rejected before
+descendants before delivering <code>done</code>, <code>fail</code> or <code>tailSend</code>. Host requests rejected before
 admission do not create a native callback continuation. These rules describe the
 serialized native interaction; they do not formalize arbitrary parallel foreign
 actions, host waiting queues or a general scheduler.</p>
@@ -1185,10 +1242,11 @@ cycles, a particular deallocator or arbitrary foreign cleanup.</p>
 \]</p>
 <p>The foreign interaction-state relation \(B\vdash\omega\leadsto(a,B’)\) has actions
 \(a::=\mathrm{done}(f)\mid\mathrm{fail}(\epsilon)\mid\mathrm{next}(\omega’)
-\mid\mathrm{send}(v,n,\bar f,\omega’)\). It may block or diverge; it need not be
+\mid\mathrm{send}(v,n,\bar f,\omega’)\mid\mathrm{tailSend}(g,n,\bar f)\).
+It may block or diverge; it need not be
 deterministic. The state \(\omega\) records foreign behavior and resumption;
 it is not the unique control token. Several suspended barriers can retain distinct
-foreign interaction states. Actions <code>done</code> and <code>fail</code> below mean completion
+foreign interaction states. Actions <code>done</code>, <code>fail</code> and <code>tailSend</code> below mean completion
 delivery after the admission condition above is satisfied, not the physical
 arrival of an answer from a foreign worker. Its completion rules are:</p>
 <p>\[
@@ -1205,6 +1263,27 @@ arrival of an answer from a foreign worker. Its completion rules are:</p>
 \longrightarrow\langle\mathrm{error}(\epsilon),\rho,\kappa\rangle_{X[B:=B’]}}.
 \end{gathered}
 \]</p>
+<p>Only an operation supporting <a href="foreign-objects.html#tail-sends">tail sends</a>
+can supply <code>tailSend</code>. The following import checks the request, admits the
+references in \(g::\bar f\) before converting the list and settles the
+invocation on success or failure. The resulting adapter state includes
+release of temporary protection after handoff or rejection.</p>
+<p>\[
+\begin{gathered}
+\frac{B\vdash\omega\leadsto(\mathrm{tailSend}(g,n,\bar f),B_1)
+\quad B_1,\sigma\vdash g::\bar f\Downarrow(v::\bar v,\sigma’,B_2)}
+{\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
+\longrightarrow\langle\mathrm{send}(\mathrm{recv}(v),n,\bar v,\mathrm{publicExact}),
+\rho,\kappa\rangle_{X[\sigma:=\sigma’,B:=B_2]}},\cr
+\frac{B\vdash\omega\leadsto(\mathrm{tailSend}(g,n,\bar f),B_1)
+\quad B_1,\sigma\vdash g::\bar f\Downarrow !(\epsilon,\sigma’,B_2)}
+{\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
+\longrightarrow\langle\mathrm{error}(\epsilon),\rho,\kappa\rangle_{X[\sigma:=\sigma’,B:=B_2]}}.
+\end{gathered}
+\]</p>
+<p>There is no residual foreign state \(\omega’\) for this invocation.
+Selection occurs in the next send rule. Both rules preserve the original
+destination \(\kappa\), including any older barriers.</p>
 <p>For an admitted callback action <code>send(v,n,fs,ω′)</code>, allocate an empty
 activation \(a\) with no parent, receiver or home:</p>
 <p>\[
@@ -1357,6 +1436,11 @@ different configurations for the same numeric fuel and still refine the same
 language. Compare completed observations and matched finite traces; separately
 establish each implementation’s resume-with-added-budget law. A diagnostic does
 not prove divergence, and repeated finite observations do not prove termination.</p>
+<p>Delivery of <code>tailSend</code> leaves a native send with the remaining allowance.
+An observation that stops there retains that send and its operands. Resuming
+executes the pending dispatch once. It cannot repeat the completed foreign
+action. Earlier suspension requires the adapter to retain its actual pending
+state until delivery or cancellation.</p>
 <p>This composition contract applies to native execution; an atomic non-reentrant
 bridge may satisfy it under its own observation contract. It does not assert
 composition through a completion-only callback that cancels on exhaustion.

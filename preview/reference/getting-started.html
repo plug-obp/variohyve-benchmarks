@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>From a module to a deployed application · VarioHyve v0.8.2</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>From a module to a deployed application · VarioHyve v0.9.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
 <link data-version-navigation rel="stylesheet" href="../versions.css">
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.2" data-page="reference/getting-started.html"><span>Preview v0.8.2</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.9.0" data-page="reference/getting-started.html"><span>Preview v0.9.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.8.2</p><p>This public reference is rendered from the v0.8.2 source commit <code>fc5defceca9706a899db9a40b83f745c42197764</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="from-a-module-to-a-deployed-application">From a module to a deployed application</h1>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.9.0</p><p>This public reference is rendered from the v0.9.0 source commit <code>95149827aba3c25310abf567ef935a2dbc10eeb2</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="from-a-module-to-a-deployed-application">From a module to a deployed application</h1>
 <p>Install JDK 23 or newer (tested with JDK 23). Download the <code>variohyve-packaging-*.zip</code> for your platform
-from the <a href="https://obpcdl.org/variohyve-benchmarks/preview/versions/0.8.2/">public release downloads</a>
+from the <a href="https://obpcdl.org/variohyve-benchmarks/preview/versions/0.9.0/">public release downloads</a>
 and extract it anywhere. The archive contains the
 platform CLI, native recipes, packaged capabilities and this example. No checkout,
 Gradle, Node or package-registry credentials are needed to use it.</p>
@@ -75,7 +75,10 @@ add files to a deployment. Optional <code>execution: {&quot;maxSteps&quot;: 1000
 sidecar sets the budget for each independent VM entry; nested imports and
 callbacks share that budget. Omission or <code>maxSteps: null</code> leaves execution
 unlimited, including packaging policy execution. Set <code>output.execution(1000000)</code>
-in the native packaging policy when the deployed world needs that limit too.</p>
+in the native packaging policy when the deployed world needs that limit too.
+To use compact continuations for the builder, add <code>--tail-calls</code> immediately
+after <code>package</code>. To select them for the deployed application independently,
+call <code>output.tailCalls()</code> before <code>output.finish()</code> in the packaging policy.</p>
 <pre><code class="hljs language-sh"><span class="hljs-string">&quot;<span class="hljs-variable">$VH</span>/bin/variohyve-java-cli&quot;</span> package <span class="hljs-string">&quot;<span class="hljs-variable">$VH</span>&quot;</span> --launch <span class="hljs-string">&quot;<span class="hljs-variable">$PROJECT</span>/Main.vh.launch.json&quot;</span> /path/to/new-application
 </code></pre>
 
@@ -108,4 +111,4 @@ are reported against the matching open source revision. Ordinary Run treats
 A recipe sidecar grants no implicit JavaHostKernel input. Editor API assistance
 remains conservative for custom recipe inputs and startup adapters.</p>
 </main>
-<footer class="wrap"><p>Supplemental reference · VarioHyve v0.8.2</p><a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-packaging/GETTING-STARTED.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.9.0</p><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/GETTING-STARTED.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

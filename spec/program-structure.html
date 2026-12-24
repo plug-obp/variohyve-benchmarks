@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="program-structure"><a class="header" href="#program-structure">Program Structure</a></h1>
 <p>Operational definition: <a href="./formal-core.html#entry-observations-and-remaining-parameters">SOS entry rules</a>.</p>
 <h2 id="a-program-is-a-single-expression"><a class="header" href="#a-program-is-a-single-expression">A Program Is a Single Expression</a></h2>
@@ -261,13 +261,9 @@ application occurrences. A local code reference from one compilation unit must
 not be reinterpreted using another unit’s local reference table. Code linking
 introduces no lexical binding or capability: the imported top-level class still
 uses the fresh empty top activation and explicit inputs described above.</p>
-<p>A runtime may satisfy this requirement with stable code-unit identities or with
-capture-avoiding relocation into an extensible code store. This is a semantic
-stability requirement, not a prescribed source format, package resolver, file
-layout or version-selection policy. Captured mutable objects retain their
-ordinary mutation semantics; preserving code meaning does not freeze their
-state. The native reference model uses checked finite code graphs and relocation;
-its concrete representation is not a Java representation requirement.</p>
+<p>Captured mutable objects retain their ordinary mutation semantics. Preserving
+code meaning does not freeze their state. The <a href="tooling-architecture.html#retained-core-code-across-imports">implementation chapter</a>
+describes how the runtimes preserve code references across imports.</p>
 <h2 id="the-kernel-parameter"><a class="header" href="#the-kernel-parameter">The Kernel Parameter</a></h2>
 <p>A <code>kernel</code> is an optional ordinary bundle, not a reserved name, mandatory
 parameter or global lookup mechanism. Services may be separate inputs or grouped
@@ -324,7 +320,7 @@ are explicit implementation choices, described under
 budget. Host sends supply an empty caller activation; the target’s definition
 supplies its lexical scope. The concrete APIs and validation are documented under
 <a href="./interpreter-design.html#module-entry">module entry</a> and in the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/isolated-module-entry.md">implemented entry decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/isolated-module-entry.md">implemented entry decision</a> <small>(source access required)</small>.</p>
 <h2 id="development-and-debugging-contexts"><a class="header" href="#development-and-debugging-contexts">Development and Debugging Contexts</a></h2>
 <p>Richer <a href="./tooling-architecture.html#evaluation-contexts">tool evaluation contexts</a>
 are distinct from normal module entry. A class created with tooling authority
@@ -333,9 +329,10 @@ retains those captures and cannot silently be treated as an isolated module.</p>
 <p>Current execution failures abort their native continuation; they are not
 catchable language values. A failed FN callback reports its diagnostic to foreign
 code, which may handle it and complete the enclosing NF call normally.
-Missing dispatch reports <code>Message not understood: selector/arity</code>; it does not
-invoke a language-level <code>doesNotUnderstand</code> handler. Revisit this diagnostic if
-a message-interception protocol is added.
+Exhausting lookup reports a missing-selector failure. There is no
+language-level <code>doesNotUnderstand</code> handler. <a href="interpreter-design.html#runtime-diagnostics">Java diagnostics</a>
+distinguish an unresolved lexical receiver from a missing operation on a
+known receiver.
 Uninitialized reads, unresolved holes, invalid contributors and invalid returns
 also fail explicitly; <a href="./literals.html">return rules</a> specify dead homes,
 initializer completion and callback barriers. Public diagnostics expose neither

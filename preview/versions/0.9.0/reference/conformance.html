@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contract and conformance map · VarioHyve v0.9.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<link data-version-navigation rel="stylesheet" href="../../../versions.css">
+<script data-version-navigation src="../../../versions.js" defer></script>
+</head>
+<body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.9.0" data-page="reference/conformance.html"><span>Preview v0.9.0</span> · <a href="../../../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.9.0</p><p>This public reference is rendered from the v0.9.0 source commit <code>95149827aba3c25310abf567ef935a2dbc10eeb2</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="contract-and-conformance-map">Contract and conformance map</h1>
+<p>These stable IDs connect current contracts to their owners and executable
+evidence. They are navigation anchors, not a claim of complete language
+conformance. “Implemented” describes the listed scope; release validation is
+recorded separately. Proposed persistence, abstract execution and deep families
+remain outside this executable contract.</p>
+<p>The <a href="/variohyve-benchmarks/spec/index.html">specification</a> defines language semantics and labelled
+runtime/tooling contracts. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/README.md" title="Private source repository; access required">Accepted decisions</a> record
+rationale. Tests check implementations and examples; they do not redefine either.</p>
+<table>
+<thead>
+<tr>
+<th>Stable ID</th>
+<th>Contract / authority</th>
+<th>Owner and profile</th>
+<th>Status / executable evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VH-LANG-MODULE-001</td>
+<td><a href="/variohyve-benchmarks/spec/program-structure.html">Isolated module construction and explicit inputs</a></td>
+<td><code>vh-core</code>, normal module entry, all profiles</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/ModuleEntryTest.java" title="Private source repository; access required">ModuleEntryTest</a>. Tooling evaluation is a separate entry.</td>
+</tr>
+<tr>
+<td>VH-LANG-VALUES-001</td>
+<td><a href="/variohyve-benchmarks/spec/literals.html">Explicit source values</a></td>
+<td><code>vh-core</code>, admitted source and lowering</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/syntax/checks/ExplicitValueCheckTest.java" title="Private source repository; access required">ExplicitValueCheckTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/syntax/lowering/ExplicitValueLoweringTest.java" title="Private source repository; access required">ExplicitValueLoweringTest</a>. Initializers and ordinary routine results are mandatory; private initialization completion supplies no language value.</td>
+</tr>
+<tr>
+<td>VH-LANG-STARTUP-001</td>
+<td><a href="/variohyve-benchmarks/spec/possible-seeds-and-worlds.html">Fixed structural startup and ordinary value libraries</a></td>
+<td><code>vh-core</code>, all profiles</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/StructuralRuntimeTest.java" title="Private source repository; access required">StructuralRuntimeTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/internal/BoundaryProfilesTest.java" title="Private source repository; access required">BoundaryProfilesTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/HostValueAdapterTest.java" title="Private source repository; access required">HostValueAdapterTest</a>. Object has no inherited value protocol; host null and Booleans cross as foreign values.</td>
+</tr>
+<tr>
+<td>VH-LANG-LOOKUP-001</td>
+<td><a href="/variohyve-benchmarks/spec/name-resolution.html">Declaration-relative lexical lookup and ordinary sends</a></td>
+<td><code>vh-core</code>, native objects</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/UnifiedInvocationTest.java" title="Private source repository; access required">UnifiedInvocationTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/OuterSemanticsTest.java" title="Private source repository; access required">OuterSemanticsTest</a>.</td>
+</tr>
+<tr>
+<td>VH-LANG-OBJECT-001</td>
+<td><a href="/variohyve-benchmarks/spec/objects-and-classes.html">Contributions, application occurrences and flat metaclasses</a></td>
+<td><code>vh-core</code>, native objects</td>
+<td>Implemented subset: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/ClassCompositionTest.java" title="Private source repository; access required">ClassCompositionTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/OwnedMixinApplicationTest.java" title="Private source repository; access required">OwnedMixinApplicationTest</a>. Deep-family proposals are separate.</td>
+</tr>
+<tr>
+<td>VH-LANG-HOME-001</td>
+<td><a href="/variohyve-benchmarks/spec/literals.html">Initializer and return-home lifetime</a></td>
+<td><code>vh-core</code>, native execution and Alien callback barrier</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/InitializerReturnHomeTest.java" title="Private source repository; access required">InitializerReturnHomeTest</a>.</td>
+</tr>
+<tr>
+<td>VH-VM-TAIL-001</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/general-tail-calls.md#conformance-decision" title="Private source repository; access required">Optional compact continuations</a></td>
+<td>Java visitor, Lean indexed driver and retained SDK</td>
+<td>Ordinary execution is the default. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/TailCallProfileTest.java" title="Private source repository; access required">Java profile tests</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/VarioHyve/Boundary/Conformance/HostTailCallRunner.lean" title="Private source repository; access required">Lean SDK tests</a> cover suspension, return barriers and cancellation.</td>
+</tr>
+<tr>
+<td>VH-BOUNDARY-TAIL-001</td>
+<td><a href="/variohyve-benchmarks/spec/foreign-objects.html#tail-sends">Cooperative tail sends</a></td>
+<td>Opt-in Alien completion in both control modes</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/ForeignTailSendTest.java" title="Private source repository; access required">Java handoffs</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/VarioHyve/Platform/TailSendChecks.lean" title="Private source repository; access required">Lean SDK checks</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/bootstrap/boundary-conformance/host.tailsend.expected.tsv" title="Private source repository; access required">shared host observations</a> distinguish delegation from callbacks, private access, expired holds and target failure.</td>
+</tr>
+<tr>
+<td>VH-LANG-EXAMPLE-001</td>
+<td><a href="/variohyve-benchmarks/spec/index.html">Executable specification examples</a></td>
+<td><code>vh-host</code> assertions over actual source blocks</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-host/src/test/java/vh/host/SpecExamplesTest.java" title="Private source repository; access required">VarioHyve examples</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-host/src/test/java/vh/host/SpecJavaExamplesTest.java" title="Private source repository; access required">Java examples</a> use stable <code>example-id</code> markers that survive chapter reordering.</td>
+</tr>
+<tr>
+<td>VH-BOUNDARY-SOURCE-001</td>
+<td><a href="/variohyve-benchmarks/spec/program-structure.html">Explicit import and evaluation services</a></td>
+<td><code>vh-core</code>, ordinary Alien/Expat source boundary</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/SourceServicesTest.java" title="Private source repository; access required">SourceServicesTest</a>. Imported modules inherit no ambient tooling context.</td>
+</tr>
+<tr>
+<td>VH-BOUNDARY-MEMBRANE-001</td>
+<td><a href="/variohyve-benchmarks/spec/foreign-objects.html">Foreign semantics, identity and failure kinds</a></td>
+<td><code>vh-core</code>, Java boundary</td>
+<td>Implemented synchronous boundary: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/SemanticMembraneTest.java" title="Private source repository; access required">SemanticMembraneTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/internal/BoundaryProfilesTest.java" title="Private source repository; access required">BoundaryProfilesTest</a>.</td>
+</tr>
+<tr>
+<td>VH-BOUNDARY-LIMIT-001</td>
+<td><a href="/variohyve-benchmarks/spec/interpreter-design.html">Execution admission and nested budgets</a></td>
+<td><code>vh-core</code>, immutable optional <code>ExecutionPolicy</code>; default unlimited</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/ExecutionPolicyTest.java" title="Private source repository; access required">ExecutionPolicyTest</a>. Independent entry selection is distinct from nested remaining budget.</td>
+</tr>
+<tr>
+<td>VH-WORLD-STARTUP-001</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/packaging-development-worlds.md" title="Private source repository; access required">Explicit startup adapter and provisions</a></td>
+<td><code>vh-packaging</code>, <code>host-values</code> / <code>host-scalars</code>, none / stdio</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/src/test/java/vh/packaging/DeploymentStartupTest.java" title="Private source repository; access required">DeploymentStartupTest</a>. JavaHostKernel is optional composition, not a mandatory module input.</td>
+</tr>
+<tr>
+<td>VH-PACKAGE-ALIEN-001</td>
+<td><a href="custom-aliens.html">Packaged realizer convention</a></td>
+<td><code>vh-packaging</code>, <code>variohyve-java-alien-1</code>, Java 23 boundary</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/src/test/java/vh/packaging/AlienPackageLoaderTest.java" title="Private source repository; access required">AlienPackageLoaderTest</a> and custom-Alien archive journey. Java isolation is not sandboxing.</td>
+</tr>
+<tr>
+<td>VH-PACKAGE-PIN-001</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/README.md" title="Private source repository; access required">Declared deployment inventory and captured bytes</a></td>
+<td>Native policy plus host output/capture services, <code>variohyve-deployment-1</code></td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/src/test/java/vh/packaging/DeploymentOutputTest.java" title="Private source repository; access required">DeploymentOutputTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/src/test/java/vh/packaging/DeploymentLaunchTest.java" title="Private source repository; access required">DeploymentLaunchTest</a>. No implicit transitive discovery or registry.</td>
+</tr>
+<tr>
+<td>VH-PACKAGE-NATIVE-001</td>
+<td><a href="/variohyve-benchmarks/preview/versions/0.9.0/learn/packages/multiplier/index.html">Native folder, entry, inputs and protocol</a></td>
+<td>Ordinary source modules; host scalar integer protocol selected explicitly</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/scripts/check-user-journey.py" title="Private source repository; access required">archive journey</a> copies an independent producer, preserves application/tests under Alien substitution and runs the relocated result.</td>
+</tr>
+<tr>
+<td>VH-TOOL-INDEPENDENCE-001</td>
+<td><a href="/variohyve-benchmarks/spec/tooling-architecture.html#optional-metadata-and-source-coordinates">Optional tooling metadata</a></td>
+<td><code>vh-core</code> embedding entry; tools own their own configuration</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/examples/direct-client/NativePackageClient.java" title="Private source repository; access required">direct client</a> runs the same modules with explicit inputs and no IDE, sidecars or API declarations in the archive journey.</td>
+</tr>
+<tr>
+<td>VH-TOOL-WORLD-001</td>
+<td><a href="/variohyve-benchmarks/spec/tooling-architecture.html#native-world-entry">Native world entry</a></td>
+<td>Java distribution and both Lean backends</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/world_first.py" title="Private source repository; access required">Shared public launch cases</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/src/test/java/vh/packaging/NativeWorldLaunchTest.java" title="Private source repository; access required">Java acquisition and action tests</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/PreparedSourceTest.java" title="Private source repository; access required">module and lambda signatures, receiverless capture and source policy</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/lean_platform.py" title="Private source repository; access required">owning-host Alien package entry and retained public observer comparison</a>.</td>
+</tr>
+<tr>
+<td>VH-TOOL-WORLD-002</td>
+<td><a href="/variohyve-benchmarks/spec/tooling-architecture.html#project-json-entries">Project JSON entries and saved launches</a></td>
+<td>Java and Lean public CLIs, VS Code Run World and Test World</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/project_worlds.py" title="Private source repository; access required">Document interpretation, substitutions and source revision</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lsp-vscode/tests/smoke-entry.cjs" title="Private source repository; access required">installed editor workflow</a>.</td>
+</tr>
+<tr>
+<td>VH-TOOL-WORLD-003</td>
+<td><a href="/variohyve-benchmarks/spec/tooling-architecture.html#saved-world-deployment">Saved-world deployment</a></td>
+<td>Java and Lean CLI, native capture and publication policy</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/saved_deployment.py" title="Private source repository; access required">Public relocation, conflicting defaults, missing grants and publication effects</a>.</td>
+</tr>
+<tr>
+<td>VH-TOOL-LAUNCH-001</td>
+<td><a href="getting-started.html">Recipe launch and native test status</a></td>
+<td>CLI / VS Code, <code>variohyve-launch-1</code></td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/src/test/java/vh/packaging/WorldLaunchTest.java" title="Private source repository; access required">WorldLaunchTest</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lsp-vscode/tests/smoke-entry.cjs" title="Private source repository; access required">installed extension journey</a>. Native suites return Boolean and abort on raised failure; starter per-case recovery is a different tool contract.</td>
+</tr>
+<tr>
+<td>VH-TOOL-ASSIST-001</td>
+<td><a href="/variohyve-benchmarks/spec/tooling-architecture.html">Conservative recipe assistance</a></td>
+<td><code>vh-lsp</code>; adjacent sidecar or ancestor <code>.variohyve-project</code> marker</td>
+<td>Implemented: <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lsp/src/test/java/vh/lsp/StarterEditorTest.java" title="Private source repository; access required">StarterEditorTest</a>. No execution of recipes to infer capabilities.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="specification-java-and-lean">Specification, Java and Lean</h2>
+<p>Use this map to follow a claim across the three maintained descriptions. The
+specification defines source behavior; Java regressions and differential runs
+are executable evidence; Lean theorems have the domains and premises recorded
+in the <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md" title="Private source repository; access required">proof ledger</a>. No row asserts
+a formal refinement of Java. The detailed <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/traceability.md" title="Private source repository; access required">Lean traceability map</a>
+owns construct-level theorem links rather than duplicating them here.</p>
+<table>
+<thead>
+<tr>
+<th>Shared contract</th>
+<th>Specification</th>
+<th>Java evidence</th>
+<th>Lean evidence and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit module authority</td>
+<td><a href="/variohyve-benchmarks/spec/program-structure.html">Program structure</a></td>
+<td><code>VH-LANG-MODULE-001</code>, <code>VH-BOUNDARY-SOURCE-001</code> above</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/README.md" title="Private source repository; access required">Source-backed entry and confinement</a>; foreign source services retain separate adequacy obligations.</td>
+</tr>
+<tr>
+<td>Private/immutable declarations and composition</td>
+<td><a href="/variohyve-benchmarks/spec/slots.html">Slots</a>, <a href="/variohyve-benchmarks/spec/objects-and-classes.html">objects and classes</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/sovereign-composition-acceptance.md" title="Private source repository; access required">Sovereign acceptance catalog</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/ImmutableLocalsTest.java" title="Private source repository; access required">immutable-local regressions</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Sovereign/README.md" title="Private source repository; access required">Independent publication calculus</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md#sovereign-composition-adoption-boundary" title="Private source repository; access required">adoption boundary</a>; arbitrary contributor laws are separate.</td>
+</tr>
+<tr>
+<td>Lexical selection and invocation</td>
+<td><a href="/variohyve-benchmarks/spec/name-resolution.html">Name resolution</a>, <a href="/variohyve-benchmarks/spec/message-sends.html">message sends</a></td>
+<td><code>VH-LANG-LOOKUP-001</code> above</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md#lookup-and-message-sends" title="Private source repository; access required">Lookup and send refinements</a>, including selected origins and complete events.</td>
+</tr>
+<tr>
+<td>Contributor targets and inputs</td>
+<td><a href="/variohyve-benchmarks/spec/objects-and-classes.html#constructor-clauses">Constructor clauses</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/syntax/core/ConstructorClauseRefinementPilotTest.java" title="Private source repository; access required">Lowering tests</a> retain the whole target expression. Only bracket inputs are delayed.</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Refinement/Frontend/SourceLowering.lean" title="Private source repository; access required">Target preservation</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Examples/SurfaceSuperRenderingExamples.lean" title="Private source repository; access required">admission of <code>super</code> targets</a>. A valid executing origin is still required at runtime.</td>
+</tr>
+<tr>
+<td>Member realization</td>
+<td><a href="/variohyve-benchmarks/spec/formal-core.html#member-class-cache">Member-class cache</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/ClassCompositionTest.java" title="Private source repository; access required">Reentrant cycle regression</a> checks that the original attempt can finish after a handled callback failure.</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Language/Members.lean" title="Private source repository; access required">Member rules</a> report a busy entry without changing it. The owning frame settles the cache.</td>
+</tr>
+<tr>
+<td>Capture, construction and return homes</td>
+<td><a href="/variohyve-benchmarks/spec/literals.html#initializer-completion">Literals</a></td>
+<td><code>VH-LANG-HOME-001</code> above</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/specification-coherence.md#checked-boundaries" title="Private source repository; access required">Coherence review</a>; native source proofs do not establish foreign continuation transfer.</td>
+</tr>
+<tr>
+<td>Independent frontend and source execution</td>
+<td><a href="/variohyve-benchmarks/spec/formal-core.html">Appendix A</a>, <a href="/variohyve-benchmarks/spec/tooling-architecture.html">tooling contracts</a></td>
+<td>Parser/lowering regressions and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/execution-conformance/README.md#run-independently" title="Private source repository; access required">entrypoint comparisons</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proved-vm.md#initial-native-milestone-review" title="Private source repository; access required">Native milestone</a>: scalar-free/native-decimal source-backed histories, with initial-world and policy premises. Raw-core acceptance is a separate implementation contract.</td>
+</tr>
+<tr>
+<td>Budgets, retained state and resumption</td>
+<td><a href="/variohyve-benchmarks/spec/formal-core.html#execution-budgets-and-resumption">Execution budgets</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/ResumableExecutionChecks.java" title="Private source repository; access required">Resumable execution checks</a> and retained differential scenarios</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/session-driver.md" title="Private source repository; access required">Session contract</a>; exact native slice laws do not require equal Java/Lean fuel, cleanup steps or physical addresses.</td>
+</tr>
+<tr>
+<td>Optional compact control</td>
+<td><a href="/variohyve-benchmarks/spec/recursion.html#tail-call-optimization">Recursion</a> and <a href="/variohyve-benchmarks/spec/interpreter-design.html#tco-and-continuations">implementation profiles</a></td>
+<td><code>VH-VM-TAIL-001</code>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/catalog/06-recursion-stress.md" title="Private source repository; access required">paired stress cases</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md#compact-native-tail-calls" title="Private source repository; access required">Proper tail calls</a> derive uniform control bounds from admitted native source with bounded non-tail nesting. Retained sessions have separate representation and workload premises. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#compact-intervals-in-the-managed-host" title="Private source repository; access required">Typed managed histories</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#compact-sdk-and-concrete-storage" title="Private source repository; access required">local SDK laws</a> have distinct domains. No general process memory bound follows.</td>
+</tr>
+<tr>
+<td>Open foreign calls and callbacks</td>
+<td><a href="/variohyve-benchmarks/spec/foreign-objects.html">Foreign boundary</a>, <a href="/variohyve-benchmarks/spec/formal-core.html#alienexpat-transitions">Appendix A transitions</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/BoundaryReentryChecks.java" title="Private source repository; access required">Reentry</a>, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/BoundaryLifetimeChecks.java" title="Private source repository; access required">lifetime</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/check-boundary-conformance.sh" title="Private source repository; access required">shared boundary comparison</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/compositional-boundary-roadmap.md" title="Private source repository; access required">N1–N12</a> cover the stated receipt, codec, admission, collection and service profiles, including <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/README.md#maintained-source-service-histories" title="Private source repository; access required">repeated collected installation, native-decimal service histories and buffered cancellation</a>. J1–J8 implement retained host APIs.</td>
+</tr>
+<tr>
+<td>Delivery and fresh dispatch</td>
+<td><a href="/variohyve-benchmarks/spec/formal-core.html#runtime-admission-and-conceptual-control">Control ownership</a> and <a href="/variohyve-benchmarks/spec/foreign-objects.html#tail-sends">tail sends</a></td>
+<td><code>VH-BOUNDARY-TAIL-001</code> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/HostTailSendConformance.java" title="Private source repository; access required">two independent routers</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Language/TailSend.lean" title="Private source repository; access required">Open delivery</a> starts with known operands. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#terminal-tail-sends" title="Private source repository; access required">SDK proofs</a> also account for conversion and rejection. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#progress-on-infinite-schedules" title="Private source repository; access required">Worker progress</a> requires fair service and explicit provider, protection and capacity premises.</td>
+</tr>
+<tr>
+<td>Source installation during foreign work</td>
+<td><a href="/variohyve-benchmarks/spec/program-structure.html">Explicit source services</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/HostServiceConformance.java" title="Private source repository; access required">Host service cases</a></td>
+<td>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#retained-sdk-histories" title="Private source repository; access required">fixed-program result</a> and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#linking-captured-source-during-execution" title="Private source repository; access required">linked histories</a> have different domains. From a paired scalar-free checkpoint, <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#source-correspondence-across-foreign-io" title="Private source repository; access required">managed source correspondence</a> lasts through the supported prefix. Recording provider IO can continue beyond it.</td>
+</tr>
+<tr>
+<td>Supplied evaluation context</td>
+<td><a href="/variohyve-benchmarks/spec/formal-core.html#receiver-and-arguments">Receiver and arguments</a>, <a href="/variohyve-benchmarks/spec/tooling-architecture.html#evaluation-contexts">tooling entry</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/boundaryclient/SourceServicesTest.java" title="Private source repository; access required">SourceServicesTest</a> checks both policies. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/bootstrap/boundary-conformance/host.services.expected.tsv" title="Private source repository; access required">shared service oracle</a> checks the error and retained state. Without an executing origin, <code>super</code> fails before argument effects. A valid origin still permits effects before a selector miss.</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Language/MachineEvaluation.lean" title="Private source repository; access required">Source evaluation</a> requires both receiver and occurrence to begin collecting arguments for <code>super</code>.</td>
+</tr>
+<tr>
+<td>Mirror identity</td>
+<td><a href="/variohyve-benchmarks/spec/foreign-objects.html#identity-and-kinds">Identity and kinds</a></td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/IdentityMirrorChecks.java" title="Private source repository; access required">Mirror checks</a> distinguish codec scalars from preserved foreign values.</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Language/IdentityMirror.lean" title="Private source repository; access required">Mirror rules</a> reject identity comparison on codec scalars. <code>sameSelect</code> returns the chosen alternative without calling it.</td>
+</tr>
+<tr>
+<td>Values and foreign services</td>
+<td><a href="/variohyve-benchmarks/spec/possible-seeds-and-worlds.html">Explicit worlds</a>, <a href="/variohyve-benchmarks/spec/foreign-objects.html">foreign objects</a></td>
+<td><code>VH-BOUNDARY-MEMBRANE-001</code>, starter/package tests</td>
+<td><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md#accepted-verification-scope" title="Private source repository; access required">Verification ownership</a>: library/world laws belong to their owners; general Alien/Expat adequacy and resource guarantees remain deferred.</td>
+</tr>
+</tbody>
+</table>
+<p>Run the <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/README.md#validation-and-prerequisites" title="Private source repository; access required">validation matrix</a> for current
+evidence: <code>check-lean.sh</code> checks proofs, <code>./gradlew test</code> checks Java and executable
+specification examples, and the structural/native/entrypoint/boundary scripts compare
+implementations with independent expected observations. Passing one gate does
+not substitute for another. Performance reports remain revision-specific and
+do not establish semantic equivalence.</p>
+<h2 id="small-sdk-boundary">Small SDK boundary</h2>
+<p>The supported starter surface is the selected scalar protocols, explicit Console
+and parsers, small lists/maps, native SUnit and module composition. See the
+<a href="/variohyve-benchmarks/preview/versions/0.9.0/learn/reference.html">starter reference</a> for exact messages. This release
+does not promote a filesystem API, registry, solver, network stack or general
+collection framework into the language. New host operations require a concrete
+boundary need; application composition and orchestration should start in native
+VarioHyve.</p>
+</main>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.9.0</p><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/conformance.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

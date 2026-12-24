@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "name": "VarioHyve public preview",
+  "version": "0.9.0",
+  "extension_version": "0.9.0",
+  "date": "2026-12-24",
+  "source": {
+    "repository": "https://github.com/plug-obp/variohyve",
+    "visibility": "private",
+    "tag": "v0.9.0",
+    "commit": "95149827aba3c25310abf567ef935a2dbc10eeb2"
+  },
+  "java_requirement": "Install JDK 23 or newer separately for the Java tools and VS Code extension. The standalone Lean CLI needs no JDK.",
+  "release_notes": "Run the native Lean VM on Apple Silicon. Both CLIs support --tail-calls. The Lean VM traces the heap and metadata together, and Java providers can delegate terminal sends.",
+  "packaging": "All downloads were built locally from the tag. The three Java starter names share one ZIP with both launcher families. The three packaging names also share one ZIP. The VSIX is universal. The Lean archive is platform-specific.",
+  "build": {
+    "origin": "local build from the tagged source",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "jdk": "GraalVM CE 23.0.2",
+    "node": "v26.8.2",
+    "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+    "tag": "v0.9.0",
+    "lean": "4.35.0",
+    "gradle": "9.1.0"
+  },
+  "ci": {
+    "workflow": "Starter slice",
+    "run_id": 51600920930,
+    "url": "https://github.com/plug-obp/variohyve/actions/runs/51600920930",
+    "event": "push",
+    "ref": "v0.9.0",
+    "head_sha": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+    "conclusion": "failure",
+    "artifacts_uploaded": 0,
+    "result_details": "All three jobs passed runtime, distribution and extension checks. Ubuntu also passed the installed VS Code 1.90.0 check. Artifact storage quota blocked uploads. The local ZIP hashes match the Linux and macOS logs. Windows ZIP hashes and all CI VSIX hashes differ from the downloads.",
+    "platforms": [
+      {
+        "name": "starter (windows-2022)",
+        "job_id": 159489186249,
+        "conclusion": "failure",
+        "checks": [
+          {
+            "name": "Verify checkout preserves pinned source bytes",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify tutorial downloads and recipe sources",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check documentation and standalone bootstrap",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Test all Java modules and package the starter",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the extracted starter without the checkout or build tools",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check and package the extension",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install the minimum supported VS Code for the real extension-host check",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Exercise the packaged extension in a fresh VS Code profile",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Retain checksums for the tested downloads",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Save test reports",
+            "conclusion": "failure"
+          }
+        ],
+        "extracted_package_checks": {
+          "starter": "passed",
+          "native_deployment": "passed",
+          "custom_alien_deployment": "passed"
+        },
+        "installed_editor": "not run"
+      },
+      {
+        "name": "starter (ubuntu-24.04)",
+        "job_id": 159489186803,
+        "conclusion": "failure",
+        "checks": [
+          {
+            "name": "Verify checkout preserves pinned source bytes",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify tutorial downloads and recipe sources",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check documentation and standalone bootstrap",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test all Java modules and package the starter",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the extracted starter without the checkout or build tools",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check and package the extension",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install the minimum supported VS Code for the real extension-host check",
+            "conclusion": "success"
+          },
+          {
+            "name": "Exercise the packaged extension in a fresh VS Code profile",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Retain checksums for the tested downloads",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Save test reports",
+            "conclusion": "failure"
+          }
+        ],
+        "extracted_package_checks": {
+          "starter": "passed",
+          "native_deployment": "passed",
+          "custom_alien_deployment": "passed"
+        },
+        "installed_editor": "passed with VS Code 1.90.0"
+      },
+      {
+        "name": "starter (macos-15)",
+        "job_id": 159489187059,
+        "conclusion": "failure",
+        "checks": [
+          {
+            "name": "Verify checkout preserves pinned source bytes",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify tutorial downloads and recipe sources",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check documentation and standalone bootstrap",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Test all Java modules and package the starter",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the extracted starter without the checkout or build tools",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check and package the extension",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install the minimum supported VS Code for the real extension-host check",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Exercise the packaged extension in a fresh VS Code profile",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Run actions/upload-artifact@v6",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Retain checksums for the tested downloads",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Save test reports",
+            "conclusion": "failure"
+          }
+        ],
+        "extracted_package_checks": {
+          "starter": "passed",
+          "native_deployment": "passed",
+          "custom_alien_deployment": "passed"
+        },
+        "installed_editor": "not run"
+      }
+    ]
+  },
+  "lean_ci": {
+    "workflow": "Lean formalizations",
+    "run_id": 51600920945,
+    "url": "https://github.com/plug-obp/variohyve/actions/runs/51600920945",
+    "event": "push",
+    "ref": "v0.9.0",
+    "head_sha": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+    "conclusion": "failure",
+    "artifacts_uploaded": 0,
+    "result_details": "The runner received a shutdown signal during the proof build (exit 143). The Linux archive step never ran.",
+    "jobs": [
+      {
+        "name": "lean",
+        "job_id": 159489186612,
+        "conclusion": "failure",
+        "checks": [
+          {
+            "name": "Check Lean proofs and examples",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Set up Java for semantic conformance",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Compare Lean and Java structural semantics",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Compare native execution and numeric kernels",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Compare open and managed boundary execution",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Exercise Lean SDK, native providers and relocated deployments",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Validate actual native surface and core artifacts",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Validate resumable native artifact sessions",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Cross Java and Lean text, surface and core entries",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Validate the relocated Lean preview bundle",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Preserve native entrypoint counterexamples",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Preserve native comparisons for candidates and failures",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Preserve boundary comparisons for candidates and failures",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Retain the tested reference bundle and checksum for candidates",
+            "conclusion": "skipped"
+          }
+        ]
+      }
+    ]
+  },
+  "additional_validation": {
+    "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+    "local_checks": {
+      "gradle": {
+        "vh-host": {
+          "tests": 95,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        "vh-core": {
+          "tests": 1346,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        "vh-packaging": {
+          "tests": 137,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        "vh-benchmarks": {
+          "tests": 159,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        "vh-lsp": {
+          "tests": 110,
+          "skipped": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      },
+      "extension": 90,
+      "learn": 21,
+      "installer_wire_commands": 50,
+      "editor": "VS Code 1.151.0 on macOS ARM64, isolated VSIX with Java and extracted Lean CLI",
+      "packaging_checks": 15,
+      "custom_alien_checks": 26,
+      "public_distribution": "passed",
+      "native_install": "Relocated outside the checkout with an isolated home and PATH. Ordinary and compact execution, automatic GC and wire commands passed.",
+      "quick_start": "Java and Lean returned \"Pump 17\" for Probe.vh with --tail-calls. Lean returned \"Pump 28\" for the changed input.",
+      "lean": "bash scripts/check-lean.sh passed locally on macOS ARM64."
+    },
+    "documentation": {
+      "result": "passed",
+      "command": "python3 scripts/check-docs.py",
+      "markdown_files": 265,
+      "tutorial_origin": "Rendered from the extracted Java starter. The three download names identify byte-identical ZIPs.",
+      "spec_pdf": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "docs_spec_tree": "6590f59c1df664d0d61f6b7502e32462bca97eb8",
+        "path": "spec/variohyve-spec-2026-12-24.pdf",
+        "bytes": 1040326,
+        "sha256": "4022d988580ba71550e1311603ea05b1fee307ec1e1c72237140c46aeaa43e2e",
+        "pages": 165
+      },
+      "spec_html": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "docs_spec_tree": "6590f59c1df664d0d61f6b7502e32462bca97eb8",
+        "pages": 27,
+        "public_reference_version": "0.9.0",
+        "distinct_versioned_reference_urls": 4,
+        "source_link_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "distinct_pinned_source_urls": 124
+      },
+      "tutorial": {
+        "html_pages_including_redirects": 25,
+        "chapter_transitions": 16,
+        "source_blocks_highlighted_and_matched": {
+          "variohyve": 29,
+          "java": 2
+        },
+        "complete_file_excerpts": 22,
+        "download_buttons": 34
+      }
+    },
+    "benchmarks": {
+      "release_run": false,
+      "note": "The existing benchmark history is independent of this publication."
+    }
+  },
+  "assets": [
+    {
+      "name": "variohyve-0.9.0-linux.zip",
+      "bytes": 5681270,
+      "sha256": "942ef29ce6bc2b3c6777cbff06ae7a86faaa038bd8ba6ca1790158b928f227ce",
+      "kind": "starter",
+      "platform": "linux",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "GraalVM CE 23.0.2",
+        "original_name": "vh-host-0.9.0.zip"
+      }
+    },
+    {
+      "name": "variohyve-0.9.0-macos.zip",
+      "bytes": 5681270,
+      "sha256": "942ef29ce6bc2b3c6777cbff06ae7a86faaa038bd8ba6ca1790158b928f227ce",
+      "kind": "starter",
+      "platform": "macos",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "GraalVM CE 23.0.2",
+        "original_name": "vh-host-0.9.0.zip"
+      }
+    },
+    {
+      "name": "variohyve-0.9.0-windows.zip",
+      "bytes": 5681270,
+      "sha256": "942ef29ce6bc2b3c6777cbff06ae7a86faaa038bd8ba6ca1790158b928f227ce",
+      "kind": "starter",
+      "platform": "windows",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "GraalVM CE 23.0.2",
+        "original_name": "vh-host-0.9.0.zip"
+      }
+    },
+    {
+      "name": "variohyve-lean-0.9.0-macos-arm64.tar.gz",
+      "bytes": 82883829,
+      "sha256": "ffe046e497d9c22d505e2355d0b45234ff68c27d622da431765f717226d3a6ac",
+      "kind": "lean",
+      "platform": "macos",
+      "architecture": "arm64",
+      "target": "arm64-apple-darwin24.6.0",
+      "lean_version": "4.35.0",
+      "provider_boundary": "variohyve-lean-boundary-6",
+      "signing": "ad hoc, no Developer ID or notarization",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "Lean 4.35.0",
+        "original_name": "variohyve-lean-0.9.0-macos-arm64.tar.gz"
+      }
+    },
+    {
+      "name": "variohyve-packaging-0.9.0-linux.zip",
+      "bytes": 5571490,
+      "sha256": "50db07e53b1b46c28330facb965a747f28da34517d59b0c81f94c3ab0e87fbd2",
+      "kind": "packaging",
+      "platform": "linux",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "GraalVM CE 23.0.2",
+        "original_name": "vh-packaging-0.9.0.zip"
+      }
+    },
+    {
+      "name": "variohyve-packaging-0.9.0-macos.zip",
+      "bytes": 5571490,
+      "sha256": "50db07e53b1b46c28330facb965a747f28da34517d59b0c81f94c3ab0e87fbd2",
+      "kind": "packaging",
+      "platform": "macos",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "GraalVM CE 23.0.2",
+        "original_name": "vh-packaging-0.9.0.zip"
+      }
+    },
+    {
+      "name": "variohyve-packaging-0.9.0-windows.zip",
+      "bytes": 5571490,
+      "sha256": "50db07e53b1b46c28330facb965a747f28da34517d59b0c81f94c3ab0e87fbd2",
+      "kind": "packaging",
+      "platform": "windows",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "GraalVM CE 23.0.2",
+        "original_name": "vh-packaging-0.9.0.zip"
+      }
+    },
+    {
+      "name": "vh-lsp-vscode-0.9.0.vsix",
+      "bytes": 5733176,
+      "sha256": "8a1a51d2f62f461bff65925cdfc4b500fc9cc2e85139646820d9f67ceea70144",
+      "kind": "extension",
+      "platform": "universal",
+      "ci_artifact": null,
+      "build_origin": {
+        "source_commit": "95149827aba3c25310abf567ef935a2dbc10eeb2",
+        "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+        "toolchain": "v26.8.2 with GraalVM CE 23.0.2",
+        "original_name": "vh-lsp-vscode-0.9.0.vsix"
+      }
+    }
+  ],
+  "release_limitations": [
+    "The Lean archive targets macOS ARM64 only. It has ad hoc signatures, no Developer ID and no Apple notarization.",
+    "The published files were exercised on macOS ARM64. CI tested its own builds on each platform.",
+    "Java Alien JARs and Lean plugins require their respective hosts.",
+    "The Lean proof workspace is separate. Cross-host tests do not establish formal equivalence of the two implementations."
+  ]
+}

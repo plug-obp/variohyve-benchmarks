@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="message-sends"><a class="header" href="#message-sends">Message Sends</a></h1>
 <p>A selector is a name/arity pair. Ordinary access, invocation and assignment
 all send messages; there is no public direct field access or separate binding
@@ -301,9 +301,15 @@ Changing a stored value can change eligibility for a later invocation.</p>
 </tbody>
 </table>
 </div>
-<p>Eligibility errors precede dispatch: an uninitialized read or foreign selection
-failure remains fatal even when the receiver has an overriding <code>name/N</code> method.
-Neither errors nor non-local returns restart lookup or replay evaluation.</p>
+<p>An implicit invocation can require an accessor probe to choose its lexical
+receiver. An uninitialized read or foreign selection failure during that
+probe stops the send before an overriding method can run.
+An explicit public invocation that finds a nearer exact method never probes
+a lower getter. For example, suppose a base method runs while its public
+slot <code>f</code> is uninitialized and a subclass supplies public <code>f/1</code>. In the base
+method, <code>f(x)</code> fails while qualifying the slot. On the same subclass
+instance, <code>self.f(x)</code> calls the override. Neither errors nor non-local
+returns restart lookup or replay evaluation.</p>
 <h3 id="invocation-at-arity-zero"><a class="header" href="#invocation-at-arity-zero">Invocation at Arity Zero</a></h3>
 <div class="table-wrapper">
 <table>
@@ -334,17 +340,19 @@ testing needs neither contributor lookup nor class realization.</p>
 arities one and two. <code>Widget()</code> is a miss without evaluating definition clauses,
 whether its cache is empty, successful or failed.</p>
 <p>Metadata eligibility can select a lexical receiver without realizing its member.
-If public dispatch chooses an overriding method, the member remains unrealized,
-even if its cache already holds a failure. Private selection instead retains its
-exact member. Once selection commits to a member factory, realize it through its
+If public dispatch chooses an overriding method, selection neither realizes
+the member nor changes its cache, even if an earlier realization failed.
+Private selection instead retains its exact member. Once selection commits
+to a member factory, realize it through its
 receiver-and-declaration-occurrence cache, then invoke exact public <code>apply/N</code> with
-the saved arguments. Bare access also realizes through that cache. A selected
-failure is cached and propagated.</p>
+the saved arguments. Bare access uses the same <a href="formal-core.html#member-class-cache">realization cache</a>.
+The cache settles before the factory runs. Failure of that factory or of
+construction leaves the realized class available for later sends.</p>
 <p>Realization evaluates direct mixin targets left-to-right, then the superclass
 target; their computations may have effects and must produce native classes,
 excluding metaclasses. Explicit bracketed constructor arguments remain deferred until
 construction. See <a href="objects-and-classes.html">class realization</a> and the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/unified-callable-lookup.md">accepted decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/unified-callable-lookup.md">accepted decision</a> <small>(source access required)</small>.</p>
 <h2 id="cascade-"><a class="header" href="#cascade-">Cascade (<code>..</code>)</a></h2>
 <p>A cascade evaluates its receiver once and sends every arm to that saved receiver.
 Arms execute left-to-right; each arm’s arguments execute immediately before its
@@ -360,8 +368,8 @@ sugar:</p>
 <code>y!/1</code> to the result of <code>x!/1</code>, which is <code>2</code> for a generated setter.
 A failed arm or non-local return prevents later arms and their arguments from
 running. Earlier effects are neither undone nor replayed.</p>
-<p>Lowering uses a fresh private temporary and ordinary sends; it must preserve
-captures and return homes without exposing the temporary scope to programs.</p>
+<p>Saving the receiver introduces no visible binding and preserves lexical
+captures and return homes.</p>
 <h2 id="cascade-return-value"><a class="header" href="#cascade-return-value">Cascade Return Value</a></h2>
 <p>The whole cascade returns its last arm’s result, not necessarily the receiver.
 To return an existing receiver, write <code>p..a..b; p</code>.</p>
@@ -387,7 +395,7 @@ send select different receivers.</p>
 </div>
 <p>There is no <code>super..a..b</code> syntax: <code>super</code> is not a receiver value.
 Assignment has a separate <a href="syntactic-sugar.html#the-cascade-fence">cascade fence</a>.
-The precise grammar is <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-core/src/main/antlr/vh.g4">vh.g4</a> <small>(source access required)</small>.</p>
+The precise grammar is <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/main/antlr/vh.g4">vh.g4</a> <small>(source access required)</small>.</p>
 
                     </main>
 

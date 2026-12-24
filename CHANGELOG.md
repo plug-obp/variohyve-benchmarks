@@ -1,7 +1,30 @@
 # Changelog
 
 User-visible changes to the public VarioHyve preview. Preview versions may change
-the Java embedding API. Java 23 is required and is not bundled.
+the Java embedding API. The Java tools require a separate Java 23 installation.
+
+## 0.9.0 — 2026-12-24
+
+- The separate Lean preview archive includes the native CLI, the session VM,
+  runnable examples and a manifest for its operating system and CPU. Run the
+  included examples without a development toolchain. Java Alien packages still
+  require the Java host and Lean plugins require a matching Lean host.
+- Lean shares optimized message lookup and activation setup across execution
+  paths, reduces work during provider handoffs and traces heap and metadata
+  together. Automatic collection remains enabled.
+- Select compact native continuations with `--tail-calls` on the Java or Lean CLI,
+  or turn on `vh.worldTailCalls` for saved Run and Test worlds in VS Code.
+  Ordinary execution remains the default. Choose step limits for the selected
+  engine. Synchronous foreign callbacks still use the host stack.
+- Java providers can opt into [terminal delegation](https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/README.md#delegating-an-alien-result) (source access required)
+  with `ForeignOperation.completing`. Return `call.tailSend(...)` or
+  `call.tailApply(...)` to let the VM deliver the answer directly to the
+  caller. Both execution modes support this. The starter's `ifTrue` still
+  waits for a callback.
+- Java now settles failed provider selection and lifetime checks without
+  replaying earlier effects. Aborted execution retires pending return homes.
+- Saved world launches accept capture limits, the package root and the launch
+  digest on either side of `--launch FILE`. Existing world files keep their format.
 
 ## 0.8.2 — 2026-12-02
 

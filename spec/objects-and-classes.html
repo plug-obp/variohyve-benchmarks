@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="objects-and-classes"><a class="header" href="#objects-and-classes">Objects and Classes</a></h1>
 <p>This chapter defines class and object literals, member declarations, composition,
 and factories. <a href="./name-resolution.html">Name Resolution</a> defines lexical receivers;
@@ -353,9 +353,10 @@ introduce no new <code>outer</code> qualifier.</p>
 Nested literals may use explicitly supplied module inputs, under the existing
 <a href="./program-structure.html#top-level-classes-and-instantiation">module restrictions</a>.</p>
 <h3 id="zero-parameter-classes-vs-singletons"><a class="header" href="#zero-parameter-classes-vs-singletons">Zero-Parameter Classes vs Singletons</a></h3>
-<p>For <code>class Config { debug = false; }</code>, <code>Config()</code> invokes its <code>apply/0</code> factory;
-<code>Config.new</code> and <code>Config.new()</code> each perform primary construction once. For
-<code>config = { debug = false; };</code>, the slot already holds the initialized object.
+<p>Given a member declaration <code>class Config {}</code>, <code>Config()</code> in the enclosing
+body invokes the member’s <code>apply/0</code> factory. <code>Config.new</code> and <code>Config.new()</code>
+each perform primary construction once. Given a slot <code>config = {};</code>, each
+read of <code>config</code> on that receiver returns the same initialized object.
 See <a href="./message-sends.html#invocation-at-arity-zero">zero-arity invocation</a>.</p>
 <h2 id="root-object-protocol"><a class="header" href="#root-object-protocol">Root Object Protocol</a></h2>
 <p>The fixed root has an empty instance protocol. Native objects and lambdas do
@@ -373,9 +374,11 @@ This example uses an injected IdentityMirror and ordinary source methods:</p>
     }
 }
 </code></pre>
-<p>The returned Boolean and hash are foreign values under the selected boundary
-agreement. A native Boolean library can instead use <code>sameSelect(self, other, yes, no)</code> with its explicitly supplied objects. Selection returns the chosen
-object without invoking a callback. The client controls any later branch send.</p>
+<p>Here <code>equals</code> returns the mirror’s configured predicate result. The selected
+boundary agreement determines how the integer hash is transported. A client
+can also send <code>_vm.sameSelect(self, other, yes, no)</code> with its own Boolean
+objects. Selection returns the chosen object without invoking a callback.
+The client controls any later branch send.</p>
 <p>Independent identity observations belong to the explicitly supplied
 <a href="./foreign-objects.html#identitymirror">IdentityMirror capability</a>. It observes
 subjects without invoking their methods. Defining <code>equals</code>, <code>hash</code>, <code>same</code> or
@@ -431,9 +434,12 @@ A member also conflicts with a zero-argument method of the same name and has
 no setter. A stored class is callable through its current value;
 a member advertises its effective public factory arities before realization,
 as defined by <a href="./message-sends.html#member-class-invocation">member invocation</a>.
-Wrong-arity invocation evaluates no contributor targets. Selected realization
-failures, including cycles or abandonment during non-local return, are cached
-without replay.</p>
+Wrong-arity invocation evaluates no contributor targets. A reentrant read
+during realization reports a cycle. If a foreign caller handles that callback
+failure, the original realization can still complete. Only failure or
+abandonment of the original attempt settles the
+<a href="formal-core.html#member-class-cache">cache</a> as failed. Later reads report
+the recorded failure without replaying target effects.</p>
 <h3 id="initializer-bodies"><a class="header" href="#initializer-bodies">Initializer Bodies</a></h3>
 <p>The optional final <code>|</code> section executes after the contribution’s ordered slots.
 Constructor parameters remain available. No member, method, slot or factory

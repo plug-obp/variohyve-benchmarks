@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import tarfile
 from urllib.parse import unquote, urlsplit
 
 
@@ -153,6 +154,71 @@ def check_tutorial(learn, rendered_learn, pages):
     return checked
 
 
+def sha256(stream):
+    digest = hashlib.sha256()
+    for data in iter(lambda: stream.read(1024 * 1024), b''):
+        digest.update(data)
+    return digest.hexdigest()
+
+
+def check_lean_archive(path, asset, source):
+    """Inspect the tagged native archive without extracting or running its payload."""
+    manifest = None
+    hashes = {}
+    with tarfile.open(path, 'r:gz') as archive:
+        for member in archive:
+            name = member.name.removeprefix('variohyve-native/')
+            assert name != member.name and member.isfile(), f'Unexpected bundle member: {member.name}'
+            assert name and not name.startswith('/') and '..' not in name.split('/'), name
+            with archive.extractfile(member) as stream:
+                if name == 'manifest.json':
+                    assert manifest is None, 'Duplicate Lean manifest'
+                    manifest = json.load(stream)
+                else:
+                    assert name not in hashes, f'Duplicate bundle member: {name}'
+                    if name in ('bin/variohyve-lean-cli', 'libexec/semanticsConformance'):
+                        assert member.mode & 0o111, f'Not executable: {name}'
+                    hashes[name] = sha256(stream)
+    assert manifest and manifest['format'] == 'vh-native-bundle-v1', 'Missing or unknown Lean manifest'
+    assert manifest['revision'] == source['commit'] and manifest['releaseTag'] == source['tag'], 'Lean release mismatch'
+    assert manifest['version'] == source['tag'].removeprefix('v') and manifest['trackedChanges'] == [], 'Lean build mismatch'
+    system = manifest['system'].lower()
+    assert asset['platform'] == ('macos' if system == 'darwin' else system), 'Lean platform mismatch'
+    assert asset['architecture'] == manifest['architecture'], 'Lean architecture mismatch'
+    for field, internal in [('target', 'target'), ('lean_version', 'leanVersion'),
+                            ('provider_boundary', 'providerBoundary')]:
+        if field in asset:
+            assert asset[field] == manifest[internal], f'Lean {field} mismatch'
+    assert {'bin/variohyve-lean-cli', 'libexec/semanticsConformance'} <= hashes.keys(), 'Missing Lean executables'
+    assert hashes == manifest['sha256'], 'Lean payload differs from its manifest'
+
+
+def check_assets(manifest, index_html, assets):
+    version = manifest['version']
+    for asset in manifest['assets']:
+        name = asset['name']
+        assert f'/v{version}/{name}' in index_html, f'Missing release download: {name}'
+        lean = asset.get('kind') == 'lean'
+        if lean or name.startswith('variohyve-lean-'):
+            source = manifest['source']
+            assert lean and source['tag'] == f'v{version}', 'Lean asset kind or tag mismatch'
+            assert name == f'variohyve-lean-{version}-{asset["platform"]}-{asset["architecture"]}.tar.gz', name
+            url = f'https://github.com/plug-obp/variohyve-benchmarks/releases/download/v{version}/{name}'
+            assert any(a['attrs'].get('href') == url for a in Page(index_html).anchors), f'Missing Lean download link: {name}'
+            if asset['ci_artifact'] is None:
+                origin = asset.get('build_origin', '')
+                matches = (origin.get('source_commit') == source['commit'] if isinstance(origin, dict)
+                           else isinstance(origin, str) and source['commit'] in origin)
+                assert matches, 'Missing or inconsistent local Lean build origin'
+        if assets:
+            path = assets / name
+            assert path.stat().st_size == asset['bytes'], f'Unexpected size: {name}'
+            with path.open('rb') as stream:
+                assert sha256(stream) == asset['sha256'], f'Unexpected SHA-256: {name}'
+            if lean:
+                check_lean_archive(path, asset, source)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--learn', type=Path, help='lesson source tree matching the published tutorial revision')
@@ -203,13 +269,7 @@ def main():
     if args.learn and version == index['latest']:
         archived = check_tutorial(args.learn, preview / 'versions' / version / 'learn', pages)
         assert archived == checked, 'Latest default and its versioned tutorial disagree'
-    index_html = (release / 'index.html').read_text()
-    for asset in manifest['assets']:
-        assert f'/v{version}/{asset["name"]}' in index_html, f'Missing release download: {asset["name"]}'
-        if args.assets:
-            data = (args.assets / asset['name']).read_bytes()
-            assert len(data) == asset['bytes']
-            assert hashlib.sha256(data).hexdigest() == asset['sha256']
+    check_assets(manifest, (release / 'index.html').read_text(), args.assets)
     print(f'Preview structure checks passed: {len(versions)} releases, {len(pages)} pages.')
     if args.learn:
         print(f'Source comparison passed: {checked["vh"]} VarioHyve and {checked["java"]} Java blocks preserve exact source and have distinct language highlighting.')

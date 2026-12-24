@@ -61,6 +61,11 @@ Paths in a saved world resolve relative to that file. Its operands use the same
 spelling as the CLI. For example, the test's `frameworkSource` is simply
 `"ExpectReady.vh"` in the JSON file.
 
+Both hosts can run the same saved world with compact continuations.
+For example, `variohyve-lean-cli run --launch Application.world.json --tail-calls`
+prints `"Station ready"`. Substitute `variohyve-java-cli` to run it on Java.
+For a direct launch, put `--tail-calls` before the target.
+
 In a trusted VS Code workspace, use **Select Run World** to choose
 [Application.world.json](Application.world.json) and **Select Test World** to
 choose [Tests.world.json](Tests.world.json). Open [Client.vh](Client.vh).
@@ -128,3 +133,5 @@ when the station was packaged. The second returns `"Station ready"`.
 destination grants let the application read that module and construct it.
 Move either deployment to another directory and repeat its launch with the
 new path. No command requires the producing project after publication.
+Append `--tail-calls` to `launch --world` to enable compact execution at
+the destination. On `package --world` it applies only to the builder.

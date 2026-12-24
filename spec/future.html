@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="future-directions"><a class="header" href="#future-directions">Future Directions</a></h1>
 <p>This chapter separates accepted extension directions from unresolved proposals;
 neither implies an implemented feature or promised release. Extensions preserve
@@ -188,10 +188,14 @@ changes them. Tool annotations alone cannot change raw execution. Any default
 handler, mirror or scheduling service must be supplied explicitly, not discovered
 through an ambient <code>kernel</code>.</p>
 <h2 id="verification-directions"><a class="header" href="#verification-directions">Verification directions</a></h2>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-lean/semantics/proof-obligations.md#accepted-verification-scope">accepted verification scope and roadmap</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md#accepted-verification-scope">accepted verification scope and roadmap</a> <small>(source access required)</small>
 separate core responsibilities from library/world responsibilities and trusted
-infrastructure. Full Alien/Expat adequacy and general execution/memory resource
-guarantees are important deferred work. Wire serialization is a candidate next
+infrastructure. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#source-correspondence-across-foreign-io">linked execution results</a> <small>(source access required)</small>
+cover a scalar-free source profile through supported foreign interactions.
+Extending that result to heap-changing sweeps, new resolver publications
+and grouped native steps remains open. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#progress-on-infinite-schedules">worker progress results</a> <small>(source access required)</small>
+assume fair service and responsive participants. Deriving these assumptions
+from an actual host scheduler is a separate problem. Wire serialization is a candidate next
 verification track. Java and other host implementations remain under
 differential testing; formal host verification is out of scope for the
 foreseeable future. These directions add no source-language feature or new
@@ -211,7 +215,7 @@ when execution reaches the expression. A spelling such as <code>12ms</code> woul
 need a grammar rule to recognize the suffix as part of a duration literal.
 Its elaborator could reuse the same builder. This lets the literal-policy
 experiment proceed with the current grammar. <a href="./literals.html">Literal semantics</a> ·
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/world-first-development.md#build-an-entry-in-variohyve">Proposed source-entry API</a> <small>(source access required)</small></p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/world-first-development.md#build-an-entry-in-variohyve">Proposed source-entry API</a> <small>(source access required)</small></p>
 <p>In Lean 4, the expected type guides the term elaborator’s choice of an
 <code>OfNat</code> instance for <code>12</code>. The type defaults
 to <code>Nat</code> when the context gives no other type. A library can therefore give
@@ -250,11 +254,11 @@ map to selectors. The current language has positional arguments only.</p>
 <h2 id="string-interpolation"><a class="header" href="#string-interpolation">String Interpolation</a></h2>
 <p><strong>Proposed syntax.</strong> Interpolation could lower to explicit conversion and
 concatenation messages. Delimiters, conversion protocol and evaluation order
-remain unspecified. The existing <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-source/lib/native-text/README.md">native text library</a> <small>(source access required)</small>
+remain unspecified. The existing <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/lib/native-text/README.md">native text library</a> <small>(source access required)</small>
 provides construction, append and emission protocols; choosing a conversion
 contract and lowering interpolation to those protocols remains separate work.</p>
 <h2 id="collection-literals"><a class="header" href="#collection-literals">Collection Literals</a></h2>
-<p><strong>Proposed syntax.</strong> The existing <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-source/lib/native-sequences/README.md">List library</a> <small>(source access required)</small>
+<p><strong>Proposed syntax.</strong> The existing <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/lib/native-sequences/README.md">List library</a> <small>(source access required)</small>
 uses ordinary supplied constructors and <code>listLiteral</code>/<code>element</code> protocols, without
 bracket literal syntax. Additional collection syntax must specify element
 evaluation order and avoid conflicting with constructor headers or object
@@ -268,41 +272,10 @@ a set of names alone is insufficient. Descriptors could state stronger contracts
 Results belong to external tooling and do not replace runtime failure on an
 unsatisfied contract. See <a href="./object-model.html">object-model dispatch</a> and
 <a href="./tooling-architecture.html">tooling</a>.</p>
-<h2 id="deep-family-and-mixin-composition"><a class="header" href="#deep-family-and-mixin-composition">Deep Family and Mixin Composition</a></h2>
-<p><strong>Accepted direction; deferred semantics.</strong> Deep composition with state in member
-classes needs rules for nested declarations, constructor signatures, sibling
-references, state and ordering. The current whole-declaration member override
-and ordered contributions remain the reference. Preserve declaration identities,
-definition scopes and occurrence identities so later composition can distinguish
-repeated applications.</p>
-<p>The implemented <a href="objects-and-classes.html#sovereign-publication-and-binding">publication and binding maps</a>
-adapt operations at contribution boundaries; they do not merge nested member
-families or map their state. Any deeper composition must preserve original
-lexical identity and distinguish public adaptation from explicit state sharing.
-Effectful initializer routes require an execution plan: registrations and
-callbacks cannot be assumed to commute or roll back. One-object construction
-and the foreign boundary must survive any extension.
-See the <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/initializer-scope-and-member-classes.md">accepted scope decisions</a> <small>(source access required)</small>
-and <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/lexical-origins-and-family-composition.md">family assembly proposal</a> <small>(source access required)</small>.</p>
-<h2 id="trait-style-conflict-resolution"><a class="header" href="#trait-style-conflict-resolution">Trait-Style Conflict Resolution</a></h2>
-<p><strong>Alternative under consideration.</strong> Detection of overlapping method selectors
-could require an explicit own override or contribution-specific delegation,
-instead of silently accepting declared precedence. That would change current
-ordered override semantics and is not accepted. Current
-<a href="objects-and-classes.html#sovereign-publication-and-binding">delegation</a> selects the
-first exact public lower target; it does not select an arbitrary named
-contribution occurrence. Reified definitions help detection, but broader conflict
-policies or occurrence-targeted syntax would require their own contract.</p>
-<h3 id="doesnotunderstand-as-a-message"><a class="header" href="#doesnotunderstand-as-a-message"><code>doesNotUnderstand</code> as a Message</a></h3>
-<p><strong>Open design.</strong> Receiver interception through a <code>doesNotUnderstand</code> message
-could support proxies and delegation. Questions include recursive failure,
-typo masking, default behavior and analysis of dynamic selectors. Signaling a
-missing-message condition is another proposal. Neither is implemented: current
-missing dispatch is a fatal diagnostic and never invokes a DNU method.</p>
 <h2 id="exception-system"><a class="header" href="#exception-system">Exception System</a></h2>
-<p><strong>Proposed condition/restart system.</strong> Current
-<a href="./program-structure.html#error-handling">fatal diagnostics</a> are not catchable,
-resumable or retryable. The design goals are local recovery, escalation through
+<p><strong>Proposed condition/restart system.</strong> Native source cannot catch, resume or
+retry <a href="./program-structure.html#error-handling">fatal diagnostics</a>.
+The design goals are local recovery, escalation through
 callers, optional resumption at the signal site with a supplied value, and an
 explicitly configured last-resort policy.</p>
 <p>The Common Lisp-inspired proposal separates:</p>
@@ -325,19 +298,25 @@ alternatives. Handler matching and ordering, restart extent and selection,
 resumption multiplicity, cleanup, home liveness and foreign-call barriers need
 precise rules. Two or three new frame classes would not by themselves specify
 this semantics or prove its analysis cost.</p>
-<p>The proposed missing-message condition would replace fatal DNU only after an
-accepted change. Unhandled conditions could reach a deployment-supplied handler:
-a test runner may record failure, a simulator may choose a degraded value, and
-an analyzer may represent alternatives. These are distinct execution policies,
-not capabilities implicitly available to every module. Existing boundary failure
-kinds must survive propagation; changing resumability requires an explicit
-contract for external effects.</p>
+<p>Unhandled conditions could reach a deployment-supplied handler. A test runner
+may record failure, a simulator may choose a degraded value, and an analyzer
+may represent alternatives. Each deployment would supply its own policy.
+Propagation must preserve boundary failure kinds. Resuming after external
+effects requires an explicit contract.</p>
 <p>A later library could offer <code>try/catch</code>, <code>ensure</code> and assertion-like operations
 over the chosen mechanism. Cleanup on normal return, failure and non-local
 return must be defined before claiming that <code>ensure</code> is ordinary sugar. The
 investigation order is basic signaling/handlers, restarts and explicit abort,
 library forms, then analysis. No release numbers or implementation-size claims
 are committed.</p>
+<h3 id="doesnotunderstand-as-a-message"><a class="header" href="#doesnotunderstand-as-a-message"><code>doesNotUnderstand</code> as a Message</a></h3>
+<p>Today, <a href="./program-structure.html#error-handling">exhausting lookup</a> aborts the
+current native continuation. One proposal would signal a missing-message
+condition so an enclosing handler could choose a recovery. Another would
+send <code>doesNotUnderstand</code> to the receiver, allowing proxies to forward the
+original message. The latter needs rules for a missing handler, recursive
+failure and the risk of masking misspelled selectors. Neither proposal has
+been adopted.</p>
 <h3 id="aam-compatibility"><a class="header" href="#aam-compatibility">AAM Compatibility</a></h3>
 <p>No condition-system abstraction has been derived. Finite source or frame forms
 do not imply finite execution state. An analysis must represent handler/restart
@@ -345,30 +324,6 @@ instances, dynamic names, continuation alternatives, state updates and control
 outcomes, with sound matching and transfer rules. Joins combine alternatives;
 widening is a separate convergence technique when a domain needs it. See
 <a href="./interpreter-design.html#connection-to-analysis-tools">analysis obligations</a>.</p>
-<h2 id="tail-call-optimization"><a class="header" href="#tail-call-optimization">Tail-Call Optimization</a></h2>
-<p><strong>Proposed investigation; not implemented.</strong> The objective is bounded control
-space for eligible native tail-call chains, including mutual calls and delegation.
-Explicit continuations already avoid one Java evaluator frame per native call;
-that is distinct from bounded store use or proper tail recursion.</p>
-<p>A final send is only a candidate. Its callee may invoke a captured lambda whose
-<code>^</code> still targets the caller’s live home. For <code>^ recurse()</code>, the operand executes
-before return delivery; collapsing frames afterward does not reduce peak
-recursive space. An optimization must preserve home identity and retirement,
-initializer phases and remaining contributions, constructor results, pending
-member-cache completion, callback barriers, selected receiver/origin, evaluation
-order and exactly-once effects. Foreign calls need separate eligibility rules.</p>
-<p>The proposed sequence is to measure the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/catalog/06-recursion-stress.md">recursion catalog</a> <small>(source access required)</small>, identify core tail
-contexts and completion obligations, prototype a conservative native optimization,
-and compare results, traces, identity, failures, continuation depth and allocation.
-Captured bindings cannot be reused if doing so changes closure observations.
-Reclamation and retained data/caches need a separate space account; a growing
-list of deferred homes does not establish bounded control space.</p>
-<p>Inlining needs the actual selected behavior or justified guards, not special
-selector names such as <code>ifTrue</code>. Debug history also has a cost: bounded summaries,
-recording and replay provide different guarantees. Proper tail recursion remains
-a stronger uncommitted space property. The research basis is
-<a href="https://doi.org/10.1145/277650.277719">Clinger, <em>Proper tail recursion and space efficiency</em></a>.</p>
 <h2 id="mirror-based-reflection-api"><a class="header" href="#mirror-based-reflection-api">Mirror-Based Reflection API</a></h2>
 <p><strong>Broader reflection remains proposed.</strong> Mirrors could offer controlled
 inspection or invocation on a target. Reflective operations belong on mirrors,
@@ -383,20 +338,8 @@ There is currently no public class getter or activation reification.</p>
 <p>The implemented <a href="./foreign-objects.html#identitymirror">IdentityMirror protocol</a>
 is the baseline. Further kinds, standalone mixin references, native scalar
 identity and broader reflection remain open. The
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
 records the current scope and limitations.</p>
-<h2 id="access-control"><a class="header" href="#access-control">Access Control</a></h2>
-<p>Private defaults, explicit <code>pub</code>, independent slot mutability and compatible
-private authority are implemented language rules, specified in
-<a href="objects-and-classes.html#class-literal-syntax">declarations</a>,
-<a href="slots.html">slots</a> and <a href="name-resolution.html#private-authority-for-ordinary-explicit-sends">name resolution</a>.
-Public mixin operations remain public unless an explicit boundary adapts them;
-generated construction protocols have their specified public visibility.
-<a href="foreign-objects.html#expat-surface">Expats</a> expose the same public interface.</p>
-<p>Additional visibility categories or reflective access policies would need a
-separate accepted contract. Descriptors cannot grant authority, and public
-activation reflection remains absent. Export sets alone do not establish safe
-pruning in an analyzer or behavioral substitution between contributors.</p>
 <p><a id="tear-off-first-class-method-references"></a></p>
 <h2 id="method-tear-offs"><a class="header" href="#method-tear-offs">Method tear-offs</a></h2>
 <p><strong>Proposed; neither syntax nor a method-reification API is implemented.</strong> Ordinary
@@ -408,14 +351,13 @@ it would execute the selected method with its original <code>self</code> and exa
 factory candidates.</p>
 <p>Under that proposal, <code>obj.m#2(a,b)</code> obtains the method reference and applies it;
 a mismatched application arity fails. This requires no separate immediate-apply
-semantic operation. An earlier <code>$</code> suffix candidate omitted explicit arity;
-it is not accepted syntax either. Final grammar, bound versus unbound references,
+semantic operation. Final grammar, bound versus unbound references,
 identity/equality of repeated references, interaction with overrides and <code>super</code>,
 and mirror integration remain open. The accepted distinction between access,
 invocation and callable values stays in <a href="./message-sends.html">Message sends</a>.</p>
 <h2 id="concurrency-and-parallelism"><a class="header" href="#concurrency-and-parallelism">Concurrency and Parallelism</a></h2>
-<p><strong>Accepted execution-agreement extension principle; concrete parallel agreements
-and the composition layer remain future work. No scheduler is implemented.</strong>
+<p><strong>The extension principle is accepted. An agreement and scheduler for
+simultaneous ordinary native transitions remain future work.</strong>
 The <a href="./foreign-objects.html#control-tokens-and-execution-agreements">current execution agreement</a>
 already permits maintenance refinements and declared interventions while
 serializing ordinary native control. This section concerns richer agreements
@@ -456,7 +398,7 @@ API. Those remain separate increments with their own specifications and tests.</
 <a href="foreign-objects.html#non-local-returns-across-the-boundary">default no-crossing boundary</a>
 requires a transfer mechanism and specified treatment of intervening foreign
 work. This is separate from parallel execution or scheduling. The
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/synchronous-foreign-interactions.md">NF/FN design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/synchronous-foreign-interactions.md">NF/FN design note</a> <small>(source access required)</small>
 compares immediate escape and deferred delivery without selecting either as a
 mandatory mechanism.</p>
 <h3 id="the-semantic-language-interface-sli"><a class="header" href="#the-semantic-language-interface-sli">The Semantic Language Interface (SLI)</a></h3>
@@ -466,14 +408,18 @@ CSP, dataflow and parallel simulation are candidate compositions, with explicit
 scheduling, synchronization, time, routing and failure policies. Those policies
 must preserve native lookup and the message-level Alien/Expat contract; swapping
 schedulers does not prove application behavior unchanged.</p>
-<p>A future boundary suspension could expose an operation request, then resume with
-a reply. It must define callback/reentrancy, identity, ownership, cancellation
-and failure behavior before replacing today’s synchronous calls. Snapshot/restore
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#embedding-and-providers">Lean platform</a> <small>(source access required)</small>
+already schedules admitted callbacks and supports resuming a suspended host
+session. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/README.md">boundary model</a> <small>(source access required)</small> also has
+explicit interaction and cancellation rules. A general external SLI must
+specify which requests, replies and interventions it exposes and how it
+preserves callback admission, identity, ownership and failure behavior.
+Snapshot/restore
 must account for the native store, live homes, continuations and boundary caches,
 and explicitly exclude, model or compensate external effects. Replay and
 speculation require recorded inputs and suitable foreign contracts; they are
 not free consequences of sequential stepping.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/peterson-semantic-composition.md">incremental composition proposal</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/peterson-semantic-composition.md">incremental composition proposal</a> <small>(source access required)</small>
 starts with bounded native state copying/comparison, explicit admitted state,
 a small SLI adapter and observations before shared-state composition. Gamine’s
 SLI, communicating vats/actors, DEVS and virtual-actor runtimes are inspirations,
@@ -483,13 +429,13 @@ machines remain separate proof obligations.</p>
 <p><strong>Deferred.</strong> Portable platform persistence must preserve identities, captures,
 composition origins and explicitly reconnectable foreign bindings. It is not
 Java object serialization and must not discover new authority while loading.
-See <a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/object-graph-persistence.md">object-graph persistence</a> <small>(source access required)</small>.</p>
+See <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/object-graph-persistence.md">object-graph persistence</a> <small>(source access required)</small>.</p>
 <p>An abstract execution requires domains, store/control abstractions, transfer
 rules and foreign-effect assumptions related to the reference semantics. A
 configurable allocator, supplied abstract object or descriptor does not provide
 that derivation. Native scalar protocols and foreign conversion must also have
 explicit contracts; current open choices are recorded in the
-<a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/docs/design-notes/native-values-and-abstract-semantics.md">value/analysis note</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/native-values-and-abstract-semantics.md">value/analysis note</a> <small>(source access required)</small>.</p>
 
                     </main>
 

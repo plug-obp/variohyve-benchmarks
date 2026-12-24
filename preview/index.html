@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn VarioHyve, build an application with a native recipe, and package it for another machine. Download the starter, packaging tools and VS Code extension.">
+  <meta name="description" content="Learn VarioHyve, build an application with a native recipe, and package it for another machine. Download the Java starter, standalone Lean VM for Apple Silicon, packaging tools and VS Code extension.">
   <title>Public preview · VarioHyve</title>
   <link rel="stylesheet" href="preview.css">
-
 <link data-version-navigation rel="stylesheet" href="./versions.css">
 <script data-version-navigation src="./versions.js" defer></script>
 </head>
@@ -14,69 +13,88 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a>
-    <nav aria-label="Main navigation"><a href="../spec/">Specification</a><a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a><a href="../dev/bench/">Benchmarks</a></nav>
+    <nav aria-label="Main navigation"><a href="../spec/">Specification</a><a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a><a href="../dev/bench/">Benchmarks</a></nav>
   </header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.8.2" data-page="index.html"><span>Preview v0.8.2</span> · <a href="./versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.9.0" data-page="index.html"><span>Preview v0.9.0</span> · <a href="./versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
 <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Public preview · v0.8.2 <span class="date">2 December 2026</span></p>
-        <h1 id="title">Your module.<br>Your world.</h1>
-        <p class="lead">An experimental message-based language for bringing native and Java components together. Start small, supply their tools explicitly, and build an application of your own.</p>
-        <p>Build a <a href="learn/13-java-capability.html">Java label maker</a>, give it to a VarioHyve application from the command line, and choose a name to greet.</p>
-        <div class="actions"><a class="button primary" href="#downloads">Get the preview <span aria-hidden="true">↓</span></a><a class="text-link" href="learn/">Explore the lessons <span aria-hidden="true">↗</span></a></div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Public preview · v0.9.0 <span class="date">24 December 2026</span></p>
+        <h1 id="title">One program.<br>Two runtimes.</h1>
+        <p class="lead">Try VarioHyve with the Java starter or run it with the standalone Lean VM on an Apple Silicon Mac.</p>
+        <p>Give the probe a reading, then send it <code>sample</code>. Both runtimes return the same text. Change the reading to make it yours.</p>
+        <div class="actions"><a class="button primary" href="#downloads">Java starter <span aria-hidden="true">↓</span></a><a class="button" href="#lean">Lean VM <span aria-hidden="true">↓</span></a><a class="text-link" href="learn/">Learn VarioHyve →</a></div>
       </div>
       <div class="code-window">
-        <div class="code-title"><span class="lights" aria-hidden="true">● ● ●</span><span>Client.vh</span><span class="code-label">STATION EXAMPLE</span></div>
-        <pre aria-label="Station client"><code><span class="keyword">class</span> Client {
-    <span class="keyword">pub</span> announce(to) { to.ready }
+        <div class="code-title"><span class="lights" aria-hidden="true">● ● ●</span><span>Probe.vh</span><span class="code-label">SAME SOURCE ON BOTH VMs</span></div>
+        <pre aria-label="Probe source"><code><span class="keyword">fun</span>(reading) {
+    { <span class="keyword">pub</span> sample { reading } }
 }</code></pre>
-        <div class="code-result">Application world → <code>"Station ready"</code><br>Test world → <code>"PASS"</code><br><a href="reference/world-first.html" style="color:inherit">Run the station project →</a></div>
+        <div class="code-result"><span>Input</span><code>--reading="Pump 17" --send sample</code><br><span>Result</span><code>"Pump 17"</code><br><a href="#lean" style="color:inherit">Try both commands →</a></div>
       </div>
     </section>
 
     <section id="downloads" class="section" aria-labelledby="download-title">
-      <div class="section-heading"><div><p class="eyebrow">FIRST STEPS</p><h2 id="download-title">Learn with the starter.</h2></div><p>Install <strong>JDK 23 or newer</strong> first.<br>Tested with JDK 23; see platform scope below.<br>Java is not bundled. No Gradle, Node or GitHub token needed to run.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">FIRST STEPS</p><h2 id="download-title">Learn with the Java starter.</h2></div><p>Install <strong>JDK 23 or newer</strong> first.<br>The Java tools use your installed JDK.<br>For a standalone Mac download, <a href="#lean">try the Lean VM</a>.</p></div>
       <div class="downloads">
-        <article class="download-card"><span class="platform-mark" aria-hidden="true">mac</span><h3>macOS</h3><p>The starter, tutorial and examples, with the <code>variohyve-java-cli</code> launcher.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/variohyve-0.8.2-macos.zip">Download starter <span aria-hidden="true">↓</span></a><span class="file-type">ZIP archive · Java required</span></article>
-        <article class="download-card"><span class="platform-mark" aria-hidden="true">$ _</span><h3>Linux</h3><p>The starter, tutorial and examples, with the <code>variohyve-java-cli</code> launcher.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/variohyve-0.8.2-linux.zip">Download starter <span aria-hidden="true">↓</span></a><span class="file-type">ZIP archive · Java required</span></article>
-        <article class="download-card"><span class="platform-mark" aria-hidden="true">win</span><h3>Windows</h3><p>The starter, tutorial and examples, with the <code>variohyve-java-cli.bat</code> launcher.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/variohyve-0.8.2-windows.zip">Download starter <span aria-hidden="true">↓</span></a><span class="file-type">ZIP archive · Java required</span></article>
-        <article class="download-card editor-card"><span class="platform-mark" aria-hidden="true">&lt; / &gt;</span><h3>VS Code</h3><p>Run and test lessons, select independent application and test worlds, and package a deployment. Includes the matching starter, language server and packaging tools.</p><a class="button primary download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/vh-lsp-vscode-0.8.2.vsix">Download extension <span aria-hidden="true">↓</span></a><span class="file-type">VSIX 0.8.2 · Platform status below</span></article>
+        <article class="download-card"><span class="platform-mark" aria-hidden="true">mac</span><h3>macOS</h3><p>The starter, tutorial and examples, with the <code>variohyve-java-cli</code> launcher.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-0.9.0-macos.zip">Download starter <span aria-hidden="true">↓</span></a><span class="file-type">ZIP archive · Java required</span></article>
+        <article class="download-card"><span class="platform-mark" aria-hidden="true">$ _</span><h3>Linux</h3><p>The starter, tutorial and examples, with the <code>variohyve-java-cli</code> launcher.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-0.9.0-linux.zip">Download starter <span aria-hidden="true">↓</span></a><span class="file-type">ZIP archive · Java required</span></article>
+        <article class="download-card"><span class="platform-mark" aria-hidden="true">win</span><h3>Windows</h3><p>The starter, tutorial and examples, with the <code>variohyve-java-cli.bat</code> launcher.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-0.9.0-windows.zip">Download starter <span aria-hidden="true">↓</span></a><span class="file-type">ZIP archive · Java required</span></article>
+        <article class="download-card editor-card"><span class="platform-mark" aria-hidden="true">&lt; / &gt;</span><h3>VS Code</h3><p>Run and test lessons, select independent application and test worlds, and package a deployment. Includes the matching starter, language server and packaging tools.</p><a class="button primary download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/vh-lsp-vscode-0.9.0.vsix">Download extension <span aria-hidden="true">↓</span></a><span class="file-type">VSIX 0.9.0 · Platform status below</span></article>
       </div>
-      <p class="download-note">Each download is tied to this release's source revision. <a href="https://github.com/plug-obp/variohyve-benchmarks/releases/tag/v0.8.2">Release notes</a> · <a href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/SHA256SUMS.txt">SHA-256 checksums</a></p>
+      <p class="download-note">Each download is tied to this release's source revision. <a href="https://github.com/plug-obp/variohyve-benchmarks/releases/tag/v0.9.0">Release notes</a> · <a href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/SHA256SUMS.txt">SHA-256 checksums</a></p>
+    </section>
+
+    <section id="lean" class="section runtime-grid" aria-labelledby="lean-title">
+      <div>
+        <p class="eyebrow">NEW IN 0.9.0 · macOS ARM64</p>
+        <h2 id="lean-title">Run the Lean VM on Apple Silicon.</h2>
+        <p>The standalone archive includes a native command-line runner, the session VM and examples. You can run them without installing Java, Lean or a build tool.</p>
+        <a class="button primary" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-lean-0.9.0-macos-arm64.tar.gz">Download Lean VM <span aria-hidden="true">↓</span></a>
+        <p class="download-note">79 MiB · tar.gz · Apple Silicon only. The executables have ad hoc signatures and no Apple notarization. macOS may block them. <a href="SHA256SUMS.txt">Verify the SHA-256 digest</a> before extraction.</p>
+        <p class="download-note">For saved worlds in VS Code, choose <code>lean</code> in <code>vh.worldPlatform</code> and set <code>vh.leanCli</code> to the absolute path of the extracted executable. The language server requires Java.</p>
+      </div>
+      <div class="runtime-example">
+        <h3>Try the same probe</h3>
+        <p>Open a terminal in the extracted <code>variohyve-native</code> folder. Run this command to get <code>"Pump 17"</code>.</p>
+        <pre aria-label="Lean command"><code>bin/variohyve-lean-cli run --tail-calls \
+  examples/Probe.vh \
+  --reading="Pump 17" --send sample</code></pre>
+        <p>Change <code>Pump 17</code> to <code>Pump 28</code>. The probe returns the new reading. You can also try it from the Java starter folder on macOS or Linux.</p>
+        <pre aria-label="Java command"><code>bin/variohyve-java-cli run --tail-calls \
+  examples/world-first/Probe.vh \
+  --reading="Pump 17" --send sample</code></pre>
+        <p><a download href="reference/world-first/Probe.vh">Download Probe.vh</a> · <a href="reference/world-first.html">Explore the station project</a></p>
+      </div>
     </section>
 
     <section id="platforms" class="section" aria-labelledby="platform-title">
-      <p class="eyebrow">WHAT SHIPS · WHAT WAS CHECKED</p><h2 id="platform-title">Choose with the evidence in view.</h2>
-      <div class="table-scroll"><table class="platform-table"><thead><tr><th>Platform</th><th>CLI and packages</th><th>VS Code extension</th></tr></thead><tbody>
-        <tr><td>Linux (Ubuntu 24.04)</td><td>JDK 23.0.2 · starter and packaging journeys</td><td>Extension tests and installed VSIX in VS Code 1.90.0</td></tr>
-        <tr><td>macOS 15</td><td>JDK 23.0.2 · starter and packaging journeys</td><td>Extension tests and VSIX packaging</td></tr>
-        <tr><td>Windows Server 2022</td><td>JDK 23.0.2 · starter and packaging journeys</td><td>Extension tests and VSIX packaging</td></tr>
+      <p class="eyebrow">BUILD AND TEST RECORD</p><h2 id="platform-title">What we tested</h2>
+      <p>All downloads were built locally on an Apple Silicon Mac from the source revision in the <a href="manifest.json">0.9.0 build manifest</a>. The three Java starter ZIPs have identical contents, as do the three packaging ZIPs. Each includes Windows and POSIX launchers.</p>
+      <div class="table-scroll"><table class="platform-table"><thead><tr><th>Build</th><th>Runtime and packaging</th><th>Editor</th></tr></thead><tbody>
+        <tr><td>Downloads · macOS 26.6 ARM64</td><td>Java starter, deployment with and without a custom Alien, relocated Lean CLI and automatic GC</td><td>Installed VSIX in VS Code 1.151.0 with Java and Lean worlds</td></tr>
+        <tr><td>CI · Ubuntu 24.04</td><td>Java tests, extracted starter and both deployment journeys</td><td>Extension tests and installed CI build in VS Code 1.90.0</td></tr>
+        <tr><td>CI · macOS 15 and Windows Server 2022</td><td>Java tests, extracted starter and both deployment journeys</td><td>Extension tests and VSIX packaging</td></tr>
       </tbody></table></div>
-      <p class="download-note">Each platform download comes from its corresponding GitHub Actions build of the release tag. The universal VSIX comes from the Linux build. The <a href="manifest.json">build manifest</a> records exact checks, platforms and SHA-256 digests.</p>
-      <div class="table-scroll"><table class="platform-table"><thead><tr><th>Project component</th><th>In these downloads?</th></tr></thead><tbody>
-        <tr><td>Java runtime, starter, packaging tools and VSIX</td><td>Yes; these run the course and application journey</td></tr>
-        <tr><td>Lean native implementation and proof development</td><td>Maintained separately; no Lean binary in this preview</td></tr>
-        <tr><td>Shared conformance and scoped proof evidence</td><td><a href="reference/evidence.html">Public evidence summary</a> with exact statement samples and explicit limits</td></tr>
-      </tbody></table></div>
+      <p class="download-note">The Java jobs passed their checks before artifact uploads hit the storage quota. The separate Lean runner shut down during the proof build. No Linux Lean archive was produced. CI rows cover builds of the same source. The <a href="manifest.json">manifest</a> identifies the exact download bytes and local checks.</p>
+      <p class="download-note">Use Java for Java Alien JARs and a matching Lean host for Lean plugins. The native VM ships separately from the Lean proof workspace. <a href="reference/evidence.html">Read the proof statements, assumptions and limits</a>.</p>
     </section>
 
     <section id="packaging" class="section" aria-labelledby="packaging-title">
       <div class="section-heading"><div><p class="eyebrow">YOUR OWN APPLICATION</p><h2 id="packaging-title">Choose your world. Ship its ingredients.</h2></div><p>Use this archive for world projects and deployment. The starter and VS Code extension also include these tools.</p></div>
       <div class="downloads tool-downloads">
-        <article class="download-card"><h3>macOS packaging tools</h3><p>The <code>variohyve-java-cli</code> launcher, native recipes, world projects and packaged providers.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/variohyve-packaging-0.8.2-macos.zip">Download tools <span aria-hidden="true">↓</span></a></article>
-        <article class="download-card"><h3>Linux packaging tools</h3><p>Develop and test against a recipe, then create a deployment with pinned files and dependencies.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/variohyve-packaging-0.8.2-linux.zip">Download tools <span aria-hidden="true">↓</span></a></article>
-        <article class="download-card"><h3>Windows packaging tools</h3><p>The same native tools, with Windows <code>.bat</code> launchers and a Java runtime requirement.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.8.2/variohyve-packaging-0.8.2-windows.zip">Download tools <span aria-hidden="true">↓</span></a></article>
+        <article class="download-card"><h3>macOS packaging tools</h3><p>The <code>variohyve-java-cli</code> launcher, native recipes, world projects and packaged providers.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-packaging-0.9.0-macos.zip">Download tools <span aria-hidden="true">↓</span></a></article>
+        <article class="download-card"><h3>Linux packaging tools</h3><p>Develop and test against a recipe, then create a deployment with pinned files and dependencies.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-packaging-0.9.0-linux.zip">Download tools <span aria-hidden="true">↓</span></a></article>
+        <article class="download-card"><h3>Windows packaging tools</h3><p>The same native tools, with Windows <code>.bat</code> launchers and a Java runtime requirement.</p><a class="button download" href="https://github.com/plug-obp/variohyve-benchmarks/releases/download/v0.9.0/variohyve-packaging-0.9.0-windows.zip">Download tools <span aria-hidden="true">↓</span></a></article>
       </div>
       <p class="download-note">Start with <a href="learn/15-worlds.html">From starter to your own world</a>, then <a href="learn/16-native-packages.html">publish and consume a tiny native package</a>. <a href="reference/custom-aliens.html">Bring your own Alien package</a> explains how to declare a Java provider, develop with it and include it in your deployment.</p>
     </section>
 
     <section class="section" aria-labelledby="changes-title">
-      <p class="eyebrow">NEW IN 0.8.2</p><h2 id="changes-title">Run the label maker from your terminal.</h2>
-      <p>Give <code>Welcome.vh</code> a loader for its Java provider, choose the package by name, then send <code>greet Ada</code>. To greet someone else, change the last argument. <a href="learn/13-java-capability.html">Build and run the label maker in lesson 13</a>.</p>
-      <p>When you want teammates or the editor to reuse a command, save its settings. <a href="learn/15-worlds.html">Try the application and test worlds</a>.</p>
-      <p>Read the <a href="reference/changelog.html">release notes</a> for the runtime, tools and editor changes.</p>
+      <p class="eyebrow">NEW IN 0.9.0</p><h2 id="changes-title">Compact tail calls on both runtimes.</h2>
+      <p>Use <code>--tail-calls</code> to keep long chains of native tail calls from growing the control stack. In VS Code, enable <code>vh.worldTailCalls</code> for saved Run and Test worlds. Ordinary execution remains the default.</p>
+      <p>A provider can now return <code>tailSend</code> to let the VM deliver another operation’s answer straight to the caller. This works under either execution policy. <a href="reference/changelog.html">See all changes in 0.9.0</a>.</p>
     </section>
 
     <section class="section getting-started" aria-labelledby="start-title">
@@ -97,9 +115,9 @@
 
     <section class="section details-grid" aria-labelledby="inside-title">
       <div><p class="eyebrow">SMALL, USEFUL BUILDING BLOCKS</p><h2 id="inside-title">Start simple. Keep going.</h2><ul class="features"><li><strong>Numbers, text and collections.</strong> Learn messages, objects, input and state with complete examples.</li><li><strong>Tests from the start.</strong> Write SUnit assertions, run them from the terminal or VS Code, and distinguish a failed assertion from a failed execution.</li><li><strong>Explicit capabilities.</strong> Move from the ready-made starter kernel to native recipes, native package dependencies and packaged Java providers.</li></ul></div>
-      <aside class="validation" aria-labelledby="validation-title"><p class="eyebrow">BUILD AND VALIDATION RECORD</p><h2 id="validation-title">Know what you are trying.</h2><p>The release manifest identifies the v0.8.2 source revision, the SHA-256 digest of each download, the toolchains used and the checks performed.</p><p>The platform table above lists the systems and editor versions exercised for this release.</p><p><a href="reference/evidence.html">Read the release evidence and its limits →</a></p><a href="manifest.json">View the full build and validation record →</a></aside>
+      <aside class="validation" aria-labelledby="validation-title"><p class="eyebrow">BUILD AND VALIDATION RECORD</p><h2 id="validation-title">Know what you are trying.</h2><p>The release manifest identifies the v0.9.0 source revision, the SHA-256 digest of each download, the toolchains used and the checks performed.</p><p>The platform table above lists the systems and editor versions exercised for this release.</p><p><a href="reference/evidence.html">Read the release evidence and its limits →</a></p><a href="manifest.json">View the full build and validation record →</a></aside>
     </section>
   </main>
-  <footer class="wrap"><p>VarioHyve v0.8.2 · Public preview · <a href="manifest.json">Build manifest</a></p><a href="https://github.com/plug-obp/variohyve-benchmarks/issues">Share feedback <span aria-hidden="true">↗</span></a></footer>
+  <footer class="wrap"><p>VarioHyve v0.9.0 · Public preview · <a href="manifest.json">Build manifest</a></p><a href="https://github.com/plug-obp/variohyve-benchmarks/issues">Share feedback <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>

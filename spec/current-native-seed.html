@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2ac4da99.js";
+            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,9 +176,9 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-02-v0.8.0.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.8.2. Source <code>fc5defceca97</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="ordinary-native-values"><a class="header" href="#ordinary-native-values">Ordinary Native Values</a></h1>
-<p><a href="https://github.com/plug-obp/variohyve/blob/fc5defceca9706a899db9a40b83f745c42197764/vh-source/lib/native-values/Values.vh"><code>Values.vh</code></a> <small>(source access required)</small> is a scalar-free
+<p><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/lib/native-values/Values.vh"><code>Values.vh</code></a> <small>(source access required)</small> is a scalar-free
 ordinary module with no constructor inputs. Every instance creates its own
 <code>unit</code>, <code>true</code>, and <code>false</code> objects. None has a VM role, and loading the module
 changes no other object’s superclass or behavior.</p>
@@ -209,12 +209,16 @@ silently substituted for these objects.</p>
 <!-- example-id: java-explicit-native-values -->
 <pre><code class="language-java">var runtime = new BootstrapRuntime(Map.of(), ScalarProfile.CODEC_VALUES);
 String source = Files.readString(Path.of("vh-source/lib/native-values/Values.vh"));
-var values = runtime.instantiateModule(source, 10_000);
-var yes = (ExpatReceipt) values.send("true");
-var no = (ExpatReceipt) yes.send("not");
-Object result = runtime.boundary().identityMirror().same(yes, no.send("not"));
+boolean result;
+try (var values = runtime.instantiateModule(source, 10_000);
+     var yes = (ExpatReceipt) values.send("true");
+     var no = (ExpatReceipt) yes.send("not");
+     var again = (ExpatReceipt) no.send("not")) {
+    result = runtime.boundary().identityMirror().same(yes, again);
+}
 </code></pre>
-<p>The client holds and passes these objects explicitly. Two loaded libraries
+<p>The two receipts <code>yes</code> and <code>again</code> denote the same object. Each result carries
+its own hold, so the client closes both. Independently loaded libraries can
 coexist without a conversion registry or adoption phase.</p>
 
                     </main>

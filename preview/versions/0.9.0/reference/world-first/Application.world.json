@@ -1,0 +1,7 @@
+{
+  "format": "variohyve-world-2",
+  "target": "Application.vh",
+  "sourceEntry": "host-scalars",
+  "bindings": {"files": "cap:files", "importModule": "cap:importModule"},
+  "action": {"selector": "run", "arguments": []}
+}
