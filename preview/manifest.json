@@ -366,14 +366,14 @@
     "event": "push",
     "ref": "v0.10.0",
     "head_sha": "2325d058e4b494442e4976e92fac42ec9b0b07d9",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "jobs": [
       {
         "name": "lean",
         "job_id": 162540943792,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "checks": [
           {
             "name": "Run actions/checkout@v6",
@@ -392,67 +392,67 @@
           },
           {
             "name": "Check Lean proofs and examples",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "failure"
           },
           {
             "name": "Set up Java for semantic conformance",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Compare Lean and Java structural semantics",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Compare native execution and numeric kernels",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Compare open and managed boundary execution",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Exercise Lean SDK, native providers and relocated deployments",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Validate actual native surface and core artifacts",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Validate resumable native artifact sessions",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Cross Java and Lean text, surface and core entries",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Build the Java starter for the two-runtime lesson",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Validate the relocated Lean preview bundle and Java–Lean lesson",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Preserve native entrypoint counterexamples",
-            "status": "pending",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "skipped"
           },
           {
             "name": "Preserve native comparisons for candidates and failures",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null
           },
           {
@@ -468,7 +468,9 @@
         ]
       }
     ],
-    "result_details": "The hosted Lean proof build was in progress at publication. The local proof and differential checks and the Docker installation checks are recorded separately. No hosted Lean artifact was used."
+    "result_details": "The hosted runner lost communication with GitHub. The proof and example step was marked failed, the subsequent runtime checks were skipped and no artifacts were uploaded. GitHub left some cleanup steps in progress or pending in the final job record. The cause was not established. The local proof and platform checks passed. The Linux ARM64 archive was built and tested separately in Docker.",
+    "artifacts_uploaded": 0,
+    "completed_at": "2026-12-29T17:06:00Z"
   },
   "additional_validation": {
     "source_commit": "2325d058e4b494442e4976e92fac42ec9b0b07d9",
@@ -543,6 +545,10 @@
       },
       {
         "command": "bash scripts/check-boundary-conformance.sh",
+        "result": "passed"
+      },
+      {
+        "command": "bash scripts/check-lean-platform.sh",
         "result": "passed"
       },
       {

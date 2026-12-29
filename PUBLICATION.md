@@ -22,6 +22,11 @@ commands and the automatic collection check. Local validation included
 2,058 Gradle tests, 91 extension tests, the Lean proof and example checks,
 native and boundary comparisons and both deployment journeys.
 
+The hosted Lean runner lost contact with GitHub during the tag run.
+GitHub marked the proof step as failed and retained no artifacts. The
+complete local Lean platform suite passed, including relocation, mixed
+providers, collection and both cold and retained crossing checks.
+
 The [HTML specification](spec/) and [175-page PDF](spec/variohyve-spec-2026-12-29.pdf)
 come from the tagged revision. The [tutorial](preview/versions/0.10.0/learn/)
 comes from the extracted starter. The [performance report](dev/bench/0.10.0/)
