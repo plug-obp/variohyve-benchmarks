@@ -5,9 +5,9 @@
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
   <body><a class="skip" href="#lesson">Skip to lesson</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Tutorial navigation"><a href="./">All lessons</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.9.0" data-page="learn/reference.html"><span>Preview v0.9.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.10.0" data-page="learn/reference.html"><span>Preview v0.10.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-  <main id="lesson" class="lesson"><p class="eyebrow">LEARN VARIOHYVE · V0.9.0</p><h1 id="language-and-starter-reference">Language and starter reference</h1>
+  <main id="lesson" class="lesson"><p class="eyebrow">LEARN VARIOHYVE · V0.10.0</p><h1 id="language-and-starter-reference">Language and starter reference</h1>
 <p>Use this page when you want to look something up. You can keep writing programs
 without reading it from beginning to end.</p>
 <h2 id="while-editing-your-first-programs">While editing your first programs</h2>
@@ -145,7 +145,7 @@ callbacks are its library/boundary choices. Native number and text libraries
 have their own contracts; these lessons do not claim to run unchanged in a
 scalar-free Lean world. Java–Lean differential tests compare results, failures,
 aliases and effects on supported shared inputs. They do not prove the Java VM
-or arbitrary foreign adapters correct. The <a href="https://obpcdl.org/variohyve-benchmarks/preview/versions/0.9.0/reference/conformance.html#specification-java-and-lean">conformance map</a>
+or arbitrary foreign adapters correct. The <a href="https://obpcdl.org/variohyve-benchmarks/preview/versions/0.10.0/reference/conformance.html#specification-java-and-lean">conformance map</a>
 connects the specification, tests and Lean proof scope.</p>
 <h2 id="three-layers-of-a-world">Three layers of a world</h2>
 <table>
@@ -202,11 +202,15 @@ an already-created runtime does not install numeric protocols.</p>
 </tr>
 <tr>
 <td>List</td>
-<td><code>add(value)</code>, <code>get(index)</code>, <code>set(index, value)</code>, <code>size</code>, <code>do(block)</code>, <code>close</code>.</td>
+<td><code>add(value)</code>, <code>get(index)</code>, <code>set(index, value)</code>, <code>remove(index)</code>, <code>size</code>, <code>isEmpty</code>, <code>do(block)</code>, <code>cursor</code>, <code>close</code>.</td>
 </tr>
 <tr>
 <td>Map</td>
-<td><code>put(key, value)</code>, <code>get(key)</code>, <code>containsKey(key)</code>, <code>size</code>, <code>keys</code>, <code>do(block)</code>, <code>close</code>.</td>
+<td><code>put(key, value)</code>, <code>get(key)</code>, <code>containsKey(key)</code>, <code>size</code>, <code>keys</code>, <code>do(block)</code>, <code>cursor</code>, <code>close</code>.</td>
+</tr>
+<tr>
+<td>Collection cursor</td>
+<td><code>open</code>, <code>remaining</code>, <code>next(limit, block)</code>, <code>close</code>.</td>
 </tr>
 <tr>
 <td>Console</td>
@@ -238,9 +242,16 @@ string keys; a missing <code>get</code> returns host null, so <code>containsKey<
 absence from a stored null. List indices start at zero and must be in bounds.
 List and map <code>do</code> iterate a snapshot: later additions or replacements do not
 change entries already captured for that iteration.
-Collections retain native entries until replacement or <code>close</code>. Closing a
-collection releases its entries and prevents further operations; closing it
-again is harmless. An iteration already in progress retains its own snapshot.
+Collections retain native entries until replacement, removal or <code>close</code>.
+Removing a list entry shifts the following entries one position to the left.
+To visit a list or map in pages, save <code>items.cursor.open</code> in a slot.
+The snapshot starts at <code>open</code>. Send the cursor <code>next(10, block)</code> to visit up
+to ten entries with the same block you would pass to <code>do</code>. The result counts
+the entries visited. Use <code>remaining</code> to check how many are left and <code>close</code>
+to stop early. A failed callback closes the cursor.</p>
+<p>Closing a collection releases its entries and prevents further operations.
+An open snapshot remains usable. Lists, maps and cursors return <code>0</code> from
+<code>close</code>, even when closed again.
 Stored foreign resources are not globally closed when their collection closes.</p>
 <p><code>timesRepeat</code> accepts a nonnegative count; <code>toDo</code> visits an ascending inclusive
 range and does no work if the end is below the start. All callbacks are
@@ -278,4 +289,4 @@ starter contract. This tutorial and its fixtures are packaged with the starter,
 so running the lessons needs no repository checkout.</p>
 <p><a href="index.html">Back to the lessons</a></p>
 </main>
-  <footer class="wrap"><p>Public preview v0.9.0 · Download the files shown in each lesson. Recipe projects use the packaging tools.</p><a href="../">Back to the preview</a></footer></body></html>
+  <footer class="wrap"><p>Public preview v0.10.0 · Download the files shown in each lesson. Recipe projects use the packaging tools.</p><a href="../">Back to the preview</a></footer></body></html>

@@ -29,6 +29,12 @@ for the custom Alien exercise. Copy them under those same names in the existing
 project after building the provider described by the lesson. The application,
 tests and launch sidecar stay unchanged.
 
+[Lesson 17](../17-java-lean.md) connects a departure board to a station.
+Use [Build.vh](platform-change/Build.vh) to package
+[Station.vh](platform-change/Station.vh) for a Java worker. Run
+[Board.vh](platform-change/Board.vh) with the Lean preview and watch the
+station change the display through a callback.
+
 These recipe files are separate from the [starter examples](../examples/README.md),
 which use the earlier lessons' JavaHostKernel. Source checks compare the complete
 lesson blocks with these downloads and the recipe copies with the shipping

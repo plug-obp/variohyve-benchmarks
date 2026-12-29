@@ -13,6 +13,12 @@ construction. The optional `--send sample` asks the result for that value.
 Try `--reading=007` to get the text `"007"`, or `--reading=int:7` to get
 the number `7`.
 
+To run a world with both Java and Lean providers, follow the
+[mixed launch walkthrough](../../vh-lean/platform/mixed-deployment.md#build-and-launch).
+It builds one dynamic and one static package for each owner. Both evaluators
+use the same `generic.json` plan, verify the pins and print `5`. The caller
+supplies that plan separately from the saved application.
+
 ## Choose a source form
 
 Use a named module for a maintained world. [Application.vh](Application.vh)

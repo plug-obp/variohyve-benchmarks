@@ -3,6 +3,18 @@ const test = require('node:test');
 const { referenceTarget, assignHeadingIds } = require('../scripts/render-reference.cjs');
 const commit = 'a'.repeat(40);
 
+test('0.10.0 links only the published migration and provider measurements to the public site', () => {
+  const measurements = 'docs/benchmarking.md#provider-memory-and-collection-pauses';
+  const migration = 'vh-lean/platform/mixed-deployment.md#upgrading-an-existing-deployment';
+  const changelog = (link, version = '0.10.0') => referenceTarget(link, version, commit, 'CHANGELOG.md');
+  assert.deepEqual(changelog(measurements), {
+    href: '/variohyve-benchmarks/dev/bench/0.10.0/#provider-memory-and-collection-pauses', privateSource: false
+  });
+  assert.deepEqual(changelog(migration), { href: '../#upgrading-an-existing-deployment', privateSource: false });
+  assert.equal(changelog(measurements, '0.9.0').privateSource, true);
+  assert.equal(changelog('docs/benchmarking.md#other').privateSource, true);
+});
+
 test('specification and tutorial references resolve to public pages', () => {
   assert.deepEqual(referenceTarget('spec/src/SUMMARY.md', '0.3.0', commit), { href: '/variohyve-benchmarks/spec/index.html', privateSource: false });
   assert.equal(referenceTarget('spec/src/tooling-architecture.md#optional-metadata-and-source-coordinates', '0.3.0', commit).href, '/variohyve-benchmarks/spec/tooling-architecture.html#optional-metadata-and-source-coordinates');

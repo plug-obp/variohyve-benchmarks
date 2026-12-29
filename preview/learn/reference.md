@@ -76,7 +76,7 @@ callbacks are its library/boundary choices. Native number and text libraries
 have their own contracts; these lessons do not claim to run unchanged in a
 scalar-free Lean world. Java–Lean differential tests compare results, failures,
 aliases and effects on supported shared inputs. They do not prove the Java VM
-or arbitrary foreign adapters correct. The [conformance map](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.9.0/reference/conformance.html#specification-java-and-lean)
+or arbitrary foreign adapters correct. The [conformance map](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.10.0/reference/conformance.html#specification-java-and-lean)
 connects the specification, tests and Lean proof scope.
 
 ## Three layers of a world
@@ -106,8 +106,9 @@ an already-created runtime does not install numeric protocols.
 | Integer | `plus`, `minus`, `times`, `quotient`, `remainder`, `equals`, `lessThan`, `lessOrEqual`, `greaterThan`, `greaterOrEqual`, `asDouble`, `toString`, `timesRepeat`, `toDo`. |
 | Double | `plus`, `minus`, `times`, `dividedBy`, comparisons as above, `abs`, `toString`. |
 | String | `concat`, `length`, `equals`, `trim`, `split`. |
-| List | `add(value)`, `get(index)`, `set(index, value)`, `size`, `do(block)`, `close`. |
-| Map | `put(key, value)`, `get(key)`, `containsKey(key)`, `size`, `keys`, `do(block)`, `close`. |
+| List | `add(value)`, `get(index)`, `set(index, value)`, `remove(index)`, `size`, `isEmpty`, `do(block)`, `cursor`, `close`. |
+| Map | `put(key, value)`, `get(key)`, `containsKey(key)`, `size`, `keys`, `do(block)`, `cursor`, `close`. |
+| Collection cursor | `open`, `remaining`, `next(limit, block)`, `close`. |
 | Console | `print(text)`, `printLine(text)`, `readLine`. |
 | Kernel | `Integer.parse(text)`, `Double.parse(text)`, `Collections.list`, `Collections.map`, `Console`, `null`, `true`, `false`. |
 
@@ -134,9 +135,17 @@ string keys; a missing `get` returns host null, so `containsKey` distinguishes
 absence from a stored null. List indices start at zero and must be in bounds.
 List and map `do` iterate a snapshot: later additions or replacements do not
 change entries already captured for that iteration.
-Collections retain native entries until replacement or `close`. Closing a
-collection releases its entries and prevents further operations; closing it
-again is harmless. An iteration already in progress retains its own snapshot.
+Collections retain native entries until replacement, removal or `close`.
+Removing a list entry shifts the following entries one position to the left.
+To visit a list or map in pages, save `items.cursor.open` in a slot.
+The snapshot starts at `open`. Send the cursor `next(10, block)` to visit up
+to ten entries with the same block you would pass to `do`. The result counts
+the entries visited. Use `remaining` to check how many are left and `close`
+to stop early. A failed callback closes the cursor.
+
+Closing a collection releases its entries and prevents further operations.
+An open snapshot remains usable. Lists, maps and cursors return `0` from
+`close`, even when closed again.
 Stored foreign resources are not globally closed when their collection closes.
 
 `timesRepeat` accepts a nonnegative count; `toDo` visits an ascending inclusive

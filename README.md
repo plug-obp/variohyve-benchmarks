@@ -6,6 +6,7 @@ VarioHyve, served from the `gh-pages` branch.
 - [Public preview](https://obpcdl.org/variohyve-benchmarks/preview/)
 - [Learn VarioHyve — latest](https://obpcdl.org/variohyve-benchmarks/preview/learn/)
 - [All tutorial versions](https://obpcdl.org/variohyve-benchmarks/preview/versions.html)
+- [0.10.0 benchmarks and downloadable measurements](https://obpcdl.org/variohyve-benchmarks/dev/bench/0.10.0/)
 - [Performance dashboard](https://obpcdl.org/variohyve-benchmarks/dev/bench/)
 - [Language specification](https://obpcdl.org/variohyve-benchmarks/spec/)
 

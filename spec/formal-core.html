@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
+            window.path_to_searchindex_js = "searchindex-cd856521.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="formal-rules"><a class="header" href="#formal-rules">Formal Rules</a></h1>
 <p>This appendix presents a reference structural operational semantics (SOS) for
 the behavior described in the <strong>Specification</strong> chapters. Its expressions and
@@ -758,10 +758,30 @@ E(v,\ell::L,s)&amp;=
 E(v,L,s)&amp;P_{v,\ell}(s)=\bot.\end{cases}
 \end{aligned}
 \]</p>
-<p>For an Alien, \(E(v,s)\) instead uses effect-free adapter selection
-\(B\vdash\phi.s\Downarrow R\), translating a selected operation to
-<code>foreignOp(φ,op)</code> and retaining miss/error. No foreign getter is speculatively
-invoked. For native \(v\), \(E(v,s)\) starts at its complete public interface;
+<p>For an Alien, \(E(v,s)\) uses adapter selection
+\(B\vdash\phi.s\Downarrow R\). Write \(Q_\phi(d,s)=R\) for this answer under
+the provider observations \(d\) in \(B\). It is a committed
+\(\mathrm{foreignOp}(\phi,op)\), a miss \(\bot\) or an error \(!\epsilon\).
+The answer is fixed for that identity and key throughout this dispatch,
+including callable eligibility and public fallback. By default, selection is
+dynamic and a new dispatch permits new observations. Selection performs no
+conversion, guest transition, foreign operation or callback.</p>
+<p>For a declared complete <a href="foreign-objects.html#dictionary-profiles">static dictionary</a>
+\(D_\phi\), the adapter obligation for all observations during the
+publication and all keys is</p>
+<p>\[
+Q_\phi(d,s)=
+\begin{cases}
+\mathrm{foreignOp}(\phi,D_\phi(s)) &amp; s\in\mathrm{dom}(D_\phi),\cr
+\bot &amp; \text{otherwise}.
+\end{cases}
+\]</p>
+<p>The operation includes its conversions and permissions. The equation
+compares answers at one observation. For direct lookup the static promise
+also requires that omitting resolution preserve observable effects and
+future behavior, including after a miss. Invocation can still change
+state or fail.</p>
+<p>For native \(v\), \(E(v,s)\) starts at its complete public interface;
 an activation uses only its own accessor table. Write \(L_v\) for the receiver’s
 search list: \(P_{\mathrm{class}(v)}\) for native objects,
 including lambdas for non-<code>apply</code> selectors, and one accessor table for an
@@ -1456,7 +1476,7 @@ suspension before returning <code>STEP_LIMIT_EXCEEDED</code>.</p>
 </thead>
 <tbody>
 <tr><td><strong>S — literal profile</strong></td><td>Each selected profile specifies literal interpretation, supported domains, conversions and failures. An expansion into surface expressions obeys ordinary evaluation and requires the supplied library’s representation laws.</td></tr>
-<tr><td><strong>B — adapter relation</strong></td><td>Each adapter must specify effect-free selection, conversion, foreign actions and failure kinds satisfying the boundary contract.</td></tr>
+<tr><td><strong>B — adapter relation</strong></td><td>Each adapter specifies per-dispatch selection, conversion, foreign actions and failure kinds. Declared static dictionaries must agree with dynamic selection on every key.</td></tr>
 <tr><td><strong>Execution authority</strong></td><td>The global sequential admission condition must hold at every ordinary entry, callback and completion. Queues, fairness, parallel execution and intervention relations require additional contracts; token uniqueness does not prohibit concurrent implementation maintenance.</td></tr>
 <tr><td><strong>Static validity</strong></td><td>The rules apply to admitted source programs and their generated controls. Invalid or unsupported source forms must be rejected; the expression display supplies no substitute semantics for them.</td></tr>
 <tr><td><strong>Proofs</strong></td><td>Adequacy to the prose, progress under stated profiles, foreign-choice correspondence, annotation erasure, capability confinement and implementation refinement require separate evidence. This appendix does not establish those theorems.</td></tr>

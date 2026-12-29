@@ -65,7 +65,8 @@ a:hover {
 }
 nav {
   display:flex;
-  gap:20px;
+  flex-wrap:wrap;
+  gap:12px 20px;
   align-items:flex-start;
   padding-top:3px;
   white-space:nowrap
@@ -398,9 +399,6 @@ footer {
   h1 {
     font-size:28px;
     margin-top:20px
-  }
-  nav {
-    gap:24px
   }
   .controls {
     grid-template-columns:1fr 1fr

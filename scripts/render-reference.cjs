@@ -43,6 +43,14 @@ function referenceTarget(href, version, commit, sourceFile = 'docs/conformance.m
   const source = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile), pathname));
   // The download page has a Lean quick start from v0.9.0 onward.
   const [major, minor] = version.split('.').map(Number);
+  if (version === '0.10.0') {
+    if (source === 'docs/benchmarking.md' && suffix === '#provider-memory-and-collection-pauses') {
+      return { href: `/variohyve-benchmarks/dev/bench/${version}/${suffix}`, privateSource: false };
+    }
+    if (source === 'vh-lean/platform/mixed-deployment.md' && suffix === '#upgrading-an-existing-deployment') {
+      return { href: '../' + suffix, privateSource: false };
+    }
+  }
   if (source === 'vh-lean/semantics/native-artifacts.md' && suffix === '#relocatable-native-bundle'
       && sourceFile === 'docs/release-evidence.md' && (major > 0 || minor >= 9)) {
     return { href: '../#lean', privateSource: false };

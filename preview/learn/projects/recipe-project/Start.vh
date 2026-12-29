@@ -1,1 +1,1 @@
-importModule(files.resolve("World.vh"), files, importModule, loadAlien, provisions, null, true)
+importModule(files.resolve("World.vh"), files, importModule, loadAlienInTheHostProcess, provisions, null, true)

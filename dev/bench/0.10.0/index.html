@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java, Lean and GraalPy · VarioHyve 0.10.0 measurements</title>
+<meta name="description" content="Compare checked native sessions, prepared payloads, Java–Lean worker calls and Lean provider memory. Explore process ranges and download the measurement samples.">
+<link rel="stylesheet" href="../../../preview/preview.css">
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to measurements</a>
+<header class="wrap site-header">
+<a class="wordmark" href="../../../">VarioHyve<span aria-hidden="true">.</span></a>
+<nav aria-label="Project navigation"><a href="../../../preview/">Downloads</a><a href="../../../preview/learn/">Learn</a><a href="../../../spec/">Specification</a><a href="../">Performance history</a></nav>
+</header>
+<main id="main" class="wrap">
+<section class="intro">
+<p class="eyebrow"><span class="dot"></span>0.10.0 preview · Performance <span class="date">29 December 2026</span></p>
+<h1>Java, Lean and GraalPy</h1>
+<p class="lead">Java took less time on most native workloads. Lean took less time on every measured send through a pair of Java and Lean workers. The two tests exercise different parts of the runtime.</p>
+<div class="estimates"><a href="#sessions"><strong>2.94×</strong><b>Lean / Java</b><span>Native sessions</span><small>30 inputs · 0.92–7.43×</small></a><a href="#sessions"><strong>0.55×</strong><b>Java / GraalPy</b><span>Native sessions · guest JIT off</span><small>26 inputs · 0.10–2.61×</small></a><a href="#workers"><strong>0.48×</strong><b>Lean / Java</b><span>Two workers</span><small>6 sends × 2 policies · 0.43–0.52×</small></a></div>
+<p>Each figure is a geometric mean of elapsed-time ratios. <strong>Below 1× means the first runtime took less time.</strong> The ranges span the matched inputs in each comparison.</p>
+<p class="notice">These local measurements preceded the 0.10.0 release build. <a href="#sources">See the measured revisions</a> and the separate source revision for the download.</p>
+<nav class="toc" aria-label="Measurements"><a href="#sessions">Native sessions</a><a href="#prepared">Prepared payloads</a><a href="#workers">Java–Lean workers</a><a href="#memory">Provider memory</a><a href="#grants">Finite grants</a><a href="#samples">Samples ↓</a></nav>
+</section>
+<section class="section" id="sessions">
+<p class="eyebrow">01 · Warmed native sessions</p>
+<h2>The input mix changes the comparison</h2>
+<p>Lean used less time than Java on 3 of 30 configurations. Java used less time than GraalPy on 18 of 26, including only 2 of the 8 complete symbolic algorithm inputs. Four member-class and mixin configurations had no Python equivalent.</p>
+<div class="panel" role="region" aria-label="Geometric means of matched run times" tabindex="0"><table><caption>Geometric means of matched run times</caption><thead><tr><th scope="col">Inputs</th><th scope="col">Lean / Java</th><th scope="col">Java / GraalPy · guest JIT off</th></tr></thead><tbody>
+<tr><th scope="row">All applicable</th><td>2.94× <small>30 inputs</small></td><td>0.55× <small>26 inputs</small></td></tr>
+<tr><th scope="row">Same 26 inputs</th><td>3.39×</td><td>0.55×</td></tr>
+<tr><th scope="row">8 complete algorithm inputs</th><td>6.68×</td><td>1.38×</td></tr>
+<tr><th scope="row">Remaining inputs</th><td>2.18× <small>22 inputs</small></td><td>0.36× <small>18 inputs</small></td></tr>
+</tbody></table></div>
+<p>Each input ran in two processes per runtime. Each process warmed up for 16 batches, then timed five batches of eight runs. A run used 32 ticks, or one for a complete algorithm input. Arithmetic means include JSONL transport, result checking and collection. Startup, compilation, import and reset were outside the timer.</p>
+<p>The two forks gave Lean / Java ratios of 2.92× and 2.95×. At size 8 the quicker VM for mixins changed between forks. Small differences deserve caution.</p>
+<div class="actions"><a class="button primary" href="sessions.html">Explore all 30 inputs ↗</a><a class="text-link" href="samples/native.json" download>Session samples · JSON ↓</a></div>
+</section>
+<section class="section" id="prepared">
+<p class="eyebrow">02 · Prepared payloads</p>
+<h2>Java / GraalPy with guest JIT off</h2>
+<p>Across 29 matched inputs Java took <strong>0.462×</strong> GraalPy’s time in the repeat campaign and 0.475× in the first. Java took less time on the same 22 inputs in both. The repeat ranged from 0.031× for <code>methodSend</code> to 3.80× for a 64-argument call repeated 256 times.</p>
+<p>Each campaign used one JMH fork per Java input and one GraalPy process for the suite. Both measured five one-second iterations after three one-second warmups. Each Java batch prepared independent worlds outside the clock. Timings cover constructing and executing the checked payload, including any execution-time collection. They exclude JSONL transport.</p>
+<details class="details"><summary>Compare the 29 matched payloads and iteration ranges</summary>
+<div class="panel" role="region" aria-label="Repeat campaign · µs per operation, with observed iteration ranges" tabindex="0"><table><caption>Repeat campaign · µs per operation, with observed iteration ranges</caption><thead><tr><th scope="col">Workload</th><th scope="col">Java VM</th><th scope="col">GraalPy · guest JIT off</th><th scope="col">Java / GraalPy</th></tr></thead><tbody>
+<tr><th scope="row">literal</th><td>0.205<small>0.203–0.208</small></td><td>0.307<small>0.304–0.313</small></td><td>0.67×</td></tr>
+<tr><th scope="row">methodSend</th><td>2.510<small>2.505–2.514</small></td><td>81.790<small>54.597–108.508</small></td><td>0.03×</td></tr>
+<tr><th scope="row">closureSend</th><td>0.325<small>0.324–0.328</small></td><td>0.397<small>0.394–0.402</small></td><td>0.82×</td></tr>
+<tr><th scope="row">simple<small>depth=16</small></th><td>20.264<small>20.216–20.328</small></td><td>78.588<small>74.799–82.936</small></td><td>0.26×</td></tr>
+<tr><th scope="row">simple<small>depth=256</small></th><td>259.309<small>258.728–260.280</small></td><td>781.100<small>768.506–824.465</small></td><td>0.33×</td></tr>
+<tr><th scope="row">mutual<small>depth=16</small></th><td>20.627<small>20.579–20.730</small></td><td>79.488<small>75.214–85.074</small></td><td>0.26×</td></tr>
+<tr><th scope="row">mutual<small>depth=256</small></th><td>264.520<small>263.294–266.327</small></td><td>775.941<small>775.492–776.617</small></td><td>0.34×</td></tr>
+<tr><th scope="row">partners<small>depth=16, partnerCount=3</small></th><td>32.763<small>32.718–32.809</small></td><td>118.594<small>113.292–125.075</small></td><td>0.28×</td></tr>
+<tr><th scope="row">partners<small>depth=16, partnerCount=8</small></th><td>40.803<small>40.761–40.823</small></td><td>141.968<small>129.351–154.813</small></td><td>0.29×</td></tr>
+<tr><th scope="row">partners<small>depth=256, partnerCount=3</small></th><td>336.786<small>335.997–338.282</small></td><td>774.890<small>770.729–779.732</small></td><td>0.43×</td></tr>
+<tr><th scope="row">partners<small>depth=256, partnerCount=8</small></th><td>345.124<small>344.065–346.560</small></td><td>808.593<small>806.587–811.524</small></td><td>0.43×</td></tr>
+<tr><th scope="row">inherited<small>depth=16, hierarchyDepth=4</small></th><td>32.514<small>32.461–32.563</small></td><td>118.122<small>111.225–122.806</small></td><td>0.28×</td></tr>
+<tr><th scope="row">inherited<small>depth=16, hierarchyDepth=32</small></th><td>107.734<small>107.638–107.890</small></td><td>1,020.769<small>1,019.410–1,022.081</small></td><td>0.11×</td></tr>
+<tr><th scope="row">inherited<small>depth=256, hierarchyDepth=4</small></th><td>278.475<small>277.551–278.950</small></td><td>803.636<small>802.617–804.504</small></td><td>0.35×</td></tr>
+<tr><th scope="row">inherited<small>depth=256, hierarchyDepth=32</small></th><td>360.577<small>360.003–361.210</small></td><td>1,718.074<small>1,715.135–1,721.288</small></td><td>0.21×</td></tr>
+<tr><th scope="row">superChain<small>depth=16, hierarchyDepth=4</small></th><td>82.710<small>82.600–82.780</small></td><td>227.307<small>223.864–230.449</small></td><td>0.36×</td></tr>
+<tr><th scope="row">superChain<small>depth=16, hierarchyDepth=32</small></th><td>544.829<small>541.058–553.921</small></td><td>1,910.711<small>1,908.946–1,911.913</small></td><td>0.29×</td></tr>
+<tr><th scope="row">superChain<small>depth=256, hierarchyDepth=4</small></th><td>2,315.884<small>2,309.404–2,326.152</small></td><td>2,511.530<small>2,509.164–2,513.833</small></td><td>0.92×</td></tr>
+<tr><th scope="row">superChain<small>depth=256, hierarchyDepth=32</small></th><td>35,100.966<small>33,857.180–36,227.676</small></td><td>15,183.313<small>15,127.935–15,302.041</small></td><td>2.31×</td></tr>
+<tr><th scope="row">manyArguments<small>argumentCount=0, callCount=256</small></th><td>98.040<small>97.871–98.173</small></td><td>92.888<small>89.334–98.494</small></td><td>1.06×</td></tr>
+<tr><th scope="row">manyArguments<small>argumentCount=4, callCount=256</small></th><td>137.531<small>137.206–137.799</small></td><td>101.505<small>96.601–107.457</small></td><td>1.35×</td></tr>
+<tr><th scope="row">manyArguments<small>argumentCount=16, callCount=256</small></th><td>249.310<small>248.229–249.876</small></td><td>128.454<small>121.753–134.490</small></td><td>1.94×</td></tr>
+<tr><th scope="row">manyArguments<small>argumentCount=64, callCount=256</small></th><td>978.259<small>976.200–979.900</small></td><td>257.471<small>254.888–260.185</small></td><td>3.80×</td></tr>
+<tr><th scope="row">classContributions<small>contributionCount=1, callCount=256</small></th><td>115.834<small>115.247–117.735</small></td><td>106.072<small>101.116–113.968</small></td><td>1.09×</td></tr>
+<tr><th scope="row">classContributions<small>contributionCount=8, callCount=256</small></th><td>146.669<small>146.523–146.805</small></td><td>239.861<small>234.180–248.057</small></td><td>0.61×</td></tr>
+<tr><th scope="row">classContributions<small>contributionCount=32, callCount=256</small></th><td>238.992<small>238.844–239.300</small></td><td>1,262.139<small>1,259.689–1,266.978</small></td><td>0.19×</td></tr>
+<tr><th scope="row">receiverShapes<small>receiverClasses=1, callCount=256</small></th><td>130.831<small>130.550–131.011</small></td><td>128.940<small>116.669–138.853</small></td><td>1.01×</td></tr>
+<tr><th scope="row">receiverShapes<small>receiverClasses=4, callCount=256</small></th><td>143.125<small>142.874–143.454</small></td><td>231.008<small>210.839–246.249</small></td><td>0.62×</td></tr>
+<tr><th scope="row">receiverShapes<small>receiverClasses=16, callCount=256</small></th><td>191.772<small>191.533–192.419</small></td><td>726.549<small>674.081–765.054</small></td><td>0.26×</td></tr>
+</tbody></table></div>
+<p>The sample file also contains the seven Java-only family and mixin configurations. Batch size is 256 for core inputs and 16 for recursion and dispatch.</p></details>
+<a class="text-link" href="samples/prepared.json" download>Both prepared campaigns · JSON ↓</a>
+</section>
+<section class="section" id="workers">
+<p class="eyebrow">03 · Java–Lean interoperability</p>
+<h2>Six sends through two workers</h2>
+<p>The Java and Lean evaluators called the same two static multipliers in the four-grant inventory. A sequential call passes the first result to the second worker. A terminal send hands over a token. A callback enters the second worker while the first waits.</p>
+<figure><figcaption>Ordinary control · µs per complete send</figcaption><div class="legend"><span class="java">Java evaluator</span><span class="lean">Lean evaluator</span></div>
+<div aria-hidden="true"><div class="series"><b>Sequential · Java → Lean</b><div class="track"><div class="bar java" style="--width:56.361%"><span>253.6</span></div><div class="bar lean" style="--width:27.361%"><span>123.1</span></div></div></div><div class="series"><b>Sequential · Lean → Java</b><div class="track"><div class="bar java" style="--width:52.287%"><span>235.3</span></div><div class="bar lean" style="--width:27.130%"><span>122.1</span></div></div></div><div class="series"><b>Terminal · Java → Lean</b><div class="track"><div class="bar java" style="--width:72.954%"><span>328.3</span></div><div class="bar lean" style="--width:35.009%"><span>157.5</span></div></div></div><div class="series"><b>Terminal · Lean → Java</b><div class="track"><div class="bar java" style="--width:59.935%"><span>269.7</span></div><div class="bar lean" style="--width:28.435%"><span>128.0</span></div></div></div><div class="series"><b>Callback · Java → Lean</b><div class="track"><div class="bar java" style="--width:97.111%"><span>437.0</span></div><div class="bar lean" style="--width:44.167%"><span>198.8</span></div></div></div><div class="series"><b>Callback · Lean → Java</b><div class="track"><div class="bar java" style="--width:77.889%"><span>350.5</span></div><div class="bar lean" style="--width:35.852%"><span>161.3</span></div></div></div></div>
+</figure>
+<div class="panel" role="region" aria-label="Median µs per send, with ranges across three process medians" tabindex="0"><table><caption>Median µs per send, with ranges across three process medians</caption><thead><tr><th scope="col">Send</th><th scope="col">Java · ordinary</th><th scope="col">Lean · ordinary</th><th scope="col">Java · compact</th><th scope="col">Lean · compact</th></tr></thead><tbody>
+<tr><th scope="row">Sequential · Java → Lean</th><td>253.6<small>252.8–262.0</small></td><td>123.1<small>82.2–127.5</small></td><td>258.1<small>243.7–261.8</small></td><td>127.2<small>119.2–130.7</small></td></tr>
+<tr><th scope="row">Sequential · Lean → Java</th><td>235.3<small>233.0–250.5</small></td><td>122.1<small>80.3–126.3</small></td><td>254.5<small>251.5–260.5</small></td><td>124.7<small>112.2–125.6</small></td></tr>
+<tr><th scope="row">Terminal · Java → Lean</th><td>328.3<small>319.3–333.4</small></td><td>157.5<small>116.8–160.3</small></td><td>314.2<small>306.9–341.2</small></td><td>155.2<small>154.6–159.8</small></td></tr>
+<tr><th scope="row">Terminal · Lean → Java</th><td>269.7<small>268.7–332.4</small></td><td>128.0<small>98.2–143.8</small></td><td>304.6<small>282.6–305.0</small></td><td>130.8<small>129.5–153.3</small></td></tr>
+<tr><th scope="row">Callback · Java → Lean</th><td>437.0<small>398.5–447.4</small></td><td>198.8<small>150.6–215.2</small></td><td>415.1<small>407.1–424.0</small></td><td>200.4<small>198.6–210.5</small></td></tr>
+<tr><th scope="row">Callback · Lean → Java</th><td>350.5<small>343.6–352.6</small></td><td>161.3<small>119.9–185.0</small></td><td>366.5<small>350.5–371.6</small></td><td>179.2<small>175.7–183.2</small></td></tr>
+</tbody></table></div>
+<p>Each process used five warmups and 15 timed sends per operation. The timer includes communication, dispatch and scheduling. The macOS runner cache was allowed after earlier launches. Individual cache hits were not recorded.</p>
+<p>Checks required sequential results of 30 and 45, the same token returned in both directions, callback results of 35 and 33, and four attempts per worker per batch. The wider suite passed all <strong>212 timing budgets across 24 configurations</strong>. Twelve additional instrumented sessions compared channel counts and bytes outside the latency samples.</p>
+<p>A parcel delivery in an open session took 767.7 µs on Java and 329.3 µs on Lean under ordinary control. Starting a process, launching the deployed desk, delivering once and exiting took 625.2 ms and 505.2 ms respectively.</p>
+<a class="text-link" href="samples/crossings.json" download>Full crossing matrix and channel profiles · JSON ↓</a>
+</section>
+<section class="section" id="memory">
+<p class="eyebrow">04 · Lean provider collection</p>
+<h2 id="provider-memory-and-collection-pauses">Earlier recovery after releasing children</h2>
+<p>At 16,384 children the median wait for automatic collection after release fell from <strong>49,152 to 2,050 safepoints</strong>. The recovery operation itself still took about 76 ms. The driver holds temporary SDK receipts in an isolated provider session. Published worker objects keep their own prescribed lifetimes.</p>
+<div class="panel" role="region" aria-label="Earlier → updated · medians across six processes per build and size, except the longest operation" tabindex="0"><table><caption>Earlier → updated · medians across six processes per build and size, except the longest operation</caption><thead><tr><th scope="col">Children</th><th scope="col">Peak RSS · MiB</th><th scope="col">Explicit · ms</th><th scope="col">Automatic · ms</th><th scope="col">Extra safepoints</th><th scope="col">Recovery · ms</th><th scope="col">Longest · ms</th></tr></thead><tbody>
+<tr><th scope="row">64</th><td>39.1 → <strong>39.1</strong></td><td>0.08 → <strong>0.08</strong></td><td>0.09 → <strong>0.08</strong></td><td>4,032 → <strong>4,032</strong></td><td>0.11 → <strong>0.10</strong></td><td>0.11 → <strong>0.11</strong></td></tr>
+<tr><th scope="row">4,096</th><td>77.0 → <strong>74.1</strong></td><td>6.35 → <strong>6.36</strong></td><td>6.61 → <strong>6.69</strong></td><td>20,501 → <strong>3,074</strong></td><td>9.21 → <strong>8.70</strong></td><td>14.15 → <strong>18.33</strong></td></tr>
+<tr><th scope="row">8,192</th><td>108.1 → <strong>102.6</strong></td><td>16.89 → <strong>16.89</strong></td><td>19.00 → <strong>18.64</strong></td><td>40,981 → <strong>2,050</strong></td><td>25.66 → <strong>25.40</strong></td><td>26.43 → <strong>32.36</strong></td></tr>
+<tr><th scope="row">16,384</th><td>163.1 → <strong>158.7</strong></td><td>49.21 → <strong>49.23</strong></td><td>51.71 → <strong>52.26</strong></td><td>49,152 → <strong>2,050</strong></td><td>76.20 → <strong>75.52</strong></td><td>76.67 → <strong>77.54</strong></td></tr>
+<tr><th scope="row">32,768</th><td>287.0 → <strong>269.9</strong></td><td>130.41 → <strong>130.77</strong></td><td>130.62 → <strong>129.44</strong></td><td>32,768 → <strong>2,050</strong></td><td>206.24 → <strong>204.24</strong></td><td>208.21 → <strong>207.71</strong></td></tr>
+<tr><th scope="row">65,536</th><td>489.3 → <strong>484.4</strong></td><td>290.34 → <strong>289.26</strong></td><td>296.06 → <strong>295.53</strong></td><td>0 → <strong>0</strong></td><td>473.50 → <strong>472.08</strong></td><td>488.21 → <strong>473.43</strong></td></tr>
+</tbody></table></div>
+<p>The builds alternated first position across 72 processes. Each process warmed up with three explicit sweeps and timed five. Automatic timings include the triggering release. The last column gives the largest timed operation among the six processes, including sweeps during growth. Some of the smaller cases had longer individual pauses after the change.</p>
+<p>At 65,536 children, the last release itself triggered collection on both builds, so the extra wait is zero. The updated process still used 484.4 MiB after recovery, compared with about 38.3 MiB at startup. Reclaiming the graph does not force the allocator to return pages to the OS.</p>
+</section>
+<section class="section" id="grants">
+<p class="eyebrow">05 · Finite SDK grants</p>
+<h2>Sizing a packed image after publication</h2>
+<p>At 10,000 aliases, the first full image check took <strong>19% less time</strong> with the updated runtime. Charges stayed the same. Each exactly sized grant succeeded and a one-byte shortage failed.</p>
+<div class="panel" role="region" aria-label="Earlier → updated · median of seven process means in µs, with image charge in bytes" tabindex="0"><table><caption>Earlier → updated · median of seven process means in µs, with image charge in bytes</caption><thead><tr><th scope="col">Aliases</th><th scope="col">Alias first</th><th scope="col">Alias repeat</th><th scope="col">Image first</th><th scope="col">Image repeat</th><th scope="col">Charged bytes</th></tr></thead><tbody>
+<tr><th scope="row">32</th><td>3.64 → <strong>1.98</strong></td><td>2.32 → <strong>0.66</strong></td><td>90.49 → <strong>84.29</strong></td><td>89.41 → <strong>82.96</strong></td><td>18,648</td></tr>
+<tr><th scope="row">512</th><td>65.49 → <strong>32.11</strong></td><td>43.54 → <strong>10.28</strong></td><td>600.30 → <strong>492.50</strong></td><td>577.79 → <strong>468.39</strong></td><td>254,808</td></tr>
+<tr><th scope="row">1,024</th><td>137.55 → <strong>67.01</strong></td><td>90.54 → <strong>21.22</strong></td><td>1,155.58 → <strong>915.79</strong></td><td>1,108.73 → <strong>859.62</strong></td><td>503,128</td></tr>
+<tr><th scope="row">4,096</th><td>598.10 → <strong>303.98</strong></td><td>371.76 → <strong>91.10</strong></td><td>4,410.99 → <strong>3,555.71</strong></td><td>4,144.18 → <strong>3,310.23</strong></td><td>1,993,048</td></tr>
+<tr><th scope="row">10,000</th><td>1,474.55 → <strong>735.56</strong></td><td>919.06 → <strong>221.07</strong></td><td>10,693.10 → <strong>8,612.99</strong></td><td>10,136.19 → <strong>8,029.28</strong></td><td>4,798,632</td></tr>
+</tbody></table></div>
+<p>Each pair adds one alias outside the clock. The first call builds two packed lookup tables and the repeat reuses them. Alias timings size those directories and their rows. Image timings use a separate compact snapshot and include admission to a prepared bank without enclosing owner extras. The byte charge describes the packed image. RSS includes the process, driver and allocator.</p>
+<p>At 1,024 rows, a separate cache sweep went from 369.72 to 375.88 µs. Reversing the run order gave 378.40 to 374.48 µs. The archive includes both checks and two 12-fork profiles of foreign sends and callbacks with released aliases.</p>
+<a class="text-link" href="samples/provider-evidence.zip" download>Provider histories, checksums and recalculation script · ZIP ↓</a>
+</section>
+<section class="section" id="samples">
+<p class="eyebrow">06 · Data and methods</p>
+<h2>Recalculate the comparisons</h2>
+<p>Download and extract the sample bundle, then run <code>python3 recalculate.py</code> with Python 3.9 or later. It checks SHA-256 digests and prints JSON summaries using only the standard library. The provider archive also contains a script for the cache and alias controls.</p>
+<div class="actions"><a class="button primary" href="samples.zip" download>All samples and scripts ↓</a><a class="text-link" href="samples/SHA256SUMS.txt">File checksums</a><a class="text-link" href="samples/recalculate.py">Inspect the calculations</a></div>
+<div class="download-list">
+<article><h3><a href="samples/native.json" download>Native sessions · JSON</a></h3><p>All four runtimes, the 30 matched configurations, warmups, batch means, workload source and runtime settings.</p></article>
+<article><h3><a href="samples/prepared.json" download>Prepared payloads · JSON</a></h3><p>Both campaigns with 36 Java scores and 29 GraalPy matches each. GraalPy guest JIT was off.</p></article>
+<article><h3><a href="samples/crossings.json" download>Crossings · JSON</a></h3><p>All 24 configurations, process samples, timing budgets, provider pins and diagnostic profiles in crossing format 6.</p></article>
+<article><h3><a href="samples/provider-evidence.zip" download>Lean providers · ZIP</a></h3><p>Collection, peak memory, packed image sizing, cache and alias measurements with their input digests.</p></article>
+</div>
+<h3 id="sources">What was measured</h3>
+<p>Apple M5, 10 cores, 32 GiB, macOS 26.6 arm64. GraalVM CE 23.0.2 with JVM compilation enabled, Lean 4.35.0, GraalPy Community 25.0.4 and CPython 3.15.2. Both Python guest JITs were off. Ranges show observed batch means, iteration means or process medians as labelled. They give no confidence interval or guarantee about future pauses.</p>
+<ul class="source-list">
+<li>The <a href="../../../preview/versions/0.10.0/manifest.json">0.10.0 download manifest</a> identifies release source <code>2325d058e4b494442e4976e92fac42ec9b0b07d9</code>. None of these measurements ran on that exact release revision.</li>
+<li>Native sessions ran on clean revision <code>b78cdf5803a874fe525166ff6ccc8043f51e2d82</code>. Crossings used local changes on that base, the Java SDK from an isolated candidate build and the Lean CLI from the source build. The sample records the driver, workloads, launchers and package hashes.</li>
+<li>The prepared builds used local snapshots <code>5ee557bae579ae7598fa9a690281d49201a2eb08</code> and <code>96291237881bc4a6fc81299acdfc6a4b4bb7ad8e</code>. The repeat checked its JMH inputs using a revised source digest that ignores editor metadata. Those hashes identify local builds.</li>
+<li>The provider comparison used earlier runtime <code>222cc6c1e422852533879ae1b851663fea85c2c4</code>, updated runtime <code>2507230543932e33e128997c6812154614469312</code> and shared drivers from <code>57c9a41c4c44db168605e99c993fa6a5052b0980</code>.</li>
+</ul>
+<p>Local path prefixes in the session and prepared records are replaced by placeholders. JMH digests refer to the original inputs. The downloadable checksums cover the public files. These measurements stay separate from the <a href="../">CI performance history</a> and its <a href="../test-reports/">revision-specific JUnit reports</a>.</p>
+</section>
+</main>
+<footer class="wrap"><a href="../../../">VarioHyve</a><a href="#main">Back to measurements ↑</a></footer>
+</body></html>

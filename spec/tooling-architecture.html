@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
+            window.path_to_searchindex_js = "searchindex-cd856521.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="tooling-architecture"><a class="header" href="#tooling-architecture">Tooling Architecture</a></h1>
 <p>This chapter defines reusable frontend and tooling contracts, followed by the
 starter editor’s supported scope. <a href="./descriptors.html">Descriptors</a> define inert
@@ -190,18 +190,18 @@ startup and native composition); and tool conventions (sidecars, project markers
 editor commands and publication). The latter two do not add language semantics.
 An embedding can supply the same module inputs without any IDE or launch metadata;
 a particular launcher still requires its own declared configuration. The
-<a href="/variohyve-benchmarks/preview/versions/0.9.0/reference/conformance.html">conformance map</a> links these distinctions to executable
+<a href="/variohyve-benchmarks/preview/versions/0.10.0/reference/conformance.html">conformance map</a> links these distinctions to executable
 evidence and selected profiles.</p>
 <h2 id="surface-lowering-and-executable-core"><a class="header" href="#surface-lowering-and-executable-core">Surface lowering and executable core</a></h2>
 <p>The Java and Lean implementations parse or accept surface syntax, check source
 admission, and lower it to an executable core representation. Their VMs execute
 that core without consulting the surface tree. This is an implementation choice;
 the normative chapters and Appendix A specify only surface-language behavior.</p>
-<p>For example, the Lean <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Language/MachineCascades.lean">source cascade</a> <small>(source access required)</small>
-retains a receiver in control. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/main/java/vh/syntax/lowering/SurfaceToCore.java">Java lowering</a> <small>(source access required)</small>
-and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Refinement/Frontend/SourceLowering.lean">Lean lowering</a> <small>(source access required)</small>
+<p>For example, the Lean <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Language/MachineCascades.lean">source cascade</a> <small>(source access required)</small>
+retains a receiver in control. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/syntax/lowering/SurfaceToCore.java">Java lowering</a> <small>(source access required)</small>
+and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Refinement/Frontend/SourceLowering.lean">Lean lowering</a> <small>(source access required)</small>
 sequence the arms in a block. Explicit cascades save the receiver in a generated
-local. Leading <code>..</code> uses <code>self</code>. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Refinement/LanguageControlCascadeSimulation.lean">Lean simulation</a> <small>(source access required)</small>
+local. Leading <code>..</code> uses <code>self</code>. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Refinement/LanguageControlCascadeSimulation.lean">Lean simulation</a> <small>(source access required)</small>
 accounts for the extra block activation without introducing a source
 binding. The generated name lies outside source syntax, but a raw core
 literal policy can still refer to it.</p>
@@ -349,7 +349,7 @@ nonblocking style warning; it changes neither arity nor execution admission.</p>
 <p>Each <code>SyntacticCheck</code> owns its rule and traversal. <code>SyntacticChecks</code> selects an
 immutable ordered collection using <code>standard()</code>, <code>none()</code>, <code>with(check)</code> and
 <code>without(id)</code>. Independent rules share a diagnostic collector, not semantic
-state. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/syntactic-checks.md">check catalog</a> <small>(source access required)</small> lists standard
+state. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/syntactic-checks.md">check catalog</a> <small>(source access required)</small> lists standard
 rules and their stable identifiers. Disabling a check is tooling configuration,
 not a different language contract. Reference interfaces for direct core or
 unchecked inputs retain their defensive guards. A source-specialized executor
@@ -381,7 +381,7 @@ optimization. The Java comparison adapter retains its broader core interface.</p
 <p>Every supported route retains ordinary isolated module entry and
 explicit constructor capabilities. The comparison bridges use the same surface
 JSON and native-core tables so either implementation can consume the other’s
-emitted code. Their <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/native-artifacts.md">reference protocol and limits</a> <small>(source access required)</small>
+emitted code. Their <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-artifacts.md">reference protocol and limits</a> <small>(source access required)</small>
 are validation interfaces, not a new language-visible privileged service or a
 stable deployment ABI. Optional metadata remains independent of all three routes.</p>
 <p>For the raw comparison drivers, a member row has its own declaration identity and name,
@@ -391,8 +391,8 @@ the row’s name for qualified <code>outer</code> in methods and factories; dire
 the descriptor keeps its own default name. Neither operation mutates shared code.
 Ordinary source lowering emits separate descriptors with matching member names,
 so this permissive core contract changes no source-language behavior. The
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/execution-conformance/README.md#core-table-format">code-table guide</a> <small>(source access required)</small>
-owns the representation and the <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/specification-coherence.md">coherence note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/execution-conformance/README.md#core-table-format">code-table guide</a> <small>(source access required)</small>
+owns the representation and the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/specification-coherence.md">coherence note</a> <small>(source access required)</small>
 records the cross-implementation decision and evidence.</p>
 <h3 id="retained-core-code-across-imports"><a class="header" href="#retained-core-code-across-imports">Retained core code across imports</a></h3>
 <p>The native code interchange uses three finite code tables
@@ -476,7 +476,7 @@ no claim of arbitrary-size execution feasibility follows from preserving syntax.
 empty program is invalid policy configuration, including when the compiled
 source contains no numeric literal. JSON decoding, source admission and policy
 lowering enforce this requirement. The separate Java
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/main/java/vh/syntax/lowering/NumberLiteralLowering.java"><code>NumberLiteralLowering</code></a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/syntax/lowering/NumberLiteralLowering.java"><code>NumberLiteralLowering</code></a> <small>(source access required)</small>
 API requires a non-null supplier and checks its result when expanding each
 literal. There is no null expression in the core.</p>
 <p>The numeric kernel is an explicit capability. Its receiver expression executes
@@ -499,15 +499,15 @@ expanded expression; descriptor contents do not select or execute the policy.
 The resulting core requires no parser, policy object, host integer or special
 runtime hook. Native arithmetic, zero normalization and failure behavior belong
 to the supplied kernel protocol. The
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/bootstrap/symbolic-numbers/README.md">symbolic-number fixtures</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/bootstrap/symbolic-numbers/README.md">symbolic-number fixtures</a> <small>(source access required)</small>
 exercise this optional path with Peano, Scott and Church kernels above the
 existing structural runtime. These Java tests cover particular executions.</p>
-<p>Lean’s <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/VarioHyve/Semantics/Refinement/SessionFrontendCompleteness.lean">module-session theorems</a> <small>(source access required)</small>
+<p>Lean’s <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Refinement/SessionFrontendCompleteness.lean">module-session theorems</a> <small>(source access required)</small>
 connect admitted native-decimal text and surface input to compilation,
 emission and execution for sufficiently large frontend budgets. They require
 a grammatical, nonempty receiver with a scalar-free translation, validated
 module inputs and a related, quiescent retained world. The proof follows
-the generated sends, including their failures. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/native-literals.md">Numeric correctness</a> <small>(source access required)</small>
+the generated sends, including their failures. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-literals.md">Numeric correctness</a> <small>(source access required)</small>
 also requires the supplied kernel’s representation and operation laws.</p>
 <h3 id="integer-expansion-and-representation-obligations"><a class="header" href="#integer-expansion-and-representation-obligations">Integer expansion and representation obligations</a></h3>
 <p>When the explicit native integer frontend policy is selected, integer syntax is
@@ -548,14 +548,14 @@ or grapheme segmentation is performed.</p>
 receiver occurs once, even for empty text, and follows the same scope, virtual
 dispatch, fresh-AST and configuration-recording requirements as native integer
 elaboration. Literal source origins and descriptors remain attached.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/lib/native-text/README.md">native Text library</a> <small>(source access required)</small> implements
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/lib/native-text/README.md">native Text library</a> <small>(source access required)</small> implements
 this protocol using client-owned characters, validation and sequence operations.
-The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-core/src/test/java/vh/vm/NativeTextSourceTest.java">Java tests</a> <small>(source access required)</small>
+The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/vh/vm/NativeTextSourceTest.java">Java tests</a> <small>(source access required)</small>
 cover escaped supplementary scalars, lone-surrogate rejection and receiver
 effects. The standalone native artifact frontend does not expose this supplier
-API. Lean separately proves <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/native-literals.md#unicode-literal-source-to-machine-assembly">source-to-machine correspondence</a> <small>(source access required)</small>
+API. Lean separately proves <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-literals.md#unicode-literal-source-to-machine-assembly">source-to-machine correspondence</a> <small>(source access required)</small>
 for admitted Unicode expansion with a nonempty scalar-free receiver and a
-related initial world. Java lowering and <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/native-library-coverage.md">Text library laws</a> <small>(source access required)</small>
+related initial world. Java lowering and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-library-coverage.md">Text library laws</a> <small>(source access required)</small>
 have their own evidence.</p>
 <h2 id="analysis-evidence-and-client-policies"><a class="header" href="#analysis-evidence-and-client-policies">Analysis Evidence and Client Policies</a></h2>
 <p>Analysis belongs to the frontend or explicitly selected tools. The LSP adapts
@@ -784,7 +784,168 @@ classes that resolve superclass/mixin targets there; export and persistence must
 preserve or explicitly account for those dependencies.</p>
 <p>The <a href="./interpreter-design.html#module-entry">Java entry paths</a> include isolated modules, receiverless world recipes and supplied-context
 expression evaluation. Selected-activation debugging remains a separate proposal.</p>
-<h3 id="native-world-entry"><a class="header" href="#native-world-entry">Native world entry</a></h3>
+<h3 id="common-launch-profile"><a class="header" href="#common-launch-profile">Common launch profile</a></h3>
+<p>Each distribution supplies <code>bin/variohyve</code> and accepts the same tool
+arguments after <code>variohyve-java-cli common</code> or <code>variohyve-lean-cli common</code>.
+The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/recipes/packaging/CommonLaunch.txt">shared command reference</a> <small>(source access required)</small>
+lists the complete option set. The host chooses the evaluator before entry.
+Every invocation starts a fresh session. The two
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/java-lean-interoperability.md#common-launch-profile">CommonLaunch APIs</a> <small>(source access required)</small>
+expose <code>execute</code>, <code>run</code>, <code>observe</code>, <code>packageWorld</code>, <code>launch</code>, <code>inspect</code> and
+<code>hash</code>. Only the dispatcher takes a tool name. Help and version are inert.
+For a one-shot embedding, <code>runResult</code> accepts the same inputs as <code>run</code> and
+returns status, optional detached value, optional structured problem and
+diagnostic text. Failure information separates phase and code from prose.
+Selector, arity and captured source range are optional evidence. For an
+observed failed dispatch, report the actual key, including a selected
+provider operation that handles a failing callback and then fails itself.
+A correlated callback failure identifies its original failed send when
+available. A handled nested failure cannot claim the site of a later
+failure. A failure without a failed send need not identify a selector.
+An external request alone supplies no guest source location. Source
+coordinates are zero-based UTF-16 with an exclusive end. A reference
+marker carries no live receipt. A failure or interruption returns no value.</p>
+<ul>
+<li><code>run</code> and <code>observe</code> use the <a href="#native-world-entry">native entry rules</a>.
+Use <code>--source-entry=alien</code> or saved <code>sourceEntry</code> value <code>alien</code> to
+select a Java or Lean package in the caller’s paired <code>--providers</code>
+plan. That name is reserved in the shared JSON registry. The common
+profile excludes host-process grants. A package grants no access to
+its neighbors.
+<code>inspect</code> verifies local package bytes without invoking a factory.
+<code>inspect --providers PLAN --alien-root DIR</code> checks the runner and package
+pins against the mixed deployment requirements. Direct runs can also use
+a Java development package without a deployment declaration. Such a
+package fails this preflight. <code>inspect --world DIR</code> checks the deployed
+inventory and reports the status of each check. <code>--check-source</code> also
+admits the selected entry and its bindings from pinned bytes, including
+a JSON document and its recipe when selected. Dynamic imports and
+constructor behavior are outside that check. <code>--lean-runtime FILE</code>
+compares the supplied bytes with the executable digest. Omitted checks
+report <code>skipped</code>. Both inspections report
+evaluator, frontend, format, grants and pins in tab-separated rows with
+JSON-quoted paths. Inspection neither starts a peer nor grants a loader.</li>
+<li>Caller-supplied file and directory paths must be nonempty and contain
+no NUL. Use <code>.</code> to grant the current directory explicitly. A file argument
+or a provider runner path cannot end in <code>/</code>. Resolve input paths through
+the filesystem in order. In <code>link/../entry.json</code>, follow the directory
+link before resolving its parent. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/entry_parity.py">Hashing, running and packaging</a> <small>(source access required)</small>
+select the same launch bytes and the launch’s directory supplies the
+source root. Relative names inside a grant still exclude traversal and
+symbolic links.</li>
+<li>A <code>json:</code> operand is an embedded scalar. Reject a byte order mark
+before the value and preserve U+FEFF inside quoted text. Apply this
+rule during argument parsing and saved launch and image admission.</li>
+<li>Preflight checks both argument lists before acquiring providers. Acquire
+requested names in Unicode scalar order within each phase, reusing an
+existing binding across phases. Distinct names acquire independently,
+even when they designate the same factory. A duplicate provision name
+is a usage error. An action-only factory remains idle if construction
+fails. <code>run</code> prints a signed integer, <code>reference</code> or a quoted string
+with controls and non-ASCII UTF-16 units escaped individually. <code>observe</code>
+reports successive sends and relative identity. <code>--readable</code> gives
+consistent <code>@1</code>, <code>@2</code>, … labels across the whole history, decimal integers
+and the same quoted text as <code>run</code>. Its optional
+<a href="#native-world-entry"><code>--timings</code></a> records elapsed time separately.</li>
+<li>Status 0 means success, 64 a usage error, 1 an unsuccessful launch or
+observation, and 2 an interrupted execution. <code>--steps</code> takes a decimal
+integer from 1 to 2147483647 on <code>run</code> and <code>observe</code>. Exhaustion stops
+the command. An observer emits a suspension row and sends no further
+messages. The two engines count <a href="#native-world-entry">different transitions</a>.</li>
+<li><code>package --world FILE DEST --lean-runtime FILE</code> runs the
+<a href="#saved-world-deployment">native publication policy</a> with the selected
+controls. The optional <code>--tail-calls</code> also fixes compact execution in
+the result. The common profile admits a saved native source or registered
+JSON target. Direct package targets require a host deployment. A source
+or JSON entry can request a loader through the <a href="#mixed-saved-worlds">mixed format</a>.</li>
+</ul>
+<p>The common publisher writes <code>world-deployment.json</code>. Both formats require the
+following fields. Reject unknown or duplicate fields, invalid or repeated
+paths and incompatible declarations.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Field</th><th>Admission</th></tr>
+</thead>
+<tbody>
+<tr><td><code>format</code>, <code>codec</code></td><td><code>variohyve-common-1</code> for a plain image or <code>variohyve-common-mixed-2</code> (eager), <code>variohyve-common-mixed-3</code> (private on demand) or <code>variohyve-common-mixed-4</code> (planned on demand) for a mixed image. All use <code>signed64-utf16</code>.</td></tr>
+<tr><td><code>entry</code>, <code>control</code></td><td>The resolved entry must agree with the captured launch and inventory. Control is <code>ordinary</code> or <code>compact</code>.</td></tr>
+<tr><td><code>java</code>, <code>lean</code></td><td>The exact Java entry ABI <code>variohyve-java-world-entry-3</code> and the lowercase SHA-256 of the supplied Lean executable. Both check the declaration. Lean also compares the running executable.</td></tr>
+<tr><td><code>providers</code></td><td>Ordered unique rows with <code>name</code> and <code>dictionary</code>. Include only demanded names in ascending order. <code>files</code> publishes static <code>resolve/1</code>. <code>importModule</code> resolves <code>apply/(1+n)</code> dynamically. A mixed image also declares static <code>loadAlien.apply/1</code>.</td></tr>
+<tr><td><code>files</code></td><td>Relative <code>path</code> and lowercase <code>sha256</code> pairs pin <code>launch.json</code> and the files under <code>sources/</code>, including the selected target, selected recipe and explicit includes. Mixed images also pin the declared packages under <code>aliens/</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>launch --world DIR</code> verifies the pins and recomputes demand from construction
+and action operands. Require one fresh <code>--grant NAME</code> for each required name
+and reject extras. Every read uses verified inventory. The trusted manifest
+selects the application and its expected providers. It cannot confer ambient
+filesystem authority or change a provider’s <a href="foreign-objects.html#dictionary-profiles">dictionary profile</a>.</p>
+<p>The common reader resolves deployed logical names against the verified
+inventory by exact spelling on every filesystem. A case or Unicode
+normalization variant does not select another key. Conversion of a NUL
+or malformed UTF-16 path fails with <code>conversionFailed</code>. A well-formed
+missing file fails with <code>foreignExecutionFailure</code>. The entry and linked
+sources must fit the common implementations’ selector arity range
+(0 through 2147483647), including dormant declarations. Native decimal
+observation requires a legal formal parameter for its literal receiver.</p>
+<p>After accepting a captured snapshot, common <code>importModule</code> and <code>evaluate</code>
+apply the entry’s literal and selector limits to that unit before checking
+module shape, constructor arity or evaluator context. A rejected source
+reports <code>foreignExecutionFailure</code> even if those later checks would fail.
+Passing a path as text grants no literal syntax to a structural source.
+A <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/portable_interop.py">snapshot returned through an Alien</a> <small>(source access required)</small>
+retains its identity and the same admission rules.</p>
+<p>A custom common build policy receives exactly the named constructor
+inputs <code>capture</code> and <code>output</code>, ordered by the policy’s declaration.
+Its host scalars carry integer and text data. The common profile installs
+no arithmetic or concatenation protocol on those values. Provider-specific
+value adapters belong to deployments that select them explicitly.</p>
+<h2 id="mixed-saved-worlds"><a class="header" href="#mixed-saved-worlds">Mixed saved worlds</a></h2>
+<p>A common image must use the mixed format exactly when its saved construction
+or action requests <code>cap:loadAlien</code>. Supply <code>--alien-root DIR --providers PLAN</code>
+together at packaging. The <a href="#foreign-worlds">paired plan</a> grants each owner
+1–32 distinct lookup keys. Different keys may refer to the same pinned
+package within one on-demand inventory. Distinct artifact roots must be
+disjoint, including after filesystem resolution.</p>
+<p>Publication applies the <a href="#native-world-entry">same entry selection as a direct run</a>
+before restricting the result to source and JSON. If the target also names
+a granted package key, resolve the tie with <code>sourceEntry</code> or a matching
+<code>defaultJsonEntry</code>. Inspection and launch repeat this check against the
+pinned sources and keys. Recognizing a key starts no worker.</p>
+<p>The mixed format adds one required field, <code>mixed</code>. The plain format rejects
+it. Its value is an array of two rows in Java then Lean order. Each row starts with
+<code>[owner, profile, runnerSHA256, grants]</code>. Only version 4 appends the
+<a href="#foreign-worlds">placement</a> as a required fifth field. The owner is <code>"java"</code> or <code>"lean"</code>.
+The profile in each row must be <code>"alien-1"</code>. An obsolete version fails
+admission even if the image and plan agree. The image format fixes the
+grant shape. Version 2 preserves eager pairs. Versions 3 and 4 preserve
+on-demand triples. In version 4 the groups, labels and both limits must
+also match the destination plan exactly. Each position identifies a distinct instance. Store
+each artifact folder once, including when several keys refer to it.</p>
+<p>The producer checks both runner digests and requires the Lean pin to match
+<code>--lean-runtime</code>. It captures each granted <code>alien.json</code> and exactly its declared
+artifacts, including packages the application may never load. This step
+initializes no provider. Runner paths and executables stay outside the image.</p>
+<p>At <code>launch --world DIR</code>, supply <code>--grant loadAlien</code>, any other required grants
+and a separate <code>--providers PLAN</code>. The destination plan may relocate the
+runners. Its two ordered rows must otherwise match the image exactly.
+The evaluator verifies both supplied runners and the package inventory.
+The image and external plan must agree on <a href="#foreign-worlds">startup</a>.
+An eager image requires all workers to acknowledge their packages before
+activation. An on-demand image starts only requested instances. The static
+loader gives no guarantee about the dictionaries of returned factories
+or instances. Each object defaults to dynamic selection.</p>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/VarioHyve/Platform/CommonStockLaws.lean">stock routing laws</a> <small>(source access required)</small>
+and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/VarioHyve/Platform/CommonProfileLaws.lean">mixed admission laws</a> <small>(source access required)</small>
+connect accepted grants to the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/algebra.md#three-owner-agreement">three-owner agreement</a> <small>(source access required)</small>.
+Switching evaluators preserves each key’s owner, ordinal, folder and manifest pin.
+The selected operation determines detachment and terminal authority under
+both dictionary profiles. The proofs reason about supplied declarations and
+digest comparisons. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/common_launch.py">Common command tests</a> <small>(source access required)</small>
+and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/mixed_deployment.py">mixed deployment tests</a> <small>(source access required)</small>
+exercise actual file capture, hashing, relocation and execution.</p>
+<h2 id="native-world-entry"><a class="header" href="#native-world-entry">Native world entry</a></h2>
 <p>The Java distribution’s <code>variohyve-java-cli run</code> and the Lean platform’s <code>variohyve-lean-cli run</code>
 open one captured native target. Auto entry recognizes a class, lambda or
 object literal at the root. It checks the construction bindings before
@@ -831,7 +992,7 @@ also keeps the remaining allowance under either continuation policy.</p>
 completion-only entries cancel unfinished native work on step exhaustion.
 The Lean CLI reports a top-level suspension and attempts cancellation.
 An embedding can instead retain the session and resume it. The
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#finite-resource-grants">Lean SDK’s finite resource grants</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#finite-resource-grants">Lean SDK’s finite resource grants</a> <small>(source access required)</small>
 apply across entries and resumptions and require compact control.
 They account for native work and storage separately from CLI budgets
 and process memory.</p>
@@ -865,26 +1026,230 @@ A requested action performs one exact public send with its ordered arguments.
 It may target a native or foreign result. The rooted reader, importer and
 action-only values are available to the world only when explicitly supplied.
 Failure ends the attempt at the operation that failed.
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/README.md">Java launch</a> <small>(source access required)</small> · <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#cli">Lean launch</a> <small>(source access required)</small> ·
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/world_first.py">Cross-host acceptance</a> <small>(source access required)</small></p>
-<p>The same CLIs open a local package directory under an explicit <code>--alien-root</code>.
-Java accepts <code>--source-entry=java-alien</code>, Lean accepts <code>--source-entry=lean-alien</code>,
-and each can select its entry from the owning manifest tag. If a native
-<code>.vh</code> file and a package match the same name under the two roots, use
-<code>--source-entry</code> to choose one. A <a href="#project-json-entries">registered JSON default</a>
-can resolve a tie between a JSON document and a package.
-Package entry accepts zero construction bindings. Activation returns the
-verified export and an optional send uses its ordinary protocol. A package
-target grants no general loader to the world. The stock <code>run</code> catalogues
-offer <code>cap:files</code> and <code>cap:importModule</code>. Java also offers <code>cap:loadAlien</code>
-when the caller supplies <code>--alien-root</code>. Lean’s stock <code>run</code> catalogue does
-not expose that loader. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/lean_platform.py">Owning-host package checks</a> <small>(source access required)</small></p>
-<p><code>variohyve-java-cli observe</code> and <code>variohyve-lean-cli observe</code> construct a native module
-with positional grants and perform a sequence of zero-argument public sends
-on the retained root. Each tool records scalar values, relative reference
-identity or the failure for that send. Later sends observe the surviving
-session state. Both observers accept <code>--grant loadAlien</code> with an explicit
-Alien root. <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#cli">Observer contract</a> <small>(source access required)</small></p>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/README.md">Java launch</a> <small>(source access required)</small> · <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#cli">Lean launch</a> <small>(source access required)</small> ·
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/world_first.py">Cross-host acceptance</a> <small>(source access required)</small></p>
+<p>Both host CLIs accept <code>--source-entry=java-alien</code> and
+<code>--source-entry=lean-alien</code>. A package matches by its granted key and
+owner. A matching portable grant selects that instance’s assigned worker,
+including when the host and provider use the same language. An explicit
+host grant can select an installed package of the evaluator’s own language.
+A directory under <code>--alien-root DIR</code> alone supplies no execution authority.
+If a native <code>.vh</code> file and a granted package match the same name under the
+two roots, use <code>--source-entry</code> to choose one. A
+<a href="#project-json-entries">registered JSON default</a> can resolve a tie between a
+JSON document and a package. Package entry accepts zero construction
+bindings. Activation returns the verified export and an optional send uses
+its ordinary protocol. A package target grants no general loader to the
+world. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/lean_platform.py">Owning-host package checks</a> <small>(source access required)</small></p>
+<p>The stock <code>run</code> catalogues offer <code>cap:files</code> and <code>cap:importModule</code>.
+A portable plan enables <code>cap:loadAlien</code>. Explicit host pins enable
+<code>cap:loadAlienInTheHostProcess</code> in host-specific launches.
+<code>variohyve-java-cli observe</code> and <code>variohyve-lean-cli observe</code> construct a
+native module with positional grants and perform a sequence of zero-argument
+public sends on the retained root. Use <code>--grant loadAlien</code> or
+<code>--grant loadAlienInTheHostProcess</code> with the corresponding inventory.
+Each tool records scalar values, relative reference identity or the failure
+for that send. Later sends observe the surviving session state.
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#cli">Observer contract</a> <small>(source access required)</small></p>
+<p>The host and common observers accept <code>--timings</code> once before the source.
+For each attempted send, including a failed send, standard error receives
+one <code>send-ns&lt;TAB&gt;N</code> row in call order. The elapsed nanoseconds include
+callbacks and any waits inside the send. Construction and rendering lie
+outside the interval. Standard output and the command status keep their
+usual meanings. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-benchmarks/boundary/interop.py">Crossing benchmark</a> <small>(source access required)</small></p>
+<h3 id="foreign-worlds"><a class="header" href="#foreign-worlds">Foreign worlds</a></h3>
+<p>Supply a trusted <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md">provider plan</a> <small>(source access required)</small>
+with <code>--alien-root DIR</code> on <code>run</code>, <code>run --launch</code> or <code>observe</code>. The caller
+alone supplies process authority. Common and host-specific launches accept
+<code>--providers FILE</code> for a paired plan. Both host CLIs also accept
+<code>--java-provider FILE</code> for a Java-only plan or <code>--lean-provider FILE</code> for
+a Lean-only plan. Choose exactly one plan flag when supplying portable
+grants. Common launches accept only the paired flag. Common
+<a href="#mixed-saved-worlds">publication and deployment</a> require the appropriate
+plan separately at each stage.</p>
+<p>An owner row starts with <code>[format, "alien-1", runner, runnerSHA256, grants]</code>.
+Only owner version 5 appends a required sixth field, <code>placement</code>.
+A paired plan is <code>[pairedFormat, javaRow, leanRow]</code>. Both rows must use
+the startup profile selected by the outer format. Resolve runner paths
+relative to the plan’s directory. Each row holds 1–32 ordered grants.
+Digests are 64 lowercase hexadecimal digits.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Startup</th><th>Owner format for <code>java</code> or <code>lean</code></th><th>Paired format</th><th>Grant</th></tr>
+</thead>
+<tbody>
+<tr><td>Eager</td><td><code>variohyve-OWNER-provider-3</code></td><td><code>variohyve-providers-2</code></td><td><code>[folder, manifestSHA256]</code></td></tr>
+<tr><td>Private on demand</td><td><code>variohyve-OWNER-provider-4</code></td><td><code>variohyve-providers-3</code></td><td><code>[key, folder, manifestSHA256]</code></td></tr>
+<tr><td>Planned on demand</td><td><code>variohyve-OWNER-provider-5</code></td><td><code>variohyve-providers-4</code></td><td><code>[key, folder, manifestSHA256]</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>In an eager plan the key equals the folder. Both fields use the relative
+path syntax. Keys are unique across owners. Only the key authorizes
+<code>loadAlien</code> or direct entry. In an on-demand plan several keys of one owner
+can use one folder with the same pin. Keep distinct artifact roots disjoint
+from each other and from installed host packages. Each grant identifies one
+logical instance by owner language and one-based row position in this world.
+Its generation qualifies its publications, tickets and receipts. Neither
+the artifact digest nor the order of process creation selects the instance.</p>
+<p>The version 5 placement is <code>[maxWorkers, maxDescriptors, seats]</code>, with
+exactly one <code>[trust, exclusion, group]</code> per grant in order. All numbers
+are positive decimal integers at most 2,147,483,647. Two empty labels
+require a private process. Otherwise both labels must match
+<code>[A-Za-z0-9._-]{1,64}</code>. The operator attests that members of one trust
+domain can share privileges, failure and forced teardown. Put every
+connected set of mutable dependencies under one exclusion label. Leave
+unverified packages private.</p>
+<p>Number groups separately for each runtime from one. In grant order
+choose the earliest group where every resident has the same nonempty
+trust label, a different exclusion label and a different manifest pin.
+Open the next group only if none fits. Both hosts check this assignment.
+Reject duplicate Java JAR or Lean plugin digests within a group even
+under different manifest pins. Distinct digests provide no evidence
+about external dependencies.</p>
+<p>Reserve for the complete placement before starting any worker. Both
+owner rows must specify the same limits. Sum the group counts across
+runtimes including dormant groups. Charge one process and two persistent
+supervisor pipe ends per group. Reject a plan exceeding either limit.
+A reservation belongs to this launch and cannot be reassigned. It
+does not reserve OS resources against competing processes or bound
+transient startup handles, runtime threads, memory and provider files.
+The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#sharing-compatible-workers">package recipe</a> <small>(source access required)</small>
+illustrates the operator’s choices.</p>
+<p>A host-specific invocation can supply
+<code>--host-provider FOLDER=MANIFEST_SHA256</code> with or without a portable plan.
+Repeat the flag for up to 32 distinct folders under <code>--alien-root DIR</code>.
+Each exact manifest pin authorizes one trusted in-process extension,
+subject to the host’s package and compatibility checks.
+Host and portable keys must be disjoint. Both loaders publish
+<code>apply/1</code> and each accepts only its own keys. A saved world may
+request either capability. A root, manifest, matching language or failed
+worker launch cannot supply a missing host grant. A host extension shares
+the evaluator’s process and privileges. Workers have separate memory but
+retain OS permissions.</p>
+<p>Launch setup checks the plan and manifest pins and captures the pinned
+runners. Preview starts no worker. Reject an unknown key before consulting
+the inventory decision. The first permitted load through either loader,
+including direct entry, checks the entire host inventory without activation,
+then the Java and Lean inventories in order.</p>
+<ul>
+<li><strong>Eager.</strong> Start one private worker per grant. Each verifies its package
+and responds to <code>HELLO</code>. All must agree before the first initializer.</li>
+<li><strong>On demand.</strong> Before any worker starts, validate every portable package
+declaration and capture its manifest and complete pinned file set under
+the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/mixed-deployment.md#what-gets-pinned">mixed package limits</a> <small>(source access required)</small>
+and any tighter caller limits. Java packages require explicit deployment
+with provisioning <code>none</code>. Reject a missing or altered unused artifact.
+After approval, start a worker when its first member is requested.
+Version 4 assigns one grant per worker. Version 5 supplies the
+captured roots and generations of the assigned members. Check each
+instance’s own manifest pin in <code>READY</code> on first use. The worker checks its actual JVM and JAR class inventory or
+Lean toolchain and native target at this handshake. An unused instance
+needs no running JVM or native loader. Concurrent first loads share
+one decision and one startup. Shutdown never starts a dormant instance.</li>
+</ul>
+<p>A refusal before approval blocks both loaders with <code>admissionRejected</code>.
+Transport loss before approval blocks them with <code>foreignExecutionFailure</code>.
+Close started workers and preserve that failure. After approval, a startup
+refusal affects only its instance. Process or transport loss retires all
+members of that worker, including unused grants. Preserve outcomes on
+later loads. Never restart a worker or redirect a load. An approved load
+uses <code>LOAD 1</code> on the instance’s logical channel. Only requested entries activate.</p>
+<p>Repeated loads of one portable grant use the same worker. Copies of one
+package use separate workers. Distinct instances have their own generations,
+request sequences, pending selections, dictionaries, identities and receipts.
+A returned publication inherits its grant and generation. An object passed
+to another instance remains an opaque reference there, even within a worker. The evaluator routes permitted calls to the
+original owner. A new launch starts a fresh set of workers.</p>
+<p>The supervisor may retire an unreachable generation at an idle boundary
+between public entries. A reachable portable loader keeps every grant
+available for reload. A surviving receiver, operation or independent
+receipt protects its own grant. Do not collect through suspended calls
+or an opaque foreign hold. Retirement releases outgoing receipts and
+closes the logical channel. Reap the child after its last member closes.
+Other admitted workers remain usable. This is subject to
+the <a href="foreign-objects.html#alien-holds-and-cycles">Alien lifetime rules</a>.</p>
+<p>A worker can also retire an individual publication by
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#cooperative-object-retirement">explicit agreement</a> <small>(source access required)</small>.
+At a settled entry, the evaluator may propose unreachable objects whose
+owner opted in at publication. The owner checks its own protections.
+Forget only acknowledged IDs and never reuse them. Unmarked publications
+stay valid until their generation closes. A retained loader protects the
+generation without pinning each opted-in product. A missing or invalid
+acknowledgment loses the worker group. No operation is retried.</p>
+<p>Operators may set <code>VH_ALIEN_OBJECT_LIMIT</code> to a positive signed 64-bit
+decimal count of live publications per logical generation. There is no
+default cap. An exhausted inventory refuses a load before activation or
+a fresh publication with <code>admissionRejected</code>. A selected operation can
+already have produced effects. Existing aliases still work.</p>
+<p>Both supervisors check the bounded source runner against the plan on
+every launch. On macOS they can reuse a <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#runner-snapshots">private executable snapshot</a> <small>(source access required)</small>
+after comparing its bytes with that capture. The cache conveys no authority
+to start a process or to use a missing or changed source.</p>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#general-alien-protocol"><code>alien-1</code> exchange</a> <small>(source access required)</small>
+carries provider-defined selectors and arities, exact signed 64-bit integers,
+UTF-16 code units and references. No application selector has a special role.
+An opaque host value stays with its owner and gains no protocol from the
+transport. The owner can recover the value when given its reference.
+Arguments and callback results remain attached to their occurrence.
+A reentrant invocation can use an attachment of a still-suspended
+ancestor in the same slot, identified by its exact request and position.
+This use never transfers the ancestor’s detachment rights. Retention
+requires authority for a current argument or result and produces an
+independent receipt scoped to the package and generation. A held Alien
+permits storage and forwarding. Only native evidence can authorize a
+native callback. Each callback rechecks its evidence.
+A declared completing operation can transfer its outcome to an exact public
+send. A posted worker request is provisional until the operation joins it.
+An abandoned or cancelled request grants no execution. A private VM service
+such as an identity mirror or a linker requires separate local provision.
+An unsupported operation must fail before invoking its body.</p>
+<p>The frame budget charges full-width private identifiers on send and
+receipt. Releasing holds has a separate bounded allowance so exhausting
+the ordinary question budget cannot strand a snapshot. See the
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#general-alien-protocol">accounting rules</a> <small>(source access required)</small>.</p>
+<p>The owner chooses a dictionary profile for each object. Dynamic selection
+reserves an exact binding before argument conversion. Only the immediately
+following matching invocation can consume it. A static publication supplies
+the permitted keys once and retains their bindings at the owner. The
+evaluator answers hits and misses locally under the
+<a href="foreign-objects.html#dictionary-profiles">provider promise</a>.</p>
+<p>The binding includes its exact detachable argument positions, permission
+to detach callback results and permission to complete by delegation.
+Neither a selector name nor the dictionary mode confers any of these rights.
+An entry object, a returned object and an alias have the same dispatch rules.
+Inside the package, sibling objects can share live holds. Another package
+cannot reuse their receipt numbers. A reentrant close preserves an already
+admitted use and independent holds.</p>
+<p>A synchronous callback can reenter the waiting owner under the original
+invocation’s budget and return barrier. Nested requests advance the
+sequence on their own channel. Each intermediate reply also identifies
+its parent and child index. The evaluator bounds the whole nested chain
+to 16 active portable calls. Each channel admits up to 1,025 live receipts
+including a replacement. Multiple receipts may refer to a single object.
+A Lean owner can return its own stable publication through a fresh
+invocation attachment. This consumes no receipt slot and supplies no
+detachment permission. A later call needs fresh evidence for that publication.</p>
+<p>Within a generation, assign fresh object IDs consecutively from 1 through
+<code>2^63 − 1</code> in canonical decimal. Reject gaps and overflow. An alias must
+name an existing object in the same slot. Retain the publication record
+until the generation retires. Closing a receipt releases its hold without
+reassigning the object’s ID. Available memory limits the number of records.</p>
+<p>Join rechecks the queued receiver and each held operand before admission.
+Join or cancellation consumes the post once. A failed cancellation keeps
+its correlated failure. Detachment, release and terminal delivery each
+require their own evidence. The evaluator checks the operands of an
+authorized <a href="foreign-objects.html#tail-sends">terminal handoff</a>, settles the
+departing invocation and performs fresh public selection at the target.
+The result or failure goes directly to the original caller.</p>
+<p>Resolution, conversion and execution failures remain distinct. A lost
+channel retires the remote generation. The host reports uncertain
+completion after a possible effect and never retries the invocation.
+See the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/runtime-profiles.md#foreign-worlds">generic exchange laws and multiplier examples</a> <small>(source access required)</small>
+for the scope of the model. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/portable_interop.py">independent package</a> <small>(source access required)</small>,
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/managed_worlds.py">callback</a> <small>(source access required)</small> and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/control_worlds.py">worker and handoff</a> <small>(source access required)</small>
+histories exercise both implementations.</p>
 <h3 id="project-json-entries"><a class="header" href="#project-json-entries">Project JSON entries</a></h3>
 <p>Both hosts can register a read-only JSON data entry using <code>--json-entry NAME</code>.
 With <code>--json-entry NAME=MODEL.vh</code>, the entry captures the target once and
@@ -918,21 +1283,22 @@ are distinct targets. Reading the latter never activates the package.</p>
 <p>Documents use UTF-8 JSON with unique member names after unescaping. Children
 are immutable nodes. A missing member or out-of-range index fails the selected
 operation. Data keys carry no authority to add selectors. Project objects can
-expose their own public protocols. <a href="/variohyve-benchmarks/preview/versions/0.9.0/reference/world-first.html">Station example</a></p>
+expose their own public protocols. <a href="/variohyve-benchmarks/preview/versions/0.10.0/reference/world-first.html">Station example</a></p>
 <h3 id="saved-development-worlds"><a class="header" href="#saved-development-worlds">Saved development worlds</a></h3>
 <p><code>variohyve-java-cli run --launch FILE</code> and <code>variohyve-lean-cli run --launch FILE</code>
 read one UTF-8 JSON description. Its directory supplies the source root,
 including for model recipes and explicitly granted file readers. A launch may
-request local package entry, which still requires the invoking fixture to supply
-<code>--alien-root DIR</code>. A host executable, diagnostic destination and process
-options belong to the caller. The caller can bound the launch description
-with <code>--max-manifest-bytes</code>, bound native sources, the JSON document and its
-recipe with <code>--max-source-bytes</code>, or select <code>--tail-calls</code> and <code>--steps N</code>
-on either side of <code>--launch FILE</code>. This placement also applies to the
-capture limits, package root and launch digest. Each of these options can
-appear only once across both sides. Java also offers <code>--max-callback-depth</code>. Lean offers
-backend, effect and collection controls and accepts repeated <code>--import-inputs N</code>
-to add constructor arities to its importer. <code>--launch-sha256 HEX</code> verifies
+request package entry. The invoking fixture must supply <code>--alien-root DIR</code>
+and a matching <a href="#foreign-worlds">portable plan or host grant</a>. A host
+executable, diagnostic destination and process options belong to the caller.
+The caller can bound the launch description with <code>--max-manifest-bytes</code>,
+bound native sources, the JSON document and its recipe with
+<code>--max-source-bytes</code>, or select <code>--tail-calls</code> and <code>--steps N</code> on either
+side of <code>--launch FILE</code>. This placement also applies to the
+capture limits, package root, provider options and launch digest. Each
+option can appear only once across both sides except the repeatable
+<code>--host-provider</code> grants. Java also offers <code>--max-callback-depth</code>. Lean offers
+backend, effect and collection controls. <code>--launch-sha256 HEX</code> verifies
 the digest of the exact saved bytes on the read used for execution.</p>
 <div class="table-wrapper">
 <table>
@@ -957,10 +1323,11 @@ rejected. Metadata strings must contain Unicode scalar values and no NUL.
 Use an escaped <code>json:</code> operand to carry arbitrary UTF-16 units as application
 text. Workspace Run and Test select separate saved files. Either selection
 can use any valid action or return its constructed root. Both CLIs and
-the editor reject empty and whitespace-only selectors using Java’s
-<code>String.isBlank</code> character set before acquiring providers. Otherwise they
-preserve the supplied selector. The user setting <code>vh.worldTailCalls</code> selects
-compact execution for Run World and Test World on either platform.
+the editor reject empty and whitespace-only saved targets and selectors
+using Java’s <code>String.isBlank</code> character set before acquiring providers.
+Preserve the exact spelling of admitted names. The user setting
+<code>vh.worldTailCalls</code> selects compact execution for Run World and Test World
+on either platform.
 The status preview
 reads inert metadata. In a trusted workspace, <strong>Show Run World Entry</strong> and
 <strong>Show Test World Entry</strong> pass the corresponding saved file and its digest
@@ -970,23 +1337,33 @@ applies the source admission and display rules above. Executing a world is
 a separate editor command.
 Java source diagnostics carry the executed source identity and range, so an
 imported module can receive the diagnostic while another file is active.
-<a href="/variohyve-benchmarks/preview/versions/0.9.0/reference/world-first.html">Saved project and substitutions</a> ·
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/project_worlds.py">Cross-host checks</a> <small>(source access required)</small></p>
+<a href="/variohyve-benchmarks/preview/versions/0.10.0/reference/world-first.html">Saved project and substitutions</a> ·
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/project_worlds.py">Cross-host checks</a> <small>(source access required)</small></p>
 <h3 id="admitted-source-services"><a class="header" href="#admitted-source-services">Admitted Source Services</a></h3>
-<p>Java’s <code>BootstrapRuntime</code> supplies two separately granted callable services.</p>
+<p>Java’s <code>BootstrapRuntime</code> supplies three separately granted callable services.</p>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>Host provision</th><th>Ordinary call</th><th>Context and result</th></tr>
 </thead>
 <tbody>
+<tr><td><code>sourceCapture()</code> or <code>sourceCapture(maxSourceBytes)</code></td><td><code>captureSource(label, text)</code></td><td>Fresh opaque snapshot of the supplied text under the diagnostic label</td></tr>
 <tr><td><code>moduleImporter()</code></td><td><code>importModule(snapshot, input1, ..., inputN)</code></td><td>Fresh isolated class and instance, empty top activation, exactly N constructor inputs</td></tr>
 <tr><td><code>expressionEvaluator()</code></td><td><code>evaluate(snapshot, context)</code></td><td>Evaluate in the supplied native object’s lexical scope and return the ordinary expression result</td></tr>
 </tbody>
 </table>
 </div>
-<p><code>SourceSnapshot(name, source)</code> is immutable source transport, not executable AST
-or filesystem authority. The name labels captured diagnostic evidence and is
+<p>Both host-specific launchers offer <code>cap:captureSource</code> for <code>run</code> and
+<code>--grant captureSource</code> for <code>observe</code>. Lean’s <code>sourceCapture</code> uses the caller’s
+session. Both arguments must be well-formed Unicode text. The label must be
+nonempty and contain no NUL. Empty source, NUL in the body and original line
+endings survive capture. Invalid arguments fail with <code>conversionFailed</code>.
+The optional <code>--max-source-bytes</code> counts the UTF-8 bytes of the body only.
+An oversized body fails with <code>foreignExecutionFailure</code>. Each successful call
+creates a fresh identity without parsing, opening a file or executing code.
+A worker can supply text over the existing agreement. The snapshot stays
+with the caller. Common launches and deployed inventories omit this grant.</p>
+<p><code>SourceSnapshot(name, source)</code> is immutable source transport. The name labels captured diagnostic evidence and is
 never reopened. Source snapshots have no fixed source-size or name-length policy
 ceiling; an embedding resolver may explicitly bound capture. Parsing
 and source checks occur inside the selected Alien operation, before admitted
@@ -1030,61 +1407,76 @@ Native results are invocation-attached during a foreign call and owned receipts
 at independent host entry, following the ordinary Alien/Expat contract. No
 implicit detachment or raw runtime representation is exposed. Return barriers,
 failure effects and the prohibition on retry remain unchanged.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/VarioHyve/Platform/Loader.lean">Lean platform</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/VarioHyve/Platform/Loader.lean">Lean platform</a> <small>(source access required)</small>
 exposes the same isolated importer and supplied-context evaluator as
-<code>moduleImporter</code> and <code>sourceEvaluator</code>. The importer publishes exact
-signatures for zero through eight constructor inputs by default. Hosts
-can add arities explicitly. Both platforms’ <code>observe</code> commands offer
+<code>moduleImporter</code> and <code>sourceEvaluator</code>. The dynamic importer resolves each
+exact <code>apply/(1+n)</code> for a snapshot and any number of constructor inputs.
+A zero-argument send misses before invocation. Both platforms’ <code>observe</code> commands offer
 these services as separate <code>importModule</code> and <code>evaluate</code> grants.
-The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/bootstrap/boundary-conformance/HostServicesFixture.vh">shared service tests</a> <small>(source access required)</small>
+The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/bootstrap/boundary-conformance/HostServicesFixture.vh">shared service tests</a> <small>(source access required)</small>
 exercise context authority, failed entries and retained writes. General
 activation reflection remains outside the source-service interface.</p>
 <h2 id="packaged-alien-realizers"><a class="header" href="#packaged-alien-realizers">Packaged Alien Realizers</a></h2>
-<p>The selected first packaging contract is <code>loadAlien(folder)</code> returning a callable
-realizer, followed by an ordinary <code>apply/N</code> send with explicit inputs. The loader
-is an explicitly granted capability; imported foreign behavior receives no
-native lexical scope. Loading may execute foreign initialization, while separate
-metadata inspection must not execute provider code. The returned realizer’s
-selected operation declares retention permissions before argument conversion;
-the loader does not bypass that send or forward a reconstructed argument list.</p>
+<p>The explicitly granted <code>loadAlien(key)</code> returns the export of a portable
+worker. The separate <code>loadAlienInTheHostProcess(folder)</code> returns the export
+of an authorized host extension. A callable realizer accepts an ordinary
+<code>apply/N</code> send with explicit inputs.
+An export can instead provide other operations directly, as in the
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/notebook/Journal.vh">Notebook client</a> <small>(source access required)</small>. The export’s
+own dictionary determines selection. The selected operation declares
+retention permissions before argument conversion. Loading may execute foreign
+initialization, while metadata inspection must not execute provider code.
+Neither route grants the provider a native lexical scope.</p>
 <p>Java owns package files and class loaders for the execution session.
+Each CLI grant uses its own class loader and constructs a fresh entry on
+each load. Lean resolves the initializer on the selected library’s handle
+and checks its registration against the manifest. Each verified Lean
+manifest digest has one initialization outcome per process. Two approved
+in-process copies can share that outcome. Two portable copies have
+independent outcomes. Every successful Lean load calls the factory again.
 Lean’s process registry keeps snapshots used for plugin initialization
 until process cleanup. Session shutdown does not unload native code.
 Releasing loader resources requires ending their use and grants no right
 to revoke arbitrary exported capabilities. Selected failures preserve
 their boundary kinds and do not cause fallback or automatic retry. Package
 metadata describes declared ingredients and compatibility, not verified behavior.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/README.md">Java packaging module</a> <small>(source access required)</small> and
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#native-alien-folders">Lean platform</a> <small>(source access required)</small>
-have separate package formats and provider interfaces. Java loads JARs.
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/README.md">Java packaging module</a> <small>(source access required)</small> and
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#native-alien-folders">Lean platform</a> <small>(source access required)</small>
+have separate package formats and provider interfaces. Each <code>alien.json</code>
+must contain UTF-8 JSON without a leading byte order mark. The
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/mixed_deployment.py">mixed publisher checks</a> <small>(source access required)</small> exercise
+both formats with matching manifest pins. Java loads JARs.
 Lean checks the boundary ABI, toolchain and native target before activating
-a pinned plugin. Rebuild Lean providers for boundary ABI 6, which adds
-terminal dispatch. Native clients can receive the loader as an explicit
-module input, independently of the <a href="#admitted-source-services">source services</a>.
-See the <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/packaging-development-worlds.md">packaging design</a> <small>(source access required)</small>.</p>
+a pinned plugin. Rebuild Lean providers and linked clients for boundary
+ABI 15, which adds stable publication to the provider context.
+Native clients can receive the loader as an explicit module
+input, independently of the <a href="#admitted-source-services">source services</a>.
+See the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/packaging-development-worlds.md">packaging design</a> <small>(source access required)</small>.</p>
 <h2 id="native-recipe-launches"><a class="header" href="#native-recipe-launches">Native Recipe Launches</a></h2>
 <p>Java associates a library with one launch through adjacent <code>&lt;file&gt;.vh.launch.json</code>
 metadata. The inert <code>variohyve-launch-1</code> format requires <code>format</code>, <code>root</code>,
 <code>recipe</code>, <code>selector</code> and <code>arguments</code>, with optional <code>startup</code>, <code>execution</code>, <code>test</code> and
 <code>packaging</code> objects, plus an optional <code>alienRoot</code> path. Unknown or duplicate fields are rejected. The root is relative to that metadata file;
 the recipe is a source path within the root; arguments are typed JSON scalars.
-The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/README.md#recipe-launches-p3">packaging guide</a> <small>(source access required)</small> defines
+The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/README.md#recipe-launches-p3">packaging guide</a> <small>(source access required)</small> defines
 the concrete scalar representation, optional resource policies, examples and CLI. Reading metadata performs no native
 evaluation or provider loading and gives no completeness claim about the world.</p>
 <p><code>WorldLaunchMain</code> receives a tool distribution and launch file. The distribution
 supplies the native realizer/context and an independently root-bounded Alien
 loader; the metadata root supplies read-only source access. Optional <code>alienRoot</code>
 selects a provider root relative to the sidecar instead of the tools directory.
-The same root supplies startup adapters and recipe providers. It is an explicit
-filesystem grant, with no search, root merging or fallback. Native packaging
+The same root supplies startup adapters and recipe providers. Running this
+host-specific recipe explicitly authorizes its in-process package loader
+under that root. There is no search, root merging or fallback. Native packaging
 policy captures project-owned providers through <code>sources.alien</code> and declares
 their deployment paths through <code>output.alien</code>; no provider registration is needed. The fresh runtime
 defaults to <code>HOST_VALUES</code> with the explicit host receiver protocols selected
 through a narrow scalar adapter. The native recipe context explicitly exposes
-<code>files</code>, <code>importModule</code>, <code>loadAlien</code>, <code>true</code> and <code>false</code>. It does not supply the
-JavaHostKernel bundle. Recipes perform imports, pattern construction, wiring,
-and suite execution through ordinary native sends. The host retains the world
-under an owned Expat receipt and sends the configured public message once.
+<code>files</code>, <code>importModule</code>, <code>loadAlienInTheHostProcess</code>, <code>true</code> and <code>false</code>.
+It does not supply the JavaHostKernel bundle. Recipes perform imports,
+pattern construction, wiring and suite execution through ordinary native
+sends. The host retains the world under an owned Expat receipt and sends
+the configured public message once.
 Temporary/result holds close before the Alien loader session ends.</p>
 <p>The launcher displays transported scalars or generic object labels without
 invoking result behavior. <code>false</code> remains a valid result. The shipped native
@@ -1155,15 +1547,43 @@ an isolated native policy under the same source root. <code>variohyve-java-cli p
 text. The existing explicit policy invocation remains supported. The metadata
 contains no dependency inventory: the native policy declares sources, providers,
 startup and deployment launch through the existing output capability.</p>
+<h2 id="building-provider-packages"><a class="header" href="#building-provider-packages">Building provider packages</a></h2>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/README.md#building-providers">Java</a> <small>(source access required)</small> and
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#building-providers">Lean</a> <small>(source access required)</small> <code>build-providers</code>
+commands each evaluate the same isolated recipe with the same
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/recipes/packaging/ProviderPackages.vh">native package writer</a> <small>(source access required)</small>.
+The command captures the recipe separately from the provider source root.
+The recipe selects the providers and requests publication. The writer
+assembles the manifests and ordered plan using explicit <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/java-aliens.md#provider-builds">Java</a> <small>(source access required)</small>
+or <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/lean-aliens.md#provider-builds">Lean</a> <small>(source access required)</small> build grants.
+The writer defaults to eager startup. Send <code>onDemand</code> before declaring
+packages for private workers or <code>sharing(maxWorkers, maxDescriptors)</code> for
+<a href="#foreign-worlds">planned placement</a>. In the latter profile, a
+<code>share(trust, exclusion)</code> permission applies only to the next grant.
+The native writer computes first fit. Each package
+gets its folder as the first key. Add another instance of a built package
+with <code>javaInstance(key, folder)</code> or <code>leanInstance(key, folder)</code>.
+Both hosts carry <code>host-scalars</code> values. These scalars lack guest equality
+and arithmetic. The writer’s codec can compare two UTF-16 texts and return
+one of two supplied values (<code>sameText/4</code>) or increment a bounded count
+(<code>successor/1</code>). The recipe chooses the placement and renders the plan. Each compiler requires its own SDK grant. Only a
+successful recipe returning the sealed plan publishes the output directory.
+These authorities end with the build. A subsequent launch still requires
+its own loader and provider plan.</p>
 <h2 id="declared-deployments"><a class="header" href="#declared-deployments">Declared Deployments</a></h2>
 <p>Java runs native packaging policy over explicit artifact capture and output
 capabilities. An isolated policy module selects source files, packaged providers,
-runtime artifacts and concrete launch inputs using ordinary sends. The output
-service consumes captured bytes and writes a pinned inventory; it does not
-interpret native wiring, enumerate a realized object graph or infer dependency
-closure from execution. Packaging validates its artifacts without evaluating the
+runtime artifacts and concrete launch inputs using ordinary sends. On
+<code>finish</code> the host runs the bundled <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/recipes/packaging/DeploymentMetadata.vh">metadata writer</a> <small>(source access required)</small>
+in a fresh tool runtime with a read-only view of the declarations and an
+append buffer. The writer emits ingredient origins first. After the host has
+captured and pinned those bytes, the writer emits the manifest including that
+pin. The host checks both documents against its resource policy, admits
+the manifest, compares its declarations with the captured inputs and verifies
+the staged files before publication. No dependency discovery or wiring
+interpretation is involved. Packaging validates its artifacts without evaluating the
 application recipe or initializing providers. The
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/README.md#deployment-packaging-p4">packaging guide</a> <small>(source access required)</small> defines
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/README.md#deployment-packaging-p4">packaging guide</a> <small>(source access required)</small> defines
 the concrete protocol, format, optional resource policies and commands.</p>
 <p>Metadata size, artifact size, aggregate bytes and inventory counts are optional
 host-selected capture policies, disabled by default. A package does not select
@@ -1173,11 +1593,13 @@ JARs use the JVM’s runtime-selected class view with the same explicit dependen
 inventory and shared-boundary isolation checks.</p>
 <p>A deployment session eagerly captures and verifies every declared file before
 realization. Its <code>files.resolve</code> capability admits only declared source names and
-returns captured source snapshots. Its <code>loadAlien</code> capability admits only
-declared provider folders and activates private verified copies. Neither may
-fall back to neighboring files, development roots or application-classpath
-providers. Native context/realizer helpers are captured ingredients too. Missing,
-changed, incompatible or unsupported declared ingredients fail even if the
+returns captured source snapshots. The approved host packaging policy
+authorizes <code>loadAlienInTheHostProcess</code> for its closed provider inventory.
+That loader admits only declared provider folders and activates private
+verified copies. Neither service may fall back to neighboring files,
+development roots or application-classpath providers. Native context and
+realizer helpers are captured ingredients too. Missing, changed,
+incompatible or unsupported declared ingredients fail even if the
 selected launch would not use them. Additional runtime inputs can reach deferred
 imports only when those ingredients were declared; one observed trace is not
 evidence of complete future dependency closure.</p>
@@ -1204,11 +1626,13 @@ stable during capture; pinning does not imply an adversarial concurrent filesyst
 snapshot protocol. Runtime/launch assembly remains separate from structural startup,
 and deployment gives no permission to replace the structural root.</p>
 <h3 id="lean-module-deployment"><a class="header" href="#lean-module-deployment">Lean module deployment</a></h3>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#native-packaging-policy">Lean module packager</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#native-packaging-policy">Lean module packager</a> <small>(source access required)</small>
 sends <code>build/0</code> to an isolated policy with a single <code>output</code> input.
 The policy declares sources, Alien packages, a captured main module and
-ordered constructor grants. It may declare separate <code>steps</code> and <code>effects</code>
-limits and select compact execution with <code>tailCalls()</code>. Here <code>finish()</code>
+ordered constructor grants. The approved policy may request
+<code>output.grant("loadAlienInTheHostProcess")</code> for exactly the declared and
+pinned Lean packages. It may declare separate <code>steps</code> and <code>effects</code> limits
+and select compact execution with <code>tailCalls()</code>. Here <code>finish()</code>
 closes declarations. The host publishes only after the policy succeeds.
 This differs from Java module packaging, where <code>finish()</code> itself publishes.</p>
 <p>The Lean deployment pins the producing executable and the declared
@@ -1226,30 +1650,34 @@ native policy receives <code>capture</code> and <code>output</code> and is sent 
 that snapshot commits publication. A subsequent policy failure reports an
 error and leaves the published directory available. These operations require
 host services for file access, digest verification and directory publication.
-The decision to invoke them belongs to the <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/recipes/packaging/PackageWorld.vh">native policy</a> <small>(source access required)</small>.</p>
+The decision to invoke them belongs to the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/recipes/packaging/PackageWorld.vh">native policy</a> <small>(source access required)</small>.</p>
 <p>A saved-world inventory pins the original launch bytes, the selected entry,
 the target, its native decoding recipe or provider ingredients, and each
 extra source explicitly named by the caller. Recipes can compute a source
 name at execution time. The deployed reader resolves it only from verified
-inventory. A directly selected Alien package can be pinned. Java rejects
-<code>cap:loadAlien</code> in a saved world at packaging time because a dynamic loader
-does not identify the packages to capture. Java checks its versioned
+inventory. The host-specific formats can capture a local package as
+the direct target. A root supplied to the packager authorizes inert capture.
+These formats reject both loader operands because an operand alone cannot
+identify the packages to capture. The <a href="#mixed-saved-worlds">common mixed format</a>
+takes an explicit inventory for each owner. Java checks its versioned
 world-entry implementation contract and Lean checks the producing CLI’s
 executable digest. Both require a compatible host at the destination. The Java
 world-entry ABI is <code>variohyve-java-world-entry-3</code>. To rebuild an earlier
 deployment, <a href="#saved-development-worlds">migrate its saved launch</a>, then run
 <code>package --world</code> again with the project’s declared includes.</p>
 <p>On <code>package --world FILE DEST</code>, execution flags apply only to the native
-builder. <code>launch --world DIR [--grant NAME]... [--default-json-entry NAME]</code>
-runs the original construction and optional send. The destination selects
-its own execution policy, including optional <code>--tail-calls</code> and <code>--steps N</code>.
-It uses the pinned entry even when
-the destination prefers another registered interpretation. The caller must
-authorize each external provision used in either argument list, and must
-authorize the owning-host Alien entry before it can activate. A closed world
-can launch with zero grants. The CLI checks inventory and authorization before
-world execution. <a href="/variohyve-benchmarks/preview/versions/0.9.0/reference/world-first.html#relocate-a-saved-world">Worked example</a> ·
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/scripts/tests/saved_deployment.py">Shared public checks</a> <small>(source access required)</small></p>
+builder. <code>launch --world DIR</code> with the destination’s <code>--grant NAME</code> options
+and optional <code>--default-json-entry NAME</code> runs the original construction and
+optional send. The destination selects its own execution policy, including
+optional <code>--tail-calls</code> and <code>--steps N</code>. It uses the pinned entry even when
+it prefers another registered interpretation. The caller must
+authorize each external provision used in either argument list. A direct
+host package target also requires fresh <code>--grant loadAlienInTheHostProcess</code>
+and <code>--host-provider FOLDER=MANIFEST_SHA256</code> matching the exact saved target
+and approved manifest. The image supplies the pinned bytes. The destination
+supplies the authorization. A closed world can launch with zero grants.
+The CLI checks inventory and authorization before world execution. <a href="/variohyve-benchmarks/preview/versions/0.10.0/reference/world-first.html#relocate-a-saved-world">Worked example</a> ·
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/scripts/tests/saved_deployment.py">Shared public checks</a> <small>(source access required)</small></p>
 <h3 id="explicit-deployment-startup"><a class="header" href="#explicit-deployment-startup">Explicit deployment startup</a></h3>
 <p>The optional <code>startup</code> declaration selects a declared, pinned Alien package whose
 entry additionally implements the shared Java <code>HostValueAdapter</code> interface. The
@@ -1261,14 +1689,14 @@ activation. The owning deployment session outlives the runtime/world uses.</p>
 <p>Native packaging policy chooses the adapter folder, boundary profile
 (<code>host-values</code> or <code>codec-values</code>), provisioning (<code>none</code> or <code>stdio</code>) and result
 presentation (<code>display</code> or <code>discard</code>) through <code>output.startup/4</code>. The format and
-validation limits live in the <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-packaging/README.md#packaged-learn-world">packaging guide</a> <small>(source access required)</small>.
+validation limits live in the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/README.md#packaged-learn-world">packaging guide</a> <small>(source access required)</small>.
 Without this declaration, the existing scalar adapter, five-input recipe context
 and displayed result remain unchanged. Older readers reject the new optional
 field explicitly rather than silently launching with a different configuration.</p>
 <p>A startup-configured recipe uses an isolated context with <code>files</code>, <code>importModule</code>,
-<code>loadAlien</code>, <code>true</code>, <code>false</code>, <code>null</code> and <code>provisions</code>. Canonical values are imported
-according to the selected profile. <code>none</code> supplies a provisions object with no
-operations. <code>stdio</code> exposes only <code>input/0</code> and <code>output/0</code>, returning streams
+<code>loadAlienInTheHostProcess</code>, <code>true</code>, <code>false</code>, <code>null</code> and <code>provisions</code>.
+Canonical values are imported according to the selected profile. <code>none</code>
+supplies a provisions object with no operations. <code>stdio</code> exposes only <code>input/0</code> and <code>output/0</code>, returning streams
 explicitly supplied by the launcher/embedder; neither the provider nor the recipe
 implicitly discovers process streams. The caller owns these streams. The recipe
 chooses whether to pass them to a console realizer. Imported modules still receive

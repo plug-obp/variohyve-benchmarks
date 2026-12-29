@@ -39,7 +39,8 @@ with `variohyve-java-cli starter run`. After the review desk in `federation.vh`,
 This folder contains the starter programs for lessons 1–12, the Java adapter
 for lesson 13, the Java caller and VarioHyve calculator for lesson 14, and
 their test and output fixtures. The [recipe projects](../projects/README.md)
-include the label maker application and the worlds for lessons 15 and 16.
+include the label maker application, the worlds for lessons 15 and 16,
+and the [Java–Lean departure board](../17-java-lean.md) for lesson 17.
 Lesson 16 also uses the
 [native multiplier package](../packages/multiplier/README.md).
 

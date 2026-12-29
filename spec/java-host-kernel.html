@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
+            window.path_to_searchindex_js = "searchindex-cd856521.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="javahostkernel-world"><a class="header" href="#javahostkernel-world">JavaHostKernel world</a></h1>
 <p>The current starter supplies JavaHostKernel as an optional Java-backed library
 over the fixed structural runtime. It selects <code>HOST_VALUES</code> and an explicit <code>HostValueAdapter</code> before publishing its
@@ -203,8 +203,9 @@ the original host payload. Selection must have no effects or callbacks and may
 return null only for a genuine miss. Selected failures never retry another
 adapter. Configured resolution receives the same reentry guards and detached
 failure translation as ordinary <code>ForeignObject</code> resolution. Such objects keep
-their own resolver. Other preserved payloads, including null and Booleans, use
-the configured adapter; the boundary installs no protocol for them.</p>
+their own <a href="interpreter-design.html#java-alien-selection">dynamic resolver or declared static dictionary</a>.
+Other preserved payloads, including null and Booleans, use the configured adapter.
+The boundary installs no protocol for them.</p>
 <p>The adapter is supplied at runtime construction, with no public replacement or
 global registry. Its decimal-literal support flag is captured once. Foreign
 payload identity and compatible round trips are unchanged; no value interning
@@ -242,40 +243,54 @@ start/end offsets permit length; <code>charAt</code> requires an existing unit. 
 ranges fail as foreign rejection, without truncating large indices to Java int.
 <code>charAt</code> returns a one-unit String, including an isolated surrogate; <code>do</code> visits
 those same units in order and returns the original string. Search returns -1
-when absent. Optional search/prefix offsets must lie between zero and length. Every JavaHostKernel capability and adapted host value supplies <code>toString/0</code>.
+when absent. Optional search/prefix offsets must lie between zero and length.
+The kernel, its factories, console, lists, maps and adapted host values supply
+<code>toString/0</code>. Collection cursors expose only their traversal protocol.
 Opaque Java values use their ordinary Java display only when explicitly sent
 that message; foreign objects with their own resolver keep that authority.
 Collection display uses Java Object identity text without traversing elements.
 No universal native Object display/equality method
 is implied. The API declarations and conformance tests define the exact selectors
 and input validation of each protocol.</p>
+<h2 id="collections-and-iteration"><a class="header" href="#collections-and-iteration">Collections and iteration</a></h2>
 <p>Kernel factories supply parsing and mutable collections. Lists use zero-based
 indices; maps use string keys and insertion order. Elements preserve boundary
 identity. Collection iteration is sequential and visits a snapshot; integer
 iteration fixes its bounds before calling back. Both invoke native callbacks
 through Expats, preserving shared budgets and the foreign return barrier.
 List <code>isEmpty/0</code> tests its size. <code>remove/1</code> removes a zero-based index, shifts
-later elements left, releases that entry’s native receipt and returns the list,
+later elements left, releases the list’s hold on that entry and returns the list,
 matching the fluent mutation style of <code>add</code>. It does not return an expired
 removed receipt. Snapshot iteration remains valid across removal.
 List <code>add</code>/<code>set</code> and Map <code>put</code> declare the stored-value argument detachable and
-register a receipt before retaining a native object. Replacement releases only
-the collection’s previous receipt. <code>get</code> returns the stored reference through
-ordinary conversion, preserving identity and the collection’s hold. Snapshot
-iteration acquires independent co-holds for its native elements and releases
-them on normal or failed completion, so mutations during callbacks do not
-invalidate the remaining snapshot.</p>
-<p>List and Map <code>close/0</code> idempotently release their native receipts and empty the
-collection; it returns host null. Further collection operations fail as foreign
-rejection. Closing a collection never closes unrelated foreign elements.
-The Java collection constructor likewise acquires independent co-holds for
+register a receipt before retaining a native object or a reference to another
+provider’s Alien. Each stored occurrence has its own hold. Replacement releases
+the collection’s share of the old entry. <code>get</code> returns the stored reference
+through ordinary conversion, preserving identity and the collection’s hold.</p>
+<p><code>do(block)</code> visits a shallow snapshot and returns the collection. For paged
+iteration, <code>cursor/0</code> returns an unopened cursor. Its single <code>open/0</code> takes the
+snapshot and returns the cursor. Either snapshot shares the stored entries
+without duplicating receipts. Changing or closing the collection leaves the
+snapshot intact. Each entry stays protected until the collection and all its
+snapshots have released their shares.</p>
+<p>On an open cursor, <code>remaining/0</code> counts unvisited entries. <code>next(limit, block)</code>
+visits up to a positive integral limit, invoking <code>apply(value)</code> for a list or
+<code>apply(key, value)</code> for a map. It returns the number visited, zero once drained.
+A nested <code>next</code> on the same cursor is rejected. Each visit releases its share
+after the callback. Closing the cursor releases the unvisited tail and lets an
+active callback finish. A failed callback closes the cursor and propagates once.</p>
+<p>List, map and cursor <code>close/0</code> return integer zero, including on repeated
+calls. Closing a collection empties it and releases its shares. Other
+operations on a closed collection or cursor fail with foreign rejection.
+Closing a collection never closes unrelated foreign elements.
+The Java list constructor acquires independent co-holds for
 receipt inputs and rejects bare Expats lacking durable evidence. These are
 adapter retention obligations under the
 <a href="foreign-objects.html#lifecycle-and-garbage-collection">boundary agreement</a>, not
 native ownership annotations or a universal collection protocol.</p>
 <p>Console uses explicitly injected streams; line input returns host null at EOF.</p>
 <h2 id="api-declarations"><a class="header" href="#api-declarations">API declarations</a></h2>
-<p><a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/contracts/JavaHostKernel.vh"><code>JavaHostKernel.vh</code></a> <small>(source access required)</small> is a
+<p><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/contracts/JavaHostKernel.vh"><code>JavaHostKernel.vh</code></a> <small>(source access required)</small> is a
 module-like API document. Class-shaped declarations describe receiver protocols;
 method bodies containing <code>?</code> denote absent VarioHyve implementations. Reaching
 such a hole still fails normally. <code>_value</code> documents host state and supplies no

@@ -1,3 +1,36 @@
+# A Java worker and a Lean departure board in preview 0.10.0
+
+The [preview](preview/versions/0.10.0/) was built from source tag
+`v0.10.0` at `2325d058e4b494442e4976e92fac42ec9b0b07d9`.
+[Lesson 17](preview/versions/0.10.0/learn/17-java-lean.html) builds a station
+worker with the Java starter and changes a display through a callback into
+Lean. The starter and both standalone Lean archives passed the example,
+including its unchanged-display control, on macOS and Ubuntu ARM64.
+
+The [build manifest](preview/versions/0.10.0/manifest.json) records each
+download, the hosted jobs and the local checks. The Java jobs on Windows,
+Ubuntu and macOS passed their checks before GitHub's artifact quota blocked
+uploads. The two published ZIPs match the Ubuntu and macOS logs. Windows
+used a separate build. Each ZIP has three platform names and includes both
+launcher families. The universal VSIX was installed in VS Code 1.90.0 on
+Linux ARM64 and 1.151.0 on macOS with both runtimes.
+
+The macOS archive targets Apple Silicon and has ad hoc signatures without
+Apple notarization. The Linux archive was built and tested on Ubuntu 24.04
+ARM64 in Docker. Each passed a relocated installation test, 50 wire
+commands and the automatic collection check. Local validation included
+2,058 Gradle tests, 91 extension tests, the Lean proof and example checks,
+native and boundary comparisons and both deployment journeys.
+
+The [HTML specification](spec/) and [175-page PDF](spec/variohyve-spec-2026-12-29.pdf)
+come from the tagged revision. The [tutorial](preview/versions/0.10.0/learn/)
+comes from the extracted starter. The [performance report](dev/bench/0.10.0/)
+identifies the earlier measurements used for native and prepared timings,
+Java–Lean worker calls, provider memory and collection pauses. Those local
+runs stay separate from the [CI history](dev/bench/).
+
+---
+
 # Java and Lean in preview 0.9.0
 
 The [preview](preview/versions/0.9.0/) pairs the Java starter with a separate

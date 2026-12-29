@@ -51,6 +51,11 @@ public final class LabelMaker implements ForeignObject {
 
 [Download LabelMaker.java](examples/java/LabelMaker.java)
 
+The runtime asks this object to resolve each send. A provider with a fixed
+set of messages and permissions can also implement `StaticForeignObject`
+and publish its full `dictionary()` for reuse. In either case, check the
+argument and build the greeting only when the selected operation runs.
+
 ## Package the class
 
 Start in the extracted starter’s `learn/projects/label-maker` folder. Keep
@@ -109,19 +114,31 @@ class Welcome[loadAlien, provider] {
 
 [Download Welcome.vh](projects/label-maker/Welcome.vh)
 
-Run this command from the same `learn/projects/label-maker` directory.
+The label maker will run inside the Java evaluator. Approve only a build
+you trust. From the same `learn/projects/label-maker` directory, get the
+digest of the **finished manifest** after saving the JAR digest in it.
 
 ```sh
-../../../bin/variohyve-java-cli run --alien-root . Welcome.vh --loadAlien=cap:loadAlien --provider=labels --send greet Ada
+../../../bin/variohyve-java-cli hash labels/alien.json
+```
+
+Replace `<MANIFEST-SHA256>` below with the 64 lowercase hex digits printed
+by that command. If you rebuild the package, update the JAR digest first,
+then get the new manifest digest.
+
+```sh
+../../../bin/variohyve-java-cli run --alien-root . --host-provider "labels=<MANIFEST-SHA256>" Welcome.vh --loadAlien=cap:loadAlienInTheHostProcess --provider=labels --send greet Ada
 ```
 
 ```text
 "Hello, Ada!"
 ```
 
-`--alien-root .` limits the loader to packages under the current directory.
-`--loadAlien=cap:loadAlien` gives the desk that loader, and `--provider=labels`
-names the package. Finally, `--send greet Ada` calls the desk with the text
+`--alien-root .` tells the launcher where to look. `--host-provider`
+authorizes the specific `labels` package you just built.
+`--loadAlien=cap:loadAlienInTheHostProcess` passes that loader to the
+desk’s `loadAlien` parameter, and `--provider=labels` names the package.
+Finally, `--send greet Ada` calls the desk with the text
 `Ada`. In Windows PowerShell use `..\..\..\bin\variohyve-java-cli.bat` with
 the same arguments.
 
@@ -132,6 +149,6 @@ keep the name together as one argument.
 For the label maker’s VarioHyve API description, open
 [LabelMaker.vh](examples/java/LabelMaker.vh). For a provider with a separate
 dependency JAR or a deployable application, see the
-[custom Alien guide](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.9.0/reference/custom-aliens.html).
+[custom Alien guide](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.10.0/reference/custom-aliens.html).
 
 [Next: Use a VarioHyve calculator from Java](14-embedding.md)

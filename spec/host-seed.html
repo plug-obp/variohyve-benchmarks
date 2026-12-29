@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
+            window.path_to_searchindex_js = "searchindex-cd856521.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,17 +176,20 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="explicit-host-values"><a class="header" href="#explicit-host-values">Explicit Host Values</a></h1>
 <p>Java null and Boolean values remain Aliens. The bare runtime provides no
 conditional, null-test, equality or display selectors for them. A selected
 <code>HostValueAdapter</code> may supply these protocols; the
 <a href="java-host-kernel.html">JavaHostKernel world</a> supplies one such adapter.</p>
 <p><code>BootstrapRuntime(capabilities, ScalarProfile.HOST_VALUES, adapter)</code> preserves
-host payloads and selects an explicit receiver adapter. Its resolution obeys
-the same no-effects, no-callback contract as <code>ForeignObject.resolve</code>. A selected
-operation executes through the ordinary boundary. Explicit <code>ForeignObject</code>
-receivers retain their own resolver. Passing a kernel bundle to a module does
+host payloads and selects an explicit receiver adapter. The
+<a href="java-host-kernel.html#receiver-adapter"><code>HostValueAdapter</code> contract</a> requires
+effect-free selection without callbacks. A selected operation executes
+through the ordinary boundary. Explicit <code>ForeignObject</code> receivers retain
+their <a href="interpreter-design.html#java-alien-selection">dictionary profile</a>.
+A dynamic resolver can update its own state during selection, even on a miss.
+Passing a kernel bundle to a module does
 not install or change this runtime adapter.</p>
 <p>Host Boolean branching invokes a native thunk through the Alien/Expat boundary.
 The current Java agreement rejects non-local returns across that active foreign

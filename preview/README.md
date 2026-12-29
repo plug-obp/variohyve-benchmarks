@@ -58,7 +58,7 @@ afterward for sharing or repeated use. When an Alien package needs a manifest,
 explain how that file describes the provider and how the command supplies it
 to the application.
 
-The current course uses consecutive lessons 1–12 and optional lessons 13–16.
+The current course uses consecutive lessons 1–12 and optional lessons 13–17.
 Source-only `<!-- learning-path: starter -->` and `<!-- learning-path: optional -->`
 markers separate their navigation checks; they are removed from rendered prose.
 Each marked path returns to the course index at its end. Older unmarked indexes
@@ -67,6 +67,24 @@ published `07-java-capability`, `08-embedding`, `09-worlds` and
 `10-native-packages` URLs when their renumbered source chapters exist. It never
 replaces an old chapter that remains in the selected source tree. Historical
 versioned content stays at its original addresses.
+
+In [lesson 17](learn/17-java-lean.html), a Java worker calls back to a
+departure board on Lean. Keep the three files in `learn/projects/platform-change/`
+with their download links. Check that lesson 16 leads to lesson 17, that
+lesson 17 returns to the index and that selecting an older release without
+the lesson opens its index.
+
+To check the project on both runtimes, extract the matching Java starter
+and Lean archive on a supported machine. From the tagged source checkout,
+set `starter` and `lean` to the extracted roots and run
+
+```sh
+python3 scripts/check-learn.py --distribution "$starter" --learn-dir "$starter/learn" --lean-cli "$lean/bin/variohyve-lean-cli"
+```
+
+The check builds the station once and verifies Platform 7, the edit to
+Platform 12 and the unchanged Platform 3 when the board skips the call.
+Without `--lean-cli`, the installed check exercises only the Java host.
 
 Promote the staged release locally after validation:
 
@@ -95,7 +113,7 @@ node scripts/render-reference.cjs /path/to/variohyve FULL_SOURCE_COMMIT VERSION 
 ```
 
 The renderer uses a fixed allowlist for release guides, changelogs and evidence.
-Releases that ship the station project also publish its pinned guide at
+The separate `examples/world-first/` station project has its pinned guide at
 `reference/world-first.html` and its native and JSON inputs under
 `reference/world-first/`. The guide lists individual files and offers a ZIP of the complete project, including its editor marker and original README.
 The evidence page exports selected exact theorem declarations and source hashes;
@@ -177,7 +195,9 @@ GitHub artifacts: quota recovery does not authorize deleting unrelated history.
 
 The first Lean download in v0.9.0 targets macOS on Apple Silicon. Set
 `platform` to `macos` and `architecture` to `arm64` for that archive. Each
-native target needs its own build, digest and installation evidence. Keep
+native target needs its own build, digest and installation evidence.
+The 0.10.0 Linux ARM64 archive reports `platform: linux` and
+`architecture: aarch64` in the release record. Keep
 the toolchain, provider interface, signing status and platform limitations
 visible. Link the exact versioned asset from the preview page. The standalone
 runner needs no JDK, while the VS Code language server still requires Java.
@@ -271,3 +291,9 @@ the release and PDF from the manifest. Source-only specification links must be
 mapped during publication. Keep historical PDFs unchanged; when specification
 inputs are byte-identical to a prior release, the manifest may retain that PDF
 with its original source revision and an explicit input-equality check.
+
+The homepage links to `dev/bench/<version>/` for the preview report and
+`dev/bench/` for the full history. Before promotion, check the report exists
+for the selected version and review its timing conditions and measured
+revisions against the homepage text. If a release has no report, link to
+the history and state which revision was measured.

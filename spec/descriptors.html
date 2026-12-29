@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
+            window.path_to_searchindex_js = "searchindex-cd856521.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="descriptors"><a class="header" href="#descriptors">Descriptors</a></h1>
 <p>Descriptors attach optional metadata to syntax for external tools. They have no
 operational semantics in the language. A descriptor payload is arbitrary text;
@@ -218,9 +218,12 @@ not validated, and names, operators and payload grammar are not interpreted.
 group. Whitespace around a short payload is retained, not trimmed.</p>
 <p>To continue with another member on the same line after its short annotation,
 use <code>;</code>. A newline also ends a short payload. Multiline quoted text and balanced
-regions remain part of that payload. Terminate a described declaration with <code>;</code>
-before a <a href="literals.html#initializer-completion">final initializer body</a>, because
-an adjacent <code>|</code> otherwise continues the descriptor group.</p>
+regions remain part of that payload. A pipe can continue the descriptor group
+after a newline or after a closing fence followed by whitespace or comments.
+Terminate a described declaration with <code>;</code> before a
+<a href="literals.html#initializer-completion">final initializer body</a>.
+For example, in <code>m {x}: [=[meta]=] | x = 42</code> the assignment is metadata.
+In <code>m {x}: [=[meta]=]; | x = 42</code> the assignment runs during initialization.</p>
 <h3 id="method-headers"><a class="header" href="#method-headers">Method headers</a></h3>
 <p>Methods and factories with an explicit parameter list may also carry descriptor
 groups before the body: <code>add!(x: int): int { x.plus(2) } : something</code>. Both sets
@@ -258,7 +261,10 @@ boundary, so another member can follow it on the same line without a semicolon.<
 unbalanced short-form enclosure is a framing error; use a fence when unmatched
 delimiters are intentional payload content. This boundary requirement does not
 validate the payload’s own language. Empty short entries are retained; the
-optional trailing <code>|</code> does not create an additional entry.</p>
+optional trailing <code>|</code> does not create an additional entry. In <code>first || last</code>,
+the middle entry is empty. A pipe at the end of a line is a trailing
+separator. A second pipe on the next line without an intervening <code>;</code> is a
+framing error.</p>
 <h2 id="where-descriptors-apply"><a class="header" href="#where-descriptors-apply">Where Descriptors Apply</a></h2>
 <div class="table-wrapper">
 <table>

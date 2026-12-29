@@ -3,6 +3,82 @@
 User-visible changes to the public VarioHyve preview. Preview versions may change
 the Java embedding API. The Java tools require a separate Java 23 installation.
 
+## 0.10.0 — 2026-12-29
+
+The shared `variohyve` command runs the same application on Java or Lean.
+For an existing deployment, [review the grants and rebuild the providers](preview/versions/0.10.0/#upgrading-an-existing-deployment)
+before switching hosts. The Lean boundary ABI has changed from 6 to 15.
+
+- Use `vh.worldProviderPlan` in VS Code for a paired worker plan or
+  `vh.worldHostProviders` for explicitly trusted in-process packages.
+  A package root alone grants neither loader.
+- The Java starter and packaging tools both include the template for
+  building Java-backed VarioHyve world packages with `build-providers`.
+  [Lesson 17](preview/versions/0.10.0/learn/17-java-lean.html) uses a Java worker
+  to update a departure board running on the standalone Lean preview.
+- Java lists and maps support [paged visits](https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/java-aliens.md#visiting-a-collection-in-pages) (source access required)
+  with `cursor.open` and `next(limit, block)`. Snapshots retain the original
+  entries across mutation without duplicating their wire receipts.
+  List and map `close` now return `0` in place of host null so cleanup
+  works even at the configured publication limit. Cursor `close` also returns `0`.
+- Java launchers report incomplete source analysis as `admissionRejected`
+  with unknown validity when frontend nesting exhausts the stack.
+- Lean shares publication indexes and operation banks across snapshots,
+  indexes retained handles and reuses foreign allocation indexes during
+  native collection. The native collector reuses its marking stack and
+  rebuilds value and scope indexes one active page at a time.
+- Lean native-world workers pace full collections by the size of the
+  surviving heap. A large drop in held receipts now brings the next
+  collection forward. Dense heaps use smaller adjacency and mark tables.
+  [Provider measurements](dev/bench/0.10.0/#provider-memory-and-collection-pauses)
+  cover resident memory, pauses and recovery after release.
+  Finite SDK grants measure packed rows and directories directly,
+  avoiding temporary lists while preserving the same byte charges.
+  Publishing a child shares the previous alias indexes.
+  Mixed collections reuse the portion of each allocation list after its
+  last deletion. Explicit SDK and CLI collection settings are unchanged.
+- Lean keeps descriptor entries opaque when whitespace or comments precede
+  a group separator. Use `;` before an initializer after a described member.
+- Lean-owned native worlds can return more than 1,024 distinct children or
+  module instances without exhausting the worker's receipt slots. Both
+  owners report `conversionFailed` for malformed captured source names.
+- Idle evaluators remember retirement refusals until the next interaction
+  with that instance. Lean providers with open dictionaries can opt in
+  using `Object.reclaimableDynamic`.
+- Java and Lean providers can opt short-lived products into
+  [cooperative retirement](https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#cooperative-object-retirement) (source access required).
+  Both evaluators can free publications while the worker keeps running.
+  Set `VH_ALIEN_OBJECT_LIMIT` to bound live publications per instance.
+  The default remains uncapped.
+- Package VarioHyve [modules and worlds](https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/examples/interop/native-world/README.md) (source access required)
+  from `.vh` sources for Java or Lean. Both hosts can load either evaluator's
+  packages in workers. A trusted matching host can run them in process.
+  Public keys come from the object, including any ordinary `close` method.
+- Grant [`captureSource`](https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/examples/interop/native-world/README.md#import-text-supplied-by-another-world) (source access required)
+  to capture provider-supplied text on Java or Lean. The caller separately
+  chooses whether to import or evaluate it.
+- Java module deployments use a [VarioHyve writer](https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/recipes/packaging/DeploymentMetadata.vh) (source access required)
+  for the manifest and provenance. The host still verifies the pinned files.
+- Grant `interfaceMirror` to inspect native public keys and complete static
+  Alien dictionaries with the host-specific launchers.
+- Both distributions provide `variohyve` for common run, observe, inspect,
+  hash, package and launch commands. Either host can publish a saved source
+  or JSON world for a fresh launch on either evaluator.
+- Grant Java and Lean packages together with a pinned `--providers` plan and
+  an explicit `loadAlien` capability. Workers are private by default.
+  Compatible grants can explicitly share a process. Independent instances
+  of the same library still run in separate processes.
+  All provider plans now require `alien-1`. Rebuild both runners, Lean plugins
+  and linked clients for the current SDK (Lean boundary ABI 15). Review the
+  granted packages, regenerate pins and republish affected deployments.
+- Lean providers in distinct folders can reuse module names and registration
+  names on both evaluators. Repeated loads of the same package call its
+  factory each time. Repin the updated Lean runner and republish existing
+  deployments to use this fix.
+- Alien objects resolve each send dynamically by default. A provider can
+  explicitly publish a complete static dictionary for an object. Both
+  profiles support retained callbacks, worker cancellation and terminal sends.
+
 ## 0.9.0 — 2026-12-24
 
 - The separate Lean preview archive includes the native CLI, the session VM,

@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a64b9c9.js";
+            window.path_to_searchindex_js = "searchindex-cd856521.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-24.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.9.0. Source <code>95149827aba3</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="future-directions"><a class="header" href="#future-directions">Future Directions</a></h1>
 <p>This chapter separates accepted extension directions from unresolved proposals;
 neither implies an implemented feature or promised release. Extensions preserve
@@ -188,12 +188,12 @@ changes them. Tool annotations alone cannot change raw execution. Any default
 handler, mirror or scheduling service must be supplied explicitly, not discovered
 through an ambient <code>kernel</code>.</p>
 <h2 id="verification-directions"><a class="header" href="#verification-directions">Verification directions</a></h2>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/semantics/proof-obligations.md#accepted-verification-scope">accepted verification scope and roadmap</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/proof-obligations.md#accepted-verification-scope">accepted verification scope and roadmap</a> <small>(source access required)</small>
 separate core responsibilities from library/world responsibilities and trusted
-infrastructure. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#source-correspondence-across-foreign-io">linked execution results</a> <small>(source access required)</small>
+infrastructure. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/refinement.md#source-correspondence-across-foreign-io">linked execution results</a> <small>(source access required)</small>
 cover a scalar-free source profile through supported foreign interactions.
 Extending that result to heap-changing sweeps, new resolver publications
-and grouped native steps remains open. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/refinement.md#progress-on-infinite-schedules">worker progress results</a> <small>(source access required)</small>
+and grouped native steps remains open. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/refinement.md#progress-on-infinite-schedules">worker progress results</a> <small>(source access required)</small>
 assume fair service and responsive participants. Deriving these assumptions
 from an actual host scheduler is a separate problem. Wire serialization is a candidate next
 verification track. Java and other host implementations remain under
@@ -215,7 +215,7 @@ when execution reaches the expression. A spelling such as <code>12ms</code> woul
 need a grammar rule to recognize the suffix as part of a duration literal.
 Its elaborator could reuse the same builder. This lets the literal-policy
 experiment proceed with the current grammar. <a href="./literals.html">Literal semantics</a> ·
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/world-first-development.md#build-an-entry-in-variohyve">Proposed source-entry API</a> <small>(source access required)</small></p>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/world-first-development.md#build-an-entry-in-variohyve">Proposed source-entry API</a> <small>(source access required)</small></p>
 <p>In Lean 4, the expected type guides the term elaborator’s choice of an
 <code>OfNat</code> instance for <code>12</code>. The type defaults
 to <code>Nat</code> when the context gives no other type. A library can therefore give
@@ -254,11 +254,11 @@ map to selectors. The current language has positional arguments only.</p>
 <h2 id="string-interpolation"><a class="header" href="#string-interpolation">String Interpolation</a></h2>
 <p><strong>Proposed syntax.</strong> Interpolation could lower to explicit conversion and
 concatenation messages. Delimiters, conversion protocol and evaluation order
-remain unspecified. The existing <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/lib/native-text/README.md">native text library</a> <small>(source access required)</small>
+remain unspecified. The existing <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/lib/native-text/README.md">native text library</a> <small>(source access required)</small>
 provides construction, append and emission protocols; choosing a conversion
 contract and lowering interpolation to those protocols remains separate work.</p>
 <h2 id="collection-literals"><a class="header" href="#collection-literals">Collection Literals</a></h2>
-<p><strong>Proposed syntax.</strong> The existing <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-source/lib/native-sequences/README.md">List library</a> <small>(source access required)</small>
+<p><strong>Proposed syntax.</strong> The existing <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/lib/native-sequences/README.md">List library</a> <small>(source access required)</small>
 uses ordinary supplied constructors and <code>listLiteral</code>/<code>element</code> protocols, without
 bracket literal syntax. Additional collection syntax must specify element
 evaluation order and avoid conflicting with constructor headers or object
@@ -338,7 +338,7 @@ There is currently no public class getter or activation reification.</p>
 <p>The implemented <a href="./foreign-objects.html#identitymirror">IdentityMirror protocol</a>
 is the baseline. Further kinds, standalone mixin references, native scalar
 identity and broader reflection remain open. The
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
 records the current scope and limitations.</p>
 <p><a id="tear-off-first-class-method-references"></a></p>
 <h2 id="method-tear-offs"><a class="header" href="#method-tear-offs">Method tear-offs</a></h2>
@@ -398,7 +398,7 @@ API. Those remain separate increments with their own specifications and tests.</
 <a href="foreign-objects.html#non-local-returns-across-the-boundary">default no-crossing boundary</a>
 requires a transfer mechanism and specified treatment of intervening foreign
 work. This is separate from parallel execution or scheduling. The
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/synchronous-foreign-interactions.md">NF/FN design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/synchronous-foreign-interactions.md">NF/FN design note</a> <small>(source access required)</small>
 compares immediate escape and deferred delivery without selecting either as a
 mandatory mechanism.</p>
 <h3 id="the-semantic-language-interface-sli"><a class="header" href="#the-semantic-language-interface-sli">The Semantic Language Interface (SLI)</a></h3>
@@ -408,9 +408,9 @@ CSP, dataflow and parallel simulation are candidate compositions, with explicit
 scheduling, synchronization, time, routing and failure policies. Those policies
 must preserve native lookup and the message-level Alien/Expat contract; swapping
 schedulers does not prove application behavior unchanged.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/platform/README.md#embedding-and-providers">Lean platform</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#embedding-and-providers">Lean platform</a> <small>(source access required)</small>
 already schedules admitted callbacks and supports resuming a suspended host
-session. The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/vh-lean/boundary/README.md">boundary model</a> <small>(source access required)</small> also has
+session. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/README.md">boundary model</a> <small>(source access required)</small> also has
 explicit interaction and cancellation rules. A general external SLI must
 specify which requests, replies and interventions it exposes and how it
 preserves callback admission, identity, ownership and failure behavior.
@@ -419,7 +419,7 @@ must account for the native store, live homes, continuations and boundary caches
 and explicitly exclude, model or compensate external effects. Replay and
 speculation require recorded inputs and suitable foreign contracts; they are
 not free consequences of sequential stepping.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/peterson-semantic-composition.md">incremental composition proposal</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/peterson-semantic-composition.md">incremental composition proposal</a> <small>(source access required)</small>
 starts with bounded native state copying/comparison, explicit admitted state,
 a small SLI adapter and observations before shared-state composition. Gamine’s
 SLI, communicating vats/actors, DEVS and virtual-actor runtimes are inspirations,
@@ -429,13 +429,13 @@ machines remain separate proof obligations.</p>
 <p><strong>Deferred.</strong> Portable platform persistence must preserve identities, captures,
 composition origins and explicitly reconnectable foreign bindings. It is not
 Java object serialization and must not discover new authority while loading.
-See <a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/object-graph-persistence.md">object-graph persistence</a> <small>(source access required)</small>.</p>
+See <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/object-graph-persistence.md">object-graph persistence</a> <small>(source access required)</small>.</p>
 <p>An abstract execution requires domains, store/control abstractions, transfer
 rules and foreign-effect assumptions related to the reference semantics. A
 configurable allocator, supplied abstract object or descriptor does not provide
 that derivation. Native scalar protocols and foreign conversion must also have
 explicit contracts; current open choices are recorded in the
-<a href="https://github.com/plug-obp/variohyve/blob/95149827aba3c25310abf567ef935a2dbc10eeb2/docs/design-notes/native-values-and-abstract-semantics.md">value/analysis note</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/native-values-and-abstract-semantics.md">value/analysis note</a> <small>(source access required)</small>.</p>
 
                     </main>
 

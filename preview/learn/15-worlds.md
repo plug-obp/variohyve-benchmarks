@@ -151,14 +151,14 @@ the reader and importer through private slots for test-time imports.
 
 <!-- example-file: projects/recipe-project/Start.vh -->
 ```vh
-importModule(files.resolve("World.vh"), files, importModule, loadAlien, provisions, null, true)
+importModule(files.resolve("World.vh"), files, importModule, loadAlienInTheHostProcess, provisions, null, true)
 ```
 
 [Download Start.vh](projects/recipe-project/Start.vh)
 
-The recipe receives bounded file access, module importing and Alien loading
-capabilities. The application receives only the multiplier selected by that
-recipe.
+The recipe passes the host loader `loadAlienInTheHostProcess` into the
+world's `loadAlien` parameter. The world uses it to construct the console.
+The application receives only the multiplier selected by the world.
 
 ## Check the result
 

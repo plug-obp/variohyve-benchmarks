@@ -19,6 +19,11 @@ assert f'v{version}' in home and pdf_link in home, 'Homepage release/PDF disagre
 # A tutorial release may link the specification PDF from the edition that built it.
 assert set(re.findall(r'v(\d+\.\d+\.\d+)', home.replace(pdf_link, ''))) == {version}, 'Stale homepage release label'
 paths = [ROOT / 'index.html', ROOT / 'dev/bench/index.html', ROOT / 'dev/bench/test-reports/index.html', *sorted((ROOT / 'spec').glob('*.html'))]
+report = manifest['additional_validation'].get('benchmarks', {}).get('report')
+if report:
+    report_root = ROOT / report
+    assert (report_root / 'index.html').is_file(), 'Missing preview benchmark report'
+    paths.extend(sorted(report_root.glob('*.html')))
 count = 0
 for path in paths:
     page = checks.Page(path.read_text())
