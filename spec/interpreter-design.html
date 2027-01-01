@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cd856521.js";
+            window.path_to_searchindex_js = "searchindex-694403c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,15 +176,15 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2027-01-01.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.11.0. Source <code>036f38adac88</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="java-interpreter"><a class="header" href="#java-interpreter">Java Interpreter</a></h1>
 <p><code>VisitorSemanticsVM</code> implements the Java interpreter.
 This chapter records how Java realizes the language contracts
 and <a href="./formal-core.html">formal reference machine</a>, including implementation
 restrictions. It does not claim a completed refinement proof.</p>
-<p>The <a href="/variohyve-benchmarks/preview/versions/0.10.0/reference/conformance.html#specification-java-and-lean">shared conformance map</a>
+<p>The <a href="/variohyve-benchmarks/preview/versions/0.11.0/reference/conformance.html#specification-java-and-lean">shared conformance map</a>
 connects source contracts to Java tests and the Lean proof scope. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/README.md">Lean native machine</a> <small>(source access required)</small> has an independent
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/README.md">Lean native machine</a> <small>(source access required)</small> has an independent
 source semantics and a proved frontend/native refinement for its stated
 source-backed profiles. That result does not verify this Java implementation
 or the JavaHostKernel adapters. Cross-VM checks compare observable results,
@@ -217,9 +217,9 @@ call, returned value, terminal error and resumable budget suspension.
 both use <code>ObjectProtocol.sendExact</code>, which starts at the receiver’s public
 interface even when the saved caller has private authority. The native
 comparison driver can also request invocation.
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/EvaluateStepVisitor.java">EvaluateStepVisitor</a> <small>(source access required)</small>
-handles expressions; <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/ContinuationStepVisitor.java">ContinuationStepVisitor</a> <small>(source access required)</small>
-handles completion; <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/ObjectProtocol.java">ObjectProtocol</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/EvaluateStepVisitor.java">EvaluateStepVisitor</a> <small>(source access required)</small>
+handles expressions; <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/ContinuationStepVisitor.java">ContinuationStepVisitor</a> <small>(source access required)</small>
+handles completion; <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/ObjectProtocol.java">ObjectProtocol</a> <small>(source access required)</small>
 selects and invokes operations. Its ordered loops, <code>getterSeen</code>, <code>Selection</code> and
 <code>EligibleAccessor</code> retain lookup evidence without repeating reads or selection.
 The language algorithm is specified in <a href="./message-sends.html">Message Sends</a>.</p>
@@ -271,7 +271,7 @@ not a replacement for the Java collector that manages the underlying objects.
 The native collector currently runs serially at safepoints; the
 <a href="./foreign-objects.html#control-tokens-and-execution-agreements">execution agreement</a>
 permits other correctly coordinated refinements, including concurrent collection.
-See <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/native-heap-gc.md">native heap collection</a> <small>(source access required)</small> for roots,
+See <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/native-heap-gc.md">native heap collection</a> <small>(source access required)</small> for roots,
 boundary retention, measurements and limitations.</p>
 <p>Backend-only root provenance, shortest retention paths and Graphviz snapshots
 share the collector’s root enumerator and graph tracer. Graph snapshots can
@@ -279,7 +279,7 @@ start at the complete root set or selected addresses, including an idle structur
 before any execution configuration exists. Reports are non-owning observations rejected
 by the public boundary; no language selector or activation API is added. Audited
 field signatures, randomized graph oracles and GC-on/off execution comparisons
-guard coverage. See <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/native-heap-gc-hardening.md">graph hardening</a> <small>(source access required)</small>
+guard coverage. See <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/native-heap-gc-hardening.md">graph hardening</a> <small>(source access required)</small>
 for guarantees and limits.</p>
 <h3 id="values"><a class="header" href="#values">Values</a></h3>
 <p><a href="./object-model.html">Runtime Object Representation</a> describes objects, classes,
@@ -347,10 +347,12 @@ This is a representation refinement of the binding rules, not a new scope model.
 <tr><td><code>ReceiverFrame</code>, <code>ArgFrame</code></td><td>Receiver and ordered argument evaluation.</td></tr>
 <tr><td><code>LetFrame</code></td><td>Ordered local binding and sequencing.</td></tr>
 <tr><td><code>CallReturnFrame</code></td><td>Ordinary scope restoration or method completion.</td></tr>
-<tr><td><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/cesk/continuations/SegmentExitFrame.java"><code>SegmentExitFrame</code></a> <small>(source access required)</small></td><td>Compact forwarding to the oldest caller, with an optional shared method lifetime.</td></tr>
+<tr><td><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/cesk/continuations/SegmentExitFrame.java"><code>SegmentExitFrame</code></a> <small>(source access required)</small></td><td>Compact forwarding to the oldest caller, with an optional shared method lifetime.</td></tr>
 <tr><td><code>DoReturnFrame</code></td><td>Delivery to a captured home after the operand succeeds, unless folded into the current exit.</td></tr>
 <tr><td><code>ClassTargetFrame</code>, <code>MemberClassReturnFrame</code>, <code>ApplyFrame</code></td><td>Contributor resolution, member-cache publication and deferred member invocation.</td></tr>
 <tr><td><code>InitializerCallFrame</code>, <code>InitializationWriteFrame</code>, <code>InitializerReturnFrame</code></td><td>Private-call operands, resolved slot writes and initializer completion.</td></tr>
+<tr><td><code>GuardFrame</code></td><td>A pending <a href="#native-guards">failure action</a> with label or diagnostic delivery.</td></tr>
+<tr><td><code>EnsureFrame</code>, <code>ResumeFrame</code></td><td>A pending <a href="#native-cleanup">cleanup</a>, the transfer it interrupted, or the cause retained during a diagnostic handler.</td></tr>
 <tr><td><code>HaltFrame</code></td><td>Final delivery.</td></tr>
 </tbody>
 </table>
@@ -455,19 +457,19 @@ bindings and are not reserved. Normal modules receive constructor arguments
 explicitly and never inherit this tooling context.</p>
 <h2 id="java-boundary"><a class="header" href="#java-boundary">Java Boundary</a></h2>
 <h3 id="java-alien-selection"><a class="header" href="#java-alien-selection">Java Alien selection</a></h3>
-<p>The default <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/boundary/ForeignObject.java">ForeignObject</a> <small>(source access required)</small>
+<p>The default <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/boundary/ForeignObject.java">ForeignObject</a> <small>(source access required)</small>
 resolver and the fallback <code>HostValueAdapter</code> select dynamically. Within one
 implicit invocation, <code>ObjectProtocol</code> remembers a missed Alien <code>apply/N</code> by
 receiver while searching lexical scopes and public self. It retains a
 successful callable selection when dispatch revisits the qualifying getter.
 Every new send starts fresh, including a delegated tail send.</p>
-<p><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/boundary/StaticForeignObject.java">StaticForeignObject</a> <small>(source access required)</small>
+<p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/boundary/StaticForeignObject.java">StaticForeignObject</a> <small>(source access required)</small>
 explicitly publishes a complete map keyed by selector spelling and arity.
 The first lookup on a live <code>VMAlien</code> prepares all operations and permissions
 under the same callback exclusion as dynamic resolution. A failed publication
 leaves no partial index and ends that send. After success, the wrapper answers
 hits and misses from its immutable index. The first
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/boundary/InterfaceMirror.java"><code>InterfaceMirror</code></a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/boundary/InterfaceMirror.java"><code>InterfaceMirror</code></a> <small>(source access required)</small>
 observation may also prepare that dictionary. It never invokes a subject
 method, accessor or dynamic resolver. Import, identity observation and tracing
 never request publication. Collection releases the index with its wrapper.
@@ -537,7 +539,9 @@ matching source revisions and does not introduce execution on editing.</p>
 for later Expat calls. <code>DISABLED</code> preserves execution and explicitly supplied
 foreign evidence while omitting native enrichment. Method/lambda/factory and
 initializer frames describe actual invocations, without let-scope frames.
-Finite capture bounds both diagnostic scanning and output; truncation is explicit.
+Finite capture limits the trace scan and the number of frames reported.
+Truncation is explicit. The <a href="#diagnostic-guards">search for a diagnostic guard and pending
+cause</a> can continue beyond that limit.
 Semantic cleanup always covers every affected continuation. Repeated access to
 a failed member realization retains its original trace and adds the new access
 as related evidence, without retrying realization.</p>
@@ -549,7 +553,7 @@ frames. Step exhaustion uses <code>EXECUTION_POLICY</code> with reason
 <code>EXECUTION_POLICY</code>. The resource diagnostic accompanies a resumable native
 suspension, or explicit cancellation by a completion-only adapter. It is not
 a terminal guest failure merely because it has a diagnostic payload. See the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/vm-diagnostics.md">diagnostics decisions and evidence</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/vm-diagnostics.md">diagnostics decisions and evidence</a> <small>(source access required)</small>.</p>
 <p>The Java diagnostic also carries detached best-effort crossing evidence:
 direction (native to foreign, foreign to native, or host entry), phase, selector
 and arity, optional source site, and invocation progress. It distinguishes
@@ -602,7 +606,7 @@ stable native identity; preserved foreign values use their payload identity so
 collecting and recreating an Alien wrapper does not change the hash of a still
 live foreign referent. The concrete hashing algorithm is a backend policy, not
 a portable identifier.</p>
-<p><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/internal/DefaultJavaBoundary.java">DefaultJavaBoundary</a> <small>(source access required)</small>
+<p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/internal/DefaultJavaBoundary.java">DefaultJavaBoundary</a> <small>(source access required)</small>
 owns the <a href="./foreign-objects.html">Alien/Expat contract</a>. <code>BootstrapRuntime.boundary()</code>
 returns a narrow <code>PublicFacet</code>, delegating to the private boundary owner. Canonical Expat and
 Alien indexes preserve compatible round trips without acting as native roots.
@@ -718,10 +722,10 @@ Host exception classes and message text are not language interfaces.</p>
 <h3 id="java-tail-sends"><a class="header" href="#java-tail-sends">Java tail sends</a></h3>
 <p>For the <a href="foreign-objects.html#tail-sends">tail-send agreement</a>, a selected
 <code>ForeignOperation.Completing</code> receives a fresh
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/boundary/ForeignCompletion.java"><code>ForeignCompletion</code></a> <small>(source access required)</small>.
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/boundary/ForeignCompletion.java"><code>ForeignCompletion</code></a> <small>(source access required)</small>.
 For example, <code>ForeignOperation.completing((call, args) -&gt; call.tailApply(args.get(0)))</code>
 delegates to the first argument’s public <code>apply/0</code>. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/README.md#delegating-an-alien-result">provider example</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/README.md#delegating-an-alien-result">provider example</a> <small>(source access required)</small>
 uses <code>ForeignCallable.completing</code> for an <code>apply/N</code> endpoint. Detachment
 decorators preserve the selected completion interface.</p>
 <p>The operation thread chooses <code>returned</code>, <code>failure</code> or <code>tailSend</code> and returns
@@ -742,8 +746,88 @@ source origin. The next budgeted transition performs exact public lookup.
 The target owns any selection or execution failure. A session can suspend
 at that send, collect, resume or cancel without replaying the provider.
 No callback entry or extra Java driver is needed. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/vh/vm/ForeignTailSendTest.java">handoff tests</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/vh/vm/ForeignTailSendTest.java">handoff tests</a> <small>(source access required)</small>
 exercise both execution modes and measure live control after forced collection.</p>
+<h3 id="native-guards"><a class="header" href="#native-guards">Native guards</a></h3>
+<p>The <a href="foreign-objects.html#guardmirror">guard agreement</a> changes the native
+destination at settlement. Selection and operand export take the usual
+Alien path. The original owner checks the selected grant. A provider
+returning a similar packet or operation name cannot install a handler.</p>
+<p>Java’s <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/internal/DefaultJavaBoundary.java">boundary</a> <small>(source access required)</small>
+installs a <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/cesk/continuations/GuardFrame.java">linked frame</a> <small>(source access required)</small>
+holding the failure action, caller activation and suffix. Success takes
+one continuation step. Failure searches during the existing retirement
+walk, stopping at the first receiving frame. The replacement send runs
+with that frame removed. Forced abandonment and compulsory callback
+rejection use terminal cleanup. No ordinary method gains a handler field.</p>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/SDKGuard.lean">Lean SDK</a> <small>(source access required)</small>
+retains a delimiter using the reserved zero home in an exposed completion
+cell. Both home allocators issue positive identities. The cell roots the
+handler and scope, has no packed exit key, blocks operand bypass and is
+skipped by a validated crossing return. The owner consumes the cell before
+ordinary completion could interpret it. It materializes text via the scalar
+codec only on failure. A private rejection state lasts until delivery to
+the responsible Alien. Entries using none of these three grants retain the usual
+grouped execution path. After a guard, cleanup, crossing return or
+callback exits, the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/SDKProtectionExit.lean">owner can resume grouped execution</a> <small>(source access required)</small>
+once no cleanup record, compulsory rejection or delimiter remains.
+It checks the exposed stacks of both active and parked callers. A bare
+guard can survive in either stack without any cleanup record.</p>
+<p>See the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/proof-obligations.md#native-failure-containment">local refinement claims</a> <small>(source access required)</small>
+and <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/tests/common_launch.py">shared program histories</a> <small>(source access required)</small>.</p>
+<h3 id="diagnostic-guards"><a class="header" href="#diagnostic-guards">Diagnostic guards</a></h3>
+<p><a href="foreign-objects.html#diagnosticmirror">DiagnosticMirror</a> uses the guard
+installation path. Its handler receives opaque, owner-checked evidence
+and runs with a pending cause. A fresh failure inherits the innermost
+active handler or failure cleanup. Exact rethrow and resumption bypass
+fresh capture. Selection returns a native receiver for the caller to invoke.</p>
+<p>Java’s <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/internal/ExecutionDiagnostics.java">capture path</a> <small>(source access required)</small>
+records which prefix of the trusted trace was inside diagnostic protection.
+A shorter tooling limit cannot authorize frames from an unguarded callback.
+The original <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/boundary/Diagnostic.java">diagnostic</a> <small>(source access required)</small>
+survives rethrow even when source or stack capture is disabled.</p>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/HostEmbedding.lean">Lean owner</a> <small>(source access required)</small>
+tracks <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/SDKDiagnostic.lean">invocation summaries and pending reports</a> <small>(source access required)</small>
+by native invocation. Collection prunes the table of issued reports when
+their tokens disappear. A failed member realization keeps its original
+evidence under the same receiver and application occurrence as the cache.
+The owner prunes that evidence when the cache entry disappears.
+Active trace and report storage count toward session
+accounting. Compact execution may discard forwarding frames that Java
+can still describe. Use the reported frame count and truncation flag.
+Install the grant before starting a task. Publishing a grant dynamically
+after an unobserved failure cannot recover evidence from before publication.</p>
+<h3 id="native-cleanup"><a class="header" href="#native-cleanup">Native cleanup</a></h3>
+<p><a href="foreign-objects.html#ensuremirror">EnsureMirror</a> uses the same service
+admission path. The selected receiver and operation determine which
+native control change the owner may install. A handler label would lose
+the identity of a propagating failure. Cleanup instead keeps the actual
+transfer private and sends no argument to the action.</p>
+<p>Java replaces an <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/cesk/continuations/EnsureFrame.java">ensure frame</a> <small>(source access required)</small>
+with a <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/cesk/continuations/ResumeFrame.java">resumption</a> <small>(source access required)</small>
+before dispatch. Normal completion restores the old value, continues
+propagation of the already enriched diagnostic or resumes retirement
+toward a validated destination. The initial return search validates
+the entire path before mutating it. Each subsequent visit traverses only
+to the next cleanup or that destination. A transfer escaping cleanup
+discards the resumption.</p>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/SDKEnsure.lean">Lean SDK</a> <small>(source access required)</small>
+uses the guard’s non-bypassable cell to root cleanup or the saved operand.
+Only a pending ensure needs a parallel record of the cell’s role and
+invocation owner. Nested guards then have records too. The private
+resumption can retain the original failure and observed dispatch site.
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/HostEmbedding.lean">owner</a> <small>(source access required)</small>
+uses the ordinary pure return transition to validate the destination.
+If cleanup intervenes, it publishes only the retirement above that
+obligation, preserving underlying homes and compact exit keys. Resuming
+a return can therefore repeat validation across a long suffix. Callback
+termination removes the corresponding local records.</p>
+<p>The owner invokes the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/SDKProtection.lean">protected turn</a> <small>(source access required)</small>
+only after installation. Both paths use the same <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/SDKProtectedTick.lean">backend selection</a> <small>(source access required)</small>.
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/refinement.md#protected-native-scheduling">scheduler proofs</a> <small>(source access required)</small>
+track cleanup attempts through payments and replies. The
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/proof-obligations.md#native-cleanup">proof ledger</a> <small>(source access required)</small>
+records the remaining conditions on source comparison.</p>
 <h3 id="resumable-native-execution"><a class="header" href="#resumable-native-execution">Resumable native execution</a></h3>
 <p>Native budget exhaustion follows the <a href="formal-core.html#execution-budgets-and-resumption">resumption contract</a>.
 <code>Control.Suspended</code> carries <code>STEP_LIMIT_EXCEEDED</code> and the interrupted control;
@@ -760,7 +844,7 @@ callback and cancels it on exhaustion. Compare retained live state, effects and
 identity relationships modulo garbage collection; Java’s physical store can
 contain different unreachable garbage across slices. The uncollected Lean
 reference machine has an exact configuration equality for split budgets.
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/session-driver.md">Collected sessions</a> <small>(source access required)</small> have separate
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/session-driver.md">Collected sessions</a> <small>(source access required)</small> have separate
 representation, root and history obligations.</p>
 <p>Synchronous completion-only <code>evaluate</code>, send, module and callback adapters cannot
 return an unfinished result through their existing value-only contracts. They
@@ -769,6 +853,13 @@ retaining a native callback does not reconstruct an already-returned foreign
 stack. A <a href="#java-tail-sends">tail send</a> completes its provider permanently.
 Suspending and later resuming foreign code that still has work to do
 requires a separate agreement.</p>
+<p>On Java, <code>BootstrapRuntime.exhaustedSteps(failure)</code> identifies a step
+cancellation from that runtime. Propagating the original callback exception
+through the active entry preserves this evidence. A provider can report
+<code>STEP_LIMIT_EXCEEDED</code> independently, and a member can retain that reason
+after a failed realization. Neither delivery marks a new cancellation.
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/ExecutionPolicyTest.java">execution policy tests</a> <small>(source access required)</small>
+cover both cases with diagnostic capture enabled and disabled.</p>
 <h3 id="stack-safety"><a class="header" href="#stack-safety">Stack Safety</a></h3>
 <p>The native driver loops over explicit frames, so language method/lambda calls
 and nested initializers do not recursively call the Java evaluator. Synchronous
@@ -786,10 +877,11 @@ separate from entry policy.</p>
 <tr><th>Area</th><th>Current implementation status</th></tr>
 </thead>
 <tbody>
-<tr><td>Numbers and strings</td><td>Default literal transport supports signed 64-bit integers and decoded strings. An explicit host-preserving adapter may enable finite binary64 decimal literals and receiver protocols; unconfigured worlds still reject decimals. Optional <a href="tooling-architecture.html#optional-native-integer-elaboration">native integer elaboration</a> preserves arbitrary-length integer spelling as ordinary sends to the loadable Peano/Scott/Church kernels, subject to explicitly selected execution budgets and available resources. Native Natural/List and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/lib/native-text/README.md">Unicode Scalar/Text libraries</a> <small>(source access required)</small> are implemented. The optional Java string-literal policy emits ordinary native construction sends; the standalone native artifact frontend does not yet expose that policy. These packages add no scalar primitive or seed role. Native fractions, floating-point arithmetic and complete Text library proofs remain open. <a href="java-host-kernel.html">JavaHostKernel</a> supplies separate foreign protocols.</td></tr>
+<tr><td>Numbers and strings</td><td>Default literal transport supports signed 64-bit integers and decoded strings. An explicit host-preserving adapter may enable finite binary64 decimal literals and receiver protocols; unconfigured worlds still reject decimals. Optional <a href="tooling-architecture.html#optional-native-integer-elaboration">native integer elaboration</a> preserves arbitrary-length integer spelling as ordinary sends to the loadable Peano/Scott/Church kernels, subject to explicitly selected execution budgets and available resources. Native Natural/List and <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/lib/native-text/README.md">Unicode Scalar/Text libraries</a> <small>(source access required)</small> are implemented. The optional Java string-literal policy emits ordinary native construction sends; the standalone native artifact frontend does not yet expose that policy. These packages add no scalar primitive or seed role. Native fractions, floating-point arithmetic and complete Text library proofs remain open. <a href="java-host-kernel.html">JavaHostKernel</a> supplies separate foreign protocols.</td></tr>
 <tr><td>Source checks</td><td>Independent configurable surface-AST traversals reject statically inadmissible forms before lowering; the bootstrap runner and LSP use the standard set. Parser-only and direct core entry remain available. See <a href="tooling-architecture.html#source-checks">source checks</a>.</td></tr>
 <tr><td>Qualified <code>outer</code></td><td>Frontend validation rejects unknown/non-enclosing qualifiers before execution, including unused bodies. Runtime selection still scans captured lexical scopes by name and preserves exact application ancestry at every depth; core nodes do not yet carry bound declaration identities.</td></tr>
-<tr><td>Holes</td><td>A reached hole aborts the current native continuation with <code>UNRESOLVED_HOLE</code>.</td></tr>
+<tr><td>Holes</td><td>A reached hole raises <code>UNRESOLVED_HOLE</code>. An installed guard can contain it.</td></tr>
+<tr><td>Native failure containment and cleanup</td><td><a href="#native-guards">GuardMirror</a>, <a href="#diagnostic-guards">DiagnosticMirror</a> and <a href="#native-cleanup">EnsureMirror</a> are independent direct grants on both platforms. The <a href="/variohyve-benchmarks/preview/versions/0.11.0/reference/native-exceptions.html">library</a> combines them.</td></tr>
 <tr><td>Composition</td><td>Whole-declaration member override, private/public selection, disjoint cells and finite publication/binding maps; no deep family merge.</td></tr>
 <tr><td>Directive arities</td><td>Java surface/core selector carriers support <code>0</code> through <code>2147483647</code>. Larger natural spellings fail at reading with <code>selector-arity-range</code>, including in unused bodies. This is a Java coverage limit, not a language arity bound; Lean retains natural-valued arities. Fractional spellings instead report <code>selector-arity</code>.</td></tr>
 <tr><td>Non-local returns across foreign execution</td><td>Boundary-owned agreement; only default no crossing is implemented. A supporting transfer protocol is deferred.</td></tr>
@@ -800,25 +892,26 @@ separate from entry policy.</p>
 </table>
 </div>
 <h3 id="tco-and-continuations"><a class="header" href="#tco-and-continuations">TCO and Continuations</a></h3>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/general-tail-calls.md#choosing-an-entry-point">tail-call profile</a> <small>(source access required)</small>
-is opt-in. Both CLIs accept <code>--tail-calls</code> on <code>run</code>, <code>run --launch</code>,
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/general-tail-calls.md#choosing-an-entry-point">tail-call profile</a> <small>(source access required)</small>
+is opt-in. Both host-specific CLIs accept <code>--tail-calls</code> on <code>run</code>, <code>run --launch</code>,
 <code>observe</code>, <code>package</code> and <code>launch</code>, including both <code>--world</code> forms.
 Packaging selects the builder’s engine independently of the application’s.
 Each host counts transitions of the selected engine, so equal step limits
-can interrupt different work. Java reports a step-limit failure. Lean
-suspends the entry and its one-shot CLI cancels the suspended computation.</p>
+can interrupt different work. The Java and Lean one-shot launchers cancel
+unfinished native work on step exhaustion. The <a href="tooling-architecture.html#common-launch-profile">common profile</a>
+reports this interruption separately from a provider’s own step-limit failure.</p>
 <p>Java embeddings use <code>ExecutionPolicy.DEFAULT.withTailCalls()</code>. The Java
 <code>BootstrapRunner</code> and <code>starter</code> commands (run, test or eval) also accept
 <code>--tail-calls</code>. Java <a href="tooling-architecture.html#native-recipe-launches">recipe launches</a>
 can declare <code>execution.tailCalls</code>. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/README.md#embedding-and-providers">Lean SDK</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/platform/README.md#embedding-and-providers">Lean SDK</a> <small>(source access required)</small>
 selects <code>Config.tailCalls</code> independently of the code backend.</p>
 <p>After selection, Java merges adjacent method completions and scope restores
 into one exit. The exit retains the oldest caller and the next continuation.
 Each method still has a distinct activation and lexical return target. The
 shared lifetime contains no references to those activations.</p>
 <p>For an instance method whose entire body lowers to <code>let unused = {}; self.loop</code>,
-Java’s <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/main/java/vh/vm/ObjectProtocol.java">compact entry</a> <small>(source access required)</small>
+Java’s <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/main/java/vh/vm/ObjectProtocol.java">compact entry</a> <small>(source access required)</small>
 starts at the original send. The names can vary. The single immutable binding
 must pass declaration checks, and the anonymous object must have no declarations,
 initializer body, explicit superclass, mixins or directives. A bare, argument-free
@@ -827,47 +920,47 @@ the same name obtains its authority from the lexical contribution. Skipping
 the local scope and construction saves their allocations and steps. The send
 still performs normal selection and keeps its source location. Ordinary
 execution, factories and lambdas retain the full sequence. The indexed Lean
-wire driver makes the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Optimizations/TailCalls/DeadLiteral.lean">same optimization</a> <small>(source access required)</small>
+wire driver makes the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/VarioHyve/Semantics/Optimizations/TailCalls/DeadLiteral.lean">same optimization</a> <small>(source access required)</small>
 when importing source-backed programs in compact mode.</p>
 <p>Before evaluating a return operand, both compact implementations discard the prefix
 that can only consume a normal value. This can include pending sends,
 bindings, pure restores and an older return. The operand keeps its lexical
 scope and all effects already performed. The scan stops at the first
-method-bearing exit, initializer completion, publication or callback
-boundary. A different return in the operand could still resume work below
-that exit. Only a live target in the exposed method segment folds into
+method-bearing exit, initializer completion, publication, guard, cleanup,
+pending resumption or callback boundary. A different return in the operand
+could still resume work below that exit. Only a live target in the exposed method segment folds into
 it. Otherwise one delivery remains for validation after operand success,
 so a failure or a superseding return can still win. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/general-tail-calls.md#bypassing-unreachable-consumers">non-local transfer cases</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/general-tail-calls.md#bypassing-unreachable-consumers">non-local transfer cases</a> <small>(source access required)</small>
 include helpers that leave a statement pending while invoking a lambda.
 The Lean SDK stops a prepared group before evaluating a shielded operand,
 then removes the abandoned prefix across the window boundary. Reference
 turns apply the same rule. The indexed wire driver also uses this rule.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/vh/vm/TailCallProfileTest.java">profile regressions</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/vh/vm/TailCallProfileTest.java">profile regressions</a> <small>(source access required)</small>
 exercise live, blocked and stale captures, collection and cancellation.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/general-tail-calls.md#from-source-to-a-uniform-bound">source proof</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/general-tail-calls.md#from-source-to-a-uniform-bound">source proof</a> <small>(source access required)</small>
 starts at the isolated native seed. For local syntax width <code>L</code> and at most
 <code>D</code> suspended contexts with work, it bounds ordinary pending operations
 by <code>B = (D + 1)L + 18</code> throughout lowering and execution. Compact cuts
 retain at most <code>3B + 1</code> continuation records and initializer rows combined.
 One abstract word bound covers every cut and transient peak of the isolated
 runner. The indexed runner preserves the cut bounds at represented entries.
-The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/general-tail-calls.md#counting-work-behind-returns">extended return proof</a> <small>(source access required)</small>
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/general-tail-calls.md#counting-work-behind-returns">extended return proof</a> <small>(source access required)</small>
 can use a smaller bound on the pending work that can still run, including
 work exposed during failure cleanup.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/cooperative-tail-transfer.md#control-space">open endpoint proof</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/cooperative-tail-transfer.md#control-space">open endpoint proof</a> <small>(source access required)</small>
 counts active and parked native stacks together. If their total pending
 work stays at most <code>b</code>, there are initially <code>N</code> stacks and at most <code>d</code>
 additional simultaneous callbacks, the corresponding bound is
 <code>3b + N + d</code> records and initializer rows. A tail send replaces one parked
 stack with the same active stack. The theorem assumes admitted operands.
-The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/refinement.md#terminal-tail-sends">managed handoff results</a> <small>(source access required)</small>
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/refinement.md#terminal-tail-sends">managed handoff results</a> <small>(source access required)</small>
 address conversion, protection and settlement separately. Neither bound
 accounts for arbitrary data, collector workspace or a complete event log.</p>
 <h3 id="connection-to-analysis-tools"><a class="header" href="#connection-to-analysis-tools">Connection to Analysis Tools</a></h3>
 <p>Abstract execution needs sound domains, joins, transitions and foreign-effect
 models beyond an allocator change. See <a href="./future.html">Future Directions</a>
-and the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/outer-newspeak-comparison.md">outer comparison</a> <small>(source access required)</small>.</p>
+and the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/outer-newspeak-comparison.md">outer comparison</a> <small>(source access required)</small>.</p>
 <h2 id="refinement-of-the-formal-machine"><a class="header" href="#refinement-of-the-formal-machine">Refinement of the Formal Machine</a></h2>
 <p>A refinement relation must decode addressed frames and suspended Java calls into
 the reference stack; map mutable entries to the current <code>σ</code>; and preserve scope,
@@ -895,8 +988,9 @@ relation.</p>
 <p>Object’s absent superclass uses the field-specific
 <a href="./object-model.html#representing-top-without-reification"><code>Top</code> decoding</a>, with no
 corresponding store identity; other absent links retain their own field meanings.</p>
-<p>Java failure creation currently retires crossed homes and fails pending member
-realizations in one cleanup loop. Lean enters <code>error</code>, switches to <code>abort</code>, and
+<p>For a native failure with no intervening guard or cleanup, Java retires
+crossed homes and fails pending member realizations in one loop.
+The pure Lean reference machine enters <code>error</code>, switches to <code>abort</code>, and
 retires one frame per transition. This is an intended finite-step refinement
 shape, not evidence that either cleanup is wrong. The checked Lean
 <code>failure_unwind_trace</code> theorem supplies the finite reference trace and preservation
@@ -904,10 +998,14 @@ of committed heap/writes; it does not verify Java’s loop. Remaining stack leng
 provides the cleanup termination measure. The representation relation must decode
 Java’s already-retired terminal continuation pointers as a fully unwound failure,
 not as live reference frames.</p>
-<p>Successful non-local return retires its crossed prefix atomically in both
-machines; Lean additionally exposes a <code>returning</code> control before delivery. Neither
-implementation needs artificial steps solely to equalize budgets. Paused native
-sessions must remain exclusive even if Lean stops partway through error cleanup,
+<p>Without an intervening cleanup, successful non-local return retires its
+crossed prefix atomically in both machines. Lean additionally exposes a
+<code>returning</code> control before delivery. With <a href="#native-cleanup">native protection</a>,
+compare the state at each handler or cleanup send. A cleanup can still
+use a live home below it or replace a pending return. The finite unwind
+trace alone establishes no termination guarantee for these actions.
+Paused native sessions must remain exclusive even if Lean stops partway
+through error cleanup,
 so a competing entry cannot observe intermediate home/cache authority.</p>
 <p>Administrative steps may stutter, and one foreign Java call can contain many
 native callback steps. Neither fact permits hiding effects, changing failure
@@ -916,13 +1014,13 @@ prototype’s scalar subset and distinguish terminal failures from resumable
 <code>STEP_LIMIT_EXCEEDED</code>. Equal numeric budgets are not required to yield equal
 outcomes; each machine must instead preserve its own continuation across slices.
 No Java simulation proof is claimed. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/proof-obligations.md">Lean proof ledger</a> <small>(source access required)</small> distinguishes
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/proof-obligations.md">Lean proof ledger</a> <small>(source access required)</small> distinguishes
 native coherence, partial component bridges and the composed refinement from an
 independent high-level source specification. That refinement covers scalar-free
 and native-decimal source-backed sessions under explicit profile, retained-world
 and supported-command premises; arbitrary raw-core histories need a separate
 source representation argument. These results do not verify Java or its foreign
-boundary. Under the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/semantic-guardrails.md#verification-scope-and-responsibilities">accepted verification scope</a> <small>(source access required)</small>,
+boundary. Under the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/semantic-guardrails.md#verification-scope-and-responsibilities">accepted verification scope</a> <small>(source access required)</small>,
 Java conformance is maintained through differential tests and regressions;
 a formal Java refinement proof is outside the current roadmap. The relation
 below describes the semantic correctness target for such comparisons, not a
@@ -940,14 +1038,14 @@ alone is insufficient evidence of the control ownership decoded by \(R\).</p>
 <p><code>bash scripts/check-bootstrap.sh</code> runs focused backend checks with JDK 17+ and
 Python 3. <code>./gradlew test</code> additionally exercises parsing and the complete project
 with its configured JDK 23 toolchain. Relevant witnesses include
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/boundaryclient/UnifiedInvocationTest.java">UnifiedInvocationTest</a> <small>(source access required)</small>,
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/boundaryclient/SourceServicesTest.java">SourceServicesTest</a> <small>(source access required)</small>,
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/boundaryclient/ClassCompositionTest.java">ClassCompositionTest</a> <small>(source access required)</small>,
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/boundaryclient/InitializerReturnHomeTest.java">InitializerReturnHomeTest</a> <small>(source access required)</small>,
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/boundaryclient/NativeValuesTest.java">NativeValuesTest</a> <small>(source access required)</small>
-and <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/boundaryclient/ModuleEntryTest.java">ModuleEntryTest</a> <small>(source access required)</small>.
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/UnifiedInvocationTest.java">UnifiedInvocationTest</a> <small>(source access required)</small>,
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/SourceServicesTest.java">SourceServicesTest</a> <small>(source access required)</small>,
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/ClassCompositionTest.java">ClassCompositionTest</a> <small>(source access required)</small>,
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/InitializerReturnHomeTest.java">InitializerReturnHomeTest</a> <small>(source access required)</small>,
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/NativeValuesTest.java">NativeValuesTest</a> <small>(source access required)</small>
+and <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/boundaryclient/ModuleEntryTest.java">ModuleEntryTest</a> <small>(source access required)</small>.
 The admission regressions in
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/vh/vm/BoundaryReentryChecks.java">BoundaryReentryChecks</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/vh/vm/BoundaryReentryChecks.java">BoundaryReentryChecks</a> <small>(source access required)</small>
 cover competing callbacks and pending completion, rejection of unassociated
 preparation before allocation, leased idle preparation followed by stepping,
 and concurrent foreign computation and consumption of previously published

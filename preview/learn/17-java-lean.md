@@ -7,7 +7,7 @@ in VarioHyve and give the station one way to change the display.
 ## Run the announcement
 
 Start with [JDK 23 or newer](01-install.md) and the
-[matching downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.10.0/).
+[matching downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.11.0/).
 Choose the Java starter and a Lean preview for your operating system and
 processor. The starter includes the three files below. You can run this
 project without installing a Lean compiler.
@@ -17,7 +17,7 @@ on macOS or Linux. Check that `java` is on your `PATH` and keep this
 terminal open for the whole lesson.
 
 ```sh
-starter="$PWD/vh-host-0.10.0"
+starter="$PWD/vh-host-0.11.0"
 lean="$PWD/variohyve-native"
 cd "$starter/learn/projects/platform-change"
 ```

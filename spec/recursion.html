@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cd856521.js";
+            window.path_to_searchindex_js = "searchindex-694403c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2027-01-01.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.11.0. Source <code>036f38adac88</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="recursion"><a class="header" href="#recursion">Recursion</a></h1>
 <p>Recursion uses ordinary message selection and lexical captures; it requires
 no special recursive declaration form. It remains subject to
@@ -225,8 +225,11 @@ An unbound anonymous lambda has no automatically provided name for itself.</p>
 fixed admitted native program whenever the number of suspended callers
 with work left to do stays bounded. The bound holds at every point of
 execution, even if the program never returns. There is no limit on the
-number of consecutive tail calls. This profile is optional. Selection,
-effects, captures, return targets and failures agree across profiles.</p>
+number of consecutive tail calls. This profile is optional. For the same
+supplied observations, selection, effects, captures, return targets and
+failures agree across profiles. An application that inspects a
+<a href="foreign-objects.html#diagnosticmirror">diagnostic stack</a> can observe fewer
+forwarding calls under the compact profile.</p>
 <p>A call is in tail position when the caller can forward its result without
 further work. Apply this test after evaluating the receiver and arguments
 and selecting the operation.</p>
@@ -237,6 +240,10 @@ only the last arm inherits the position of the cascade.</li>
 <li>A getter that must still supply a callable has a waiting caller. Once
 the callable is selected, its invocation inherits the position of the
 original send. The same rule applies at each link of a callable chain.</li>
+<li>A <a href="foreign-objects.html#guardmirror">guard</a> or <a href="foreign-objects.html#ensuremirror">cleanup</a>
+leaves work pending while its body runs. Tail calls within one protected
+body share that protection. Installing a fresh guard on every recursive
+call can leave a growing number of failure actions pending.</li>
 <li>A lambda can capture data and an older method’s return target. The
 operand of <code>^</code> inherits tail position when the live target is reachable
 by forwarding alone. This includes a return followed by statements

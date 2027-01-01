@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cd856521.js";
+            window.path_to_searchindex_js = "searchindex-694403c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2027-01-01.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.11.0. Source <code>036f38adac88</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="formal-rules"><a class="header" href="#formal-rules">Formal Rules</a></h1>
 <p>This appendix presents a reference structural operational semantics (SOS) for
 the behavior described in the <strong>Specification</strong> chapters. Its expressions and
@@ -203,8 +203,8 @@ X=(\sigma,\Delta,H,B),\cr
 \]</p>
 <p>\(A\) contains private runtime identities; \(u\) is uninitialized storage.
 \(B\) is the boundary state, including foreign identity maps and explicit
-scalar conversion policy. Failure is carried by the active control and is
-reported at the nearest callback boundary or independent entry. Fresh identities
+scalar conversion policy. Failure is carried by the active control. A failure
+that escapes local protection reaches the nearest callback boundary or independent entry. Fresh identities
 are always distinct from existing ones. An omitted
 configuration component is unchanged; \(X[\sigma(v).p:=w]\) denotes a field
 update, not a source assignment. \(\cdot\) concatenates sequences/stacks.
@@ -394,8 +394,9 @@ only the contributor clauses permitted for an object literal.</p>
 <code>exact/0</code>; ordinary parentheses use <code>invoke/k</code>. Leading-dot sends denote an
 explicit <code>self</code> receiver; the special <code>self(args)</code> form denotes <code>publicExact</code> at
 <code>apply/k</code>. Only this source form requests that mode. The <a href="#alienexpat-transitions">foreign delivery
-rule</a> can also generate a <code>publicExact</code> control for
-a delegated selector. Generated construction sends use ordinary <code>exact</code>
+rules</a> and <a href="#guarded-completion">protected completion rules</a>
+also generate <code>publicExact</code> sends for delegation, protected bodies, failure
+actions and cleanup. Generated construction sends use ordinary <code>exact</code>
 lookup from their actual caller scope.
 Selector names and receiver forms must be derivable from the message syntax;
 parameter, local, declaration and qualifier names obey their respective source
@@ -445,7 +446,10 @@ c::={}&amp;e\mid\mathrm{val}(v)\mid\mathrm{collect}(a;\bar v;\bar e)
 <code>realize</code>. Filling its hole gives the corresponding control \(a[\bar v]\)
 used below; these names add no surface expressions. Frames appearing below are
 exhaustive for these forms: <code>Recv</code>, <code>Args</code>, <code>Bind</code>, <code>Restore</code>, <code>Done</code>, <code>Return</code>, <code>Write</code>, <code>Cache</code>,
-<code>Apply</code>, <code>Module</code>, <code>Sequence</code>, <code>WorkBind</code>, <code>WorkSequence</code>, and <code>Barrier</code>. Their fields are given by their rules; the tail is \(\kappa\).</p>
+<code>Apply</code>, <code>Module</code>, <code>Sequence</code>, <code>WorkBind</code>, <code>WorkSequence</code>, <code>Guard</code>, <code>Ensure</code>,
+<code>Resume</code>, <code>Handling</code> and <code>Barrier</code>. For unwinding and counting pending work,
+<code>Guard</code> includes its <a href="#diagnostic-delivery">diagnostic variant</a> \(\mathrm{Guard}_D\).
+The rules give the fields of each frame. The tail is \(\kappa\).</p>
 <h3 id="tail-positions-and-pending-work"><a class="header" href="#tail-positions-and-pending-work">Tail positions and pending work</a></h3>
 <p>For the <a href="recursion.html#tail-call-optimization">proper-tail-call profile</a>,
 count pending work on one native continuation from the outside inward.
@@ -465,7 +469,12 @@ operand effects, target validation and retirement.</p>
 <p>Every other waiting operation counts as local work and interrupts
 adjacency. Examples include an outstanding receiver, argument, binding,
 later cascade arm, deferred <code>Apply</code>, write, initializer completion or
-cache publication. Once consumed, that operation contributes no further
+cache publication. Each active <code>Guard</code> counts as one pending failure
+action. A diagnostic handler retains one <code>Handling</code> context until it exits.
+Each <code>Ensure</code> counts as one cleanup obligation, replaced during
+cleanup by one <code>Resume</code>. A tail call inside a protected body adds no
+further protection of its own.
+Once consumed, that operation contributes no further
 work. For fixed code, bounding suspended levels at every entry bounds live
 control on that native continuation independently of the number of
 forwarding steps. Logical homes, scopes and captures retain their ordinary
@@ -512,6 +521,8 @@ required field or language value; initializer target \(\tau\) is unrelated.</p>
 <tr><td>Callback result or failure delivered at its barrier</td><td>Callback continuation to the associated foreign invocation</td></tr>
 <tr><td>Foreign <code>done</code> or <code>fail</code> delivered</td><td>Foreign invocation to its suspended native caller with a value or failure</td></tr>
 <tr><td>Foreign <code>tailSend</code> delivered</td><td>Foreign invocation to the same native continuation with a pending public exact send or an import failure</td></tr>
+<tr><td>Foreign <code>protect</code>, <code>diagnose</code> or <code>ensure</code> delivered</td><td>Selected VM service to a native body send with one pending handler or cleanup, or an import failure on the original continuation</td></tr>
+<tr><td>Foreign <code>rethrow</code> delivered</td><td>Selected diagnostic service to its suspended native caller with the validated original report</td></tr>
 <tr><td>Independent final result or failure delivered</td><td>Native continuation to <code>idle</code></td></tr>
 <tr><td>Backend driver yields after a requested step</td><td>Native continuation to <code>idle</code>, retaining the successor for later readmission</td></tr>
 <tr><td>Resumable session exhausts its observation budget</td><td>Retain the same native continuation and its exclusive entry reservation</td></tr>
@@ -1166,7 +1177,9 @@ A source return first evaluates its operand, capturing \(h=\sigma(\rho).h\):</p>
 \]</p>
 <p>Let \(\kappa=P\cdot[\mathrm{Done}(h,w,\chi,\rho_c)]\cdot\kappa_c\), with no
 <code>Barrier</code> in \(P\). Successful delivery requires \(H(h)=\mathrm{method}\) or
-\(H(h)=\mathrm{body}\), according to \(\chi\). Let \(X’\) retire all homes in
+\(H(h)=\mathrm{body}\), according to \(\chi\). If \(P\) contains
+<code>Ensure</code> or <code>Resume</code>, take the <a href="#cleanup-on-exit">cleanup rule</a> first.
+Otherwise let \(X’\) retire all homes in
 that prefix through the target and mark its pending <code>Cache</code> frames failed with
 <code>AbandonedRealization</code>:</p>
 <p>\[
@@ -1196,7 +1209,8 @@ contributions continue. A lambda’s captured home is never dynamically rebound.
 \langle\mathrm{error}(\epsilon),\rho,\kappa\rangle_X
 \longrightarrow\langle\mathrm{abort}(\epsilon),\rho,\kappa\rangle_X.
 \]</p>
-<p>For an ordinary frame \(f\) (not <code>Barrier</code>), obtain \(X_f\) by retiring its
+<p>For an ordinary frame \(f\) other than <code>Barrier</code>, <code>Guard</code>, <code>Ensure</code> or
+<code>Resume</code>, obtain \(X_f\) by retiring its
 home if it is <code>Done</code>, or caching <code>failed(ε)</code> if it is <code>Cache</code>; otherwise
 \(X_f=X\):</p>
 <p>\[
@@ -1206,13 +1220,112 @@ home if it is <code>Done</code>, or caching <code>failed(ε)</code> if it is <co
 <p>There is no rollback, lookup retry, or revival of a retired home. Aborting a
 callback retires only frames above its barrier; the suspended caller remains
 live. Cache failure caused by a successful return does not abort that return.</p>
+<h3 id="guarded-completion"><a class="header" href="#guarded-completion">Guarded completion</a></h3>
+<p>Only the selected <a href="foreign-objects.html#guardmirror">label guard</a> can
+install \(\mathrm{Guard}(f,\rho)\). Here \(f\) is the supplied failure
+action and \(\rho\) the caller. The ordinary rules above handle
+every earlier frame. A successful answer needs no diagnostic value.</p>
+<p>\[
+\langle\mathrm{val}(v),\rho’,\mathrm{Guard}(f,\rho)::\kappa\rangle_X
+\longrightarrow\langle\mathrm{val}(v),\rho,\kappa\rangle_X.
+\]</p>
+<p>On an ordinary abort the service supplies the specified text for the
+kind of \(\epsilon\). Write \(X\vdash\mathrm{label}(\epsilon)
+\Downarrow(d,Y)\) for successful delivery of that text as value \(d\).
+The service may reuse an existing representation or create a fresh one.
+Only the representation and its boundary bookkeeping may be added.
+Existing storage, home phases and realization outcomes are preserved.
+The text alone does not determine object identity.</p>
+<p>\[
+\frac{X\vdash\mathrm{label}(\epsilon)\Downarrow(d,Y)}
+{\langle\mathrm{abort}(\epsilon),\rho’,\mathrm{Guard}(f,\rho)::\kappa\rangle_X
+\longrightarrow\langle\mathrm{send}(\mathrm{recv}(f),\mathrm{apply},
+[d],\mathrm{publicExact}),\rho,\kappa\rangle_Y}.
+\]</p>
+<p>The failure action is selected only after removal. A successful return
+discards every guard in the crossed prefix. A guard cannot be bypassed
+while evaluating a return operand, since a failed operand can leave
+the caller’s remaining statements reachable.</p>
+<p>For a <code>ForeignReturn</code> rejection, discard all guards, ensures and private
+resumptions above the responsible <code>Barrier</code> at rejection. Retire that callback’s other
+frames with the original failure. The barrier receives the rejection
+even when the callback installed a guard. A later delivery of the
+same diagnostic is ordinary. Cancellation discards the segment’s pending
+actions and transfers without further guest sends.</p>
+<h3 id="diagnostic-delivery"><a class="header" href="#diagnostic-delivery">Diagnostic delivery</a></h3>
+<p>Use the <a href="foreign-objects.html#diagnosticmirror">diagnostic grant</a> to install
+the variant \(\mathrm{Guard}_D(f,\rho)\). All guard rules apply,
+including removal on success or a crossing return and compulsory delivery
+to a callback barrier. Replace only the label delivery rule. Write
+\(r\) for the diagnostic attached to the abort and
+\(X\vdash\mathrm{issue}(r)\Downarrow(t,Y)\) for delivery of a
+fresh opaque reference and its owner association. As with label delivery,
+preserve all existing native storage, home phases and realization outcomes.</p>
+<p>\[
+\frac{X\vdash\mathrm{issue}(r)\Downarrow(t,Y)}
+{\langle\mathrm{abort}(\epsilon_r),\rho’,\mathrm{Guard}_D(f,\rho)::\kappa\rangle_X
+\longrightarrow\langle\mathrm{send}(\mathrm{recv}(f),\mathrm{apply},
+[t],\mathrm{publicExact}),\rho,\mathrm{Handling}(r)::\kappa\rangle_Y}.
+\]</p>
+<p><code>Handling</code> owns no home and cannot catch. It forwards a value unchanged
+and is discarded on ordinary abort, a validated return crossing it or
+compulsory callback rejection. It remembers the pending cause only during
+selection and execution of this handler.</p>
+<p>For a <strong>fresh</strong> failure record its original diagnostic and the available
+native invocation summaries before retirement. Retain the innermost 32
+summaries within the nearest diagnostic guard, marking omissions. If the
+current native segment has no diagnostic guard, retain no summaries and
+mark the stack truncated.</p>
+<p>In that segment find the nearest <code>Handling</code> or <code>Resume</code> of an abort.
+Prepend the new diagnostic to that pending report sequence, or to the
+empty sequence if none exists. Retain the first eight entries and mark
+any omitted suffix, preserving an earlier omission mark. A cause token
+names the remaining suffix. These annotations neither change selection
+nor turn a guard label into evidence. Resuming a pending abort,
+rethrowing an issued report and propagating a cached realization failure
+use the existing sequence directly.</p>
+<h3 id="cleanup-on-exit"><a class="header" href="#cleanup-on-exit">Cleanup on exit</a></h3>
+<p>Only the selected <a href="foreign-objects.html#ensuremirror">cleanup service</a>
+installs \(\mathrm{Ensure}(d,\rho)\). A pending transfer \(p\) is an
+existing control \(\mathrm{val}(v)\), \(\mathrm{abort}(\epsilon)\) or
+\(\mathrm{return}(h,v)\). Only the following rule can create
+\(\mathrm{Resume}(p,\rho)\). Neither frame owns a return home.</p>
+<p>For a value or abort the prefix \(P\) in the rule must be empty and
+\(Y=X\). For a return first validate the nearest target, phase and
+barrier against the entire local continuation as above. The displayed
+delimiter must lie strictly before that target, with no <code>Ensure</code> or
+<code>Resume</code> in \(P\). Retire <strong>only</strong> the homes in \(P\) and abandon
+its pending publications with <code>AbandonedRealization</code> to obtain \(Y\).
+Any guards in that prefix fall away. Validation failure takes the original
+error path without this retirement. Its subsequent abort may reach cleanup.</p>
+<p>\[
+\frac{\kappa=P\cdot[\mathrm{Ensure}(d,\rho)]\cdot K}
+{\langle p,\rho’,\kappa\rangle_X
+\longrightarrow
+\langle\mathrm{send}(\mathrm{recv}(d),\mathrm{apply},[],\mathrm{publicExact}),
+\rho,\mathrm{Resume}(p,\rho)::K\rangle_Y}.
+\]</p>
+<p>For the same prefix conditions let \(q\) be the transfer leaving
+cleanup. A normal answer restores the saved control in the <strong>current</strong>
+state. An escaping abort or valid crossing return replaces it.</p>
+<p>\[
+\frac{\kappa=P\cdot[\mathrm{Resume}(p,\rho)]\cdot K
+\qquad r=\begin{cases}p&amp;q=\mathrm{val}(w),\cr q&amp;\text{otherwise}\end{cases}}
+{\langle q,\rho’,\kappa\rangle_X
+\longrightarrow\langle r,\rho,K\rangle_Y}.
+\]</p>
+<p>Continue with the remaining suffix. The operand of a pending return is
+already a value. The target’s own completion, including the initializer
+receiver rule, still awaits delivery. Thus an intervening method is
+available to a new return from cleanup until its home is actually crossed.
+The compulsory rejection and cancellation rules above take precedence.</p>
 <h2 id="alienexpat-transitions"><a class="header" href="#alienexpat-transitions">Alien/Expat transitions</a></h2>
 <p>The adapter state <code>B</code> includes call association and admission lifetime.
 Admission serializes the native transitions of accepted callbacks.
 Each admitted callback belongs to the current foreign invocation, retains its
 suspended caller and budget, and creates the barrier below. Closing a foreign
 invocation disallows further callback actions for it and joins admitted
-descendants before delivering <code>done</code>, <code>fail</code> or <code>tailSend</code>. Host requests rejected before
+descendants before delivering any completion. Host requests rejected before
 admission do not create a native callback continuation. These rules describe the
 serialized native interaction; they do not formalize arbitrary parallel foreign
 actions, host waiting queues or a general scheduler.</p>
@@ -1260,13 +1373,21 @@ cycles, a particular deallocator or arbitrary foreign cleanup.</p>
 {\langle\mathrm{call}(\mathrm{foreignOp}(\phi,op),\bar v),\rho,\kappa\rangle_X
 \longrightarrow\langle\mathrm{foreign}(op(\phi,\bar f)),\rho,\kappa\rangle_{X[B:=B’]}}.
 \]</p>
-<p>The foreign interaction-state relation \(B\vdash\omega\leadsto(a,B’)\) has actions
-\(a::=\mathrm{done}(f)\mid\mathrm{fail}(\epsilon)\mid\mathrm{next}(\omega’)
-\mid\mathrm{send}(v,n,\bar f,\omega’)\mid\mathrm{tailSend}(g,n,\bar f)\).
-It may block or diverge; it need not be
+<p>The foreign interaction-state relation \(B\vdash\omega\leadsto(a,B’)\)
+admits the following actions.</p>
+<p>\[
+\begin{aligned}
+a::={}&amp;\mathrm{done}(f)\mid\mathrm{fail}(\epsilon)\mid\mathrm{next}(\omega’)\cr
+&amp;\mid\mathrm{send}(v,n,\bar f,\omega’)\mid\mathrm{tailSend}(g,n,\bar f)\cr
+&amp;\mid\mathrm{protect}(b,f)\mid\mathrm{diagnose}(b,f)\cr
+&amp;\mid\mathrm{rethrow}(r)\mid\mathrm{ensure}(b,d).
+\end{aligned}
+\]</p>
+<p>It may block or diverge; it need not be
 deterministic. The state \(\omega\) records foreign behavior and resumption;
 it is not the unique control token. Several suspended barriers can retain distinct
-foreign interaction states. Actions <code>done</code>, <code>fail</code> and <code>tailSend</code> below mean completion
+foreign interaction states. Actions <code>done</code>, <code>fail</code>, <code>tailSend</code>, <code>protect</code>,
+<code>diagnose</code>, <code>rethrow</code> and <code>ensure</code> below mean completion
 delivery after the admission condition above is satisfied, not the physical
 arrival of an answer from a foreign worker. Its completion rules are:</p>
 <p>\[
@@ -1282,6 +1403,39 @@ arrival of an answer from a foreign worker. Its completion rules are:</p>
 {\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
 \longrightarrow\langle\mathrm{error}(\epsilon),\rho,\kappa\rangle_{X[B:=B’]}}.
 \end{gathered}
+\]</p>
+<p>The <code>protect</code> action requires the pending <code>GuardMirror.run/2</code> grant,
+closed admission, completed descendants and checked import of the two
+actual arguments as native receivers \(b,f\). Write \(B’\) for
+the resulting settled adapter state. Any failure preparing the action
+uses the original continuation. No other operation may issue it.</p>
+<p>\[
+\frac{B\vdash\omega\leadsto(\mathrm{protect}(b,f),B’)}
+{\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
+\longrightarrow\langle\mathrm{send}(\mathrm{recv}(b),\mathrm{apply},[],\mathrm{publicExact}),
+\rho,\mathrm{Guard}(f,\rho)::\kappa\rangle_{X[B:=B’]}}.
+\]</p>
+<p>The independent <code>diagnose</code> action requires the pending <code>DiagnosticMirror.run/2</code>
+grant and the same settlement and admission checks. Use the preceding rule
+with <code>diagnose</code> in place of <code>protect</code> and \(\mathrm{Guard}_D\) in
+place of \(\mathrm{Guard}\). Only the pending <code>DiagnosticMirror.rethrow/1</code>
+grant can issue the following action after admission, settlement and
+validation of its actual token against the issuing owner. Use the exact
+associated report \(r\). Invalid evidence takes the ordinary failure
+path. No earlier callback routing obligation is reinstated.</p>
+<p>\[
+\frac{B\vdash\omega\leadsto(\mathrm{rethrow}(r),B’)}
+{\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
+\longrightarrow\langle\mathrm{abort}(\epsilon_r),\rho,\kappa\rangle_{X[B:=B’]}}.
+\]</p>
+<p>The independent <code>ensure</code> action requires the pending <code>EnsureMirror.run/2</code>
+grant and the same settlement and admission checks on the actual native
+body \(b\) and cleanup \(d\). Rejection leaves the original continuation.</p>
+<p>\[
+\frac{B\vdash\omega\leadsto(\mathrm{ensure}(b,d),B’)}
+{\langle\mathrm{foreign}(\omega),\rho,\kappa\rangle_X
+\longrightarrow\langle\mathrm{send}(\mathrm{recv}(b),\mathrm{apply},[],\mathrm{publicExact}),
+\rho,\mathrm{Ensure}(d,\rho)::\kappa\rangle_{X[B:=B’]}}.
 \]</p>
 <p>Only an operation supporting <a href="foreign-objects.html#tail-sends">tail sends</a>
 can supply <code>tailSend</code>. The following import checks the request, admits the
@@ -1336,6 +1490,12 @@ native caller observes that foreign completion after conversion; no shared fatal
 marker overrides it. Native mutations and callback-home retirement survive
 reentry, while suspended caller homes remain live until their own completion or
 failure. This does not resume the aborted callback or permit NLR crossing.</p>
+<p>When <code>fail</code> propagates a particular callback failure, keep that occurrence’s
+dispatch and authorized stack. For a fresh failure with no recorded cause,
+apply the <a href="#diagnostic-delivery">pending cause rule</a> in the receiving
+native segment. Preserve any existing cause chain. Rethrows and cached
+failures keep their chains even when empty. An independent failure follows
+the fresh rule even if its reason matches a handled callback failure.</p>
 <h3 id="conversion-failures"><a class="header" href="#conversion-failures">Conversion failures</a></h3>
 <p>Import failure has form \(!(\epsilon,\sigma’,B’)\); export failure has form
 \(!(\epsilon,B’)\), with unchanged native store. At each site the reached

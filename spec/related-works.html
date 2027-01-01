@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cd856521.js";
+            window.path_to_searchindex_js = "searchindex-694403c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2027-01-01.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.11.0. Source <code>036f38adac88</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="connections-and-comparisons"><a class="header" href="#connections-and-comparisons">Connections and Comparisons</a></h1>
 <p>Consider the send <code>flag.ifTrue(yes, no)</code> with two native lambdas as arguments.
 A native Boolean can invoke one lambda. A foreign Boolean can call it back
@@ -204,7 +204,7 @@ establish that correspondence.</li>
 <a href="https://eclipse.dev/epsilon/doc/emc/">model connectivity</a> from
 <a href="https://eclipse.dev/epsilon/doc/evl/">validation rules</a>. An assessment
 module could receive a validator that knows how to interpret the model.
-The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/02-composition-bootstrap.md">executable assessment</a> <small>(source access required)</small>
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/catalog/02-composition-bootstrap.md">executable assessment</a> <small>(source access required)</small>
 uses Java fixtures. With 11 litres per second available, the same native
 coordinator accepts revision A requiring 10 and rejects revision B
 requiring 12. Detecting a stale revision is a separate problem.</li>
@@ -222,13 +222,13 @@ roles and behaviors into virtual models. Its
 uses that vocabulary to synchronize resources. A smaller experiment isolates
 one part of federation. Can a client switch between a native algorithm and a
 foreign service without changing the question it asks?</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/07-regex-recognition.md">VarioHyve</a> <small>(source access required)</small> and
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/08-regex-fml-replication.md">Openflexo/FML</a> <small>(source access required)</small> validators each
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/catalog/07-regex-recognition.md">VarioHyve</a> <small>(source access required)</small> and
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/catalog/08-regex-fml-replication.md">Openflexo/FML</a> <small>(source access required)</small> validators each
 offer two engines. One takes a <a href="https://doi.org/10.1145/321239.321249">Brzozowski derivative (1964)</a>
 per symbol, then checks whether the residual accepts the empty word.
 The other asks <a href="https://github.com/google/re2j">RE2/J</a> for a whole-string
 match. The client sees a Boolean either way. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/experiments/regex-fml/docs/comparison.md">comparison</a> <small>(source access required)</small> covers
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/experiments/regex-fml/docs/comparison.md">comparison</a> <small>(source access required)</small> covers
 44 terms and 15 words, with a smaller command-line sample. Relative
 costs remain unmeasured.</p>
 <h2 id="objects-modules-and-reified-composition"><a class="header" href="#objects-modules-and-reified-composition">Objects, Modules and Reified Composition</a></h2>
@@ -246,7 +246,7 @@ receiver, yet the child’s public <code>f/1</code> answers <code>42</code>. An 
 during qualification would instead <a href="./message-sends.html#candidate-selection">stop the send</a>
 before the override could run.</p>
 <p>Nesting makes the precise path to an enclosing receiver observable. In the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/outer-newspeak-comparison.md#deeper-repeated-parent-diagnostic">repeated-parent example</a> <small>(source access required)</small>,
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/outer-newspeak-comparison.md#deeper-repeated-parent-diagnostic">repeated-parent example</a> <small>(source access required)</small>,
 two applications of <code>Family</code> capture origins tagged <code>7</code> and <code>42</code>. A
 <code>super.Member</code> send from the first selects the second. Its member’s
 <code>outer Origin.tag</code> therefore answers <code>42</code>. Searching the shared receiver
@@ -258,7 +258,7 @@ describe a mixin as an abstract subclass applicable to different bases.
 A <a href="./objects-and-classes.html#mixins">VarioHyve mixin application</a> takes the
 selected class’s own contribution. Its definition scope travels with it.
 Each application gets a distinct position for <code>super</code> and separate storage
-on the receiver. In the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/bootstrap/sovereign-composition/05-independent-cells.vh">two-cell example</a> <small>(source access required)</small>,
+on the receiver. In the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/bootstrap/sovereign-composition/05-independent-cells.vh">two-cell example</a> <small>(source access required)</small>,
 both cells come from <code>Cell</code>. Writing <code>left!(9)</code> leaves <code>right</code> at <code>7</code>.</p>
 <p><a href="https://scg.unibe.ch/archive/papers/Scha03aTraits.pdf">Schärli et al., <em>Traits</em> (2003), §§3.3 and 3.5</a>
 use symmetric composition with explicit resolution of conflicting methods.
@@ -268,7 +268,7 @@ selector within one position cause a collision.</p>
 <p>In <a href="https://bracha.org/jigsaw.pdf#page=65">Bracha’s <em>Jigsaw</em> (1992), §4.2.5</a>,
 renaming also changes internal uses of the name. VarioHyve changes
 <a href="./objects-and-classes.html#sovereign-publication-and-binding">publication</a>
-while preserving the original requests. In the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/bootstrap/sovereign-composition/06-publication-not-dependency.vh">following example</a> <small>(source access required)</small>,
+while preserving the original requests. In the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/bootstrap/sovereign-composition/06-publication-not-dependency.vh">following example</a> <small>(source access required)</small>,
 <code>Data.run</code> always sends <code>read</code>. The original <code>read</code> answers <code>4</code>.</p>
 <div class="table-wrapper">
 <table>
@@ -308,7 +308,7 @@ starts with an empty top activation. Constructor arguments supply its initial
 external capabilities. A module that needs a checker later can save it in a
 slot. The checker may itself hold other capabilities, so counting parameters
 cannot measure the module’s effective authority.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/02-composition-bootstrap.md">assessment fixture</a> <small>(source access required)</small> puts a
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/catalog/02-composition-bootstrap.md">assessment fixture</a> <small>(source access required)</small> puts a
 decoy <code>checker</code> both on the receiving object and in the receiving module.
 Each contributed stage still uses the checker captured from its own provider.
 The provider that defined the stage thus chooses the checker even when
@@ -403,7 +403,7 @@ agreement and no other intervening barrier.</p>
 </tbody>
 </table>
 </div>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/src/test/java/vh/vm/ForeignTailSendTest.java">handoff tests</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/src/test/java/vh/vm/ForeignTailSendTest.java">handoff tests</a> <small>(source access required)</small>
 also exercise a delegation inside an earlier callback. The earlier barrier
 still blocks the return. Before dispatching a delegated send, the runtime
 waits for admitted descendants to finish and checks the transferred
@@ -421,7 +421,7 @@ nesting. A loop can satisfy that condition while adding an element to a
 retained list at every iteration.</p>
 <p><a href="https://cakeml.org/oopsla20.pdf">Gómez-Londoño et al., <em>Do You Have Space for Dessert?</em> (2020)</a>
 connect CakeML’s intermediate cost semantics to space exhaustion in
-generated machine code. VarioHyve’s <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-gc.md#compact-metadata-collection">Lean space results</a> <small>(source access required)</small>
+generated machine code. VarioHyve’s <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/native-gc.md#compact-metadata-collection">Lean space results</a> <small>(source access required)</small>
 count specific structures. For one effectful loop, at most 108 rows across
 ten tables survive a sweep of the paused state, however the run is split
 across resumptions. More rows can remain resident between sweeps. This
@@ -431,7 +431,7 @@ leaves total host memory outside the bound.</p>
 <p><a href="https://mocs-artefacts.ensta-bretagne.fr/papers/HDR/HDR_Teodorov.pdf#page=30">Teodorov’s Gamine Semantic Language Interface (2023), §§2.2–2.3</a>
 lets tools ask for initial configurations, available actions and successors
 without embedding the rules of each language in the tool. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/iosli/composition-design.md#the-agreement-indexed-operator">Lean ioSLI model</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/iosli/composition-design.md#the-agreement-indexed-operator">Lean ioSLI model</a> <small>(source access required)</small>
 adds an explicit model parameter and a stateful coordinator. The coordinator
 chooses a route and records its decision before the participant takes a step.
 It then commits the output that came with that step’s actual successor.</p>
@@ -449,24 +449,24 @@ reference cannot guarantee immediate admission or eventual service.</p>
 <p><a href="https://arxiv.org/pdf/2010.08003v3#page=4">Bakirtzis, Fleming and Vasilakopoulou, <em>Categorical Semantics of
 Cyber-Physical Systems Theory</em> (2021), §§2–3</a>
 distinguish a diagram of connections from the behaviors assigned to its
-components. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/iosli/composition-design.md#independent-tensor-and-coherence">independent composition laws</a> <small>(source access required)</small>
+components. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/iosli/composition-design.md#independent-tensor-and-coherence">independent composition laws</a> <small>(source access required)</small>
 transport executions when independent participants are regrouped. For
 interacting participants, regrouping can change which coordinator admits a
 callback. The agreement must justify the new routing.</p>
 <p><a href="https://plv.mpi-sws.org/dimsum/paper.pdf">Sammler et al., <em>DimSum</em> (2023)</a>
 compose independently defined languages by translating events between
-them. The VarioHyve <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/README.md">boundary bridge</a> <small>(source access required)</small>
+them. The VarioHyve <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/README.md">boundary bridge</a> <small>(source access required)</small>
 connects the generic operator to native and foreign participants. It adds
 specific obligations for matching a callback to its invocation, protecting
-references and returning control. In the <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/refinement.md#source-correspondence-across-foreign-io">linked Lean host results</a> <small>(source access required)</small>,
+references and returning control. In the <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/refinement.md#source-correspondence-across-foreign-io">linked Lean host results</a> <small>(source access required)</small>,
 the source correspondence starts from a paired scalar-free state and lasts
 through the supported operations. Recording can continue beyond that point.
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/boundary/refinement.md#progress-on-infinite-schedules">Worker progress</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/refinement.md#progress-on-infinite-schedules">Worker progress</a> <small>(source access required)</small>
 requires additional assumptions including fair service and responsive
 callbacks.</p>
 <h2 id="refinement-mappings-and-auxiliary-variables"><a class="header" href="#refinement-mappings-and-auxiliary-variables">Refinement Mappings and Auxiliary Variables</a></h2>
 <h3 id="what-can-the-proof-remember"><a class="header" href="#what-can-the-proof-remember">What can the proof remember?</a></h3>
-<p>In a <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Examples/HistoryErasureExamples.lean">Lean example</a> <small>(source access required)</small>,
+<p>In a <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/VarioHyve/Semantics/Examples/HistoryErasureExamples.lean">Lean example</a> <small>(source access required)</small>,
 a block binds <code>x</code> to a lambda and then writes the same lambda back to
 <code>x</code>. Inspecting the cell at the end cannot tell us whether the second
 write happened. How can we prove that the machine performed both writes
@@ -485,16 +485,16 @@ concrete ones.</p>
 the proof can first extend the concrete state with a <strong>history variable</strong>.
 <a href="https://lamport.azurewebsites.net/pubs/auxiliary.pdf#page=19">Lamport and Merz, <em>Auxiliary Variables in TLA+</em> (2017), §3</a>
 give the rule. Hiding the variable must recover exactly the original
-behaviors. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/capability-theory/docs/verification-capabilities.md#what-the-auxiliary-and-mapping-capabilities-must-justify">Lean capability theory</a> <small>(source access required)</small>
+behaviors. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/capability-theory/docs/verification-capabilities.md#what-the-auxiliary-and-mapping-capabilities-must-justify">Lean capability theory</a> <small>(source access required)</small>
 makes both directions explicit. Every extended run must project to a legal
 run, and every legal run must admit an extension. Without the second
 condition an observer could simply omit the runs in which a write was lost.</p>
 <p>In the example, the native machine uses <code>Unit</code> for its write history.
-An <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Refinement/History/Lift.lean">external proof</a> <small>(source access required)</small>
+An <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/VarioHyve/Semantics/Refinement/History/Lift.lean">external proof</a> <small>(source access required)</small>
 extends the execution with an ordered list. The list records two writes.
 Erasing it gives back the same execution, even across pauses and failures.
 The correspondence also covers infinite paths. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-gc.md#separate-live-and-archival-correspondence">collector proofs</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/native-gc.md#separate-live-and-archival-correspondence">collector proofs</a> <small>(source access required)</small>
 can even relate identities in past writes after the collector has reclaimed
 the objects. Proof history adds no runtime roots.</p>
 <h3 id="when-does-a-mapping-exist"><a class="header" href="#when-does-a-mapping-exist">When does a mapping exist?</a></h3>
@@ -518,7 +518,7 @@ whole behavior, a history counter locates the current step and stuttering
 variables align the two executions. The proof can choose a behavior
 using knowledge of the future that a running observer lacks.</p>
 <p>These are existence results. VarioHyve constructs specific witnesses in
-Lean. For example, <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/general-tail-calls.md#independent-refinement-witnesses">tail-call optimization</a> <small>(source access required)</small>
+Lean. For example, <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/general-tail-calls.md#independent-refinement-witnesses">tail-call optimization</a> <small>(source access required)</small>
 can fold several returns into one exit. The proof relates that compact
 step to a nonempty finite sequence of ordinary steps. The machine never
 needs to compute the expanded stack.</p>
@@ -531,7 +531,7 @@ develop this approach for profilers, tracers and debuggers.
 Monitoring</em> (2016)</a>
 describe an interface between a language runtime and its monitoring tools.</p>
 <h3 id="where-did-the-callers-go"><a class="header" href="#where-did-the-callers-go">Where did the callers go?</a></h3>
-<p>In a <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Examples/TailCallMachine.lean">checked recursive example</a> <small>(source access required)</small>,
+<p>In a <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/VarioHyve/Semantics/Examples/TailCallMachine.lean">checked recursive example</a> <small>(source access required)</small>,
 after 25 steps the reference stack has six frames and the compact stack
 has one exit. Even the reference stack uses the same kind of frame to
 restore a scope after entering a block and after calling a lambda. The
@@ -542,14 +542,14 @@ information. <a href="https://webkit.org/blog/6240/ecmascript-6-proper-tail-call
 (2016)</a>
 illustrates another approach. The debugger combines the physical stack
 with a bounded log of entries, tail calls and exceptions.</p>
-<p>The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/general-tail-calls.md#debugger-authority-and-reconstructing-the-logical-stack">proposed VarioHyve debugger</a> <small>(source access required)</small>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/general-tail-calls.md#debugger-authority-and-reconstructing-the-logical-stack">proposed VarioHyve debugger</a> <small>(source access required)</small>
 would own a history variable. At each successful call it could record the
 invocation and its dynamic parent before the frame disappears, then track
 which activations each return completes or abandons. A debugger has to
 store that information as execution proceeds. It must budget the space
 and mark gaps after late attachment or truncation. Reconstructing a
 logical frame neither restores its locals nor revives its return home.</p>
-<p>Lean already proves that <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/VarioHyve/Semantics/Refinement/TailCalls/Observation.lean">erasing a passive observer</a> <small>(source access required)</small>
+<p>Lean already proves that <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/VarioHyve/Semantics/Refinement/TailCalls/Observation.lean">erasing a passive observer</a> <small>(source access required)</small>
 with a total update preserves compact execution. Even an observer that
 discards every event passes that test. A debugger would also have to
 show that the frames it displays agree with the logical calls at each
@@ -560,7 +560,7 @@ corresponding stop.</p>
 require separate authority for that intervention. The same distinction
 matters for maintenance. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD630.html">Dijkstra et al. (1978)</a>
 show how a collector can cooperate with a running program under explicit
-invariants. The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-gc.md">native Lean collector</a> <small>(source access required)</small>
+invariants. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/native-gc.md">native Lean collector</a> <small>(source access required)</small>
 works at stop-the-world collection points. Its proofs concern that schedule.</p>
 <h2 id="analysis-and-verification-of-composed-behavior"><a class="header" href="#analysis-and-verification-of-composed-behavior">Analysis and Verification of Composed Behavior</a></h2>
 <h3 id="from-source-programs-to-machine-histories"><a class="header" href="#from-source-programs-to-machine-histories">From source programs to machine histories</a></h3>
@@ -568,32 +568,32 @@ works at stop-the-world collection points. Its proofs concern that schedule.</p>
 explains how to match machines taking different numbers of steps. A proof
 about divergence must rule out an infinite sequence of unmatched steps
 that produces no observable progress.</p>
-<p>VarioHyve’s <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/proved-vm.md#initial-native-milestone-review">Lean native refinement</a> <small>(source access required)</small>
+<p>VarioHyve’s <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/proved-vm.md#initial-native-milestone-review">Lean native refinement</a> <small>(source access required)</small>
 connects an independent source semantics through lowering and emission to
 the executable machine. Under the stated entry and representation premises,
 the result covers scalar-free and native-decimal source-backed histories,
 including termination, divergence, failure, ordered writes and resumption.
 For example, after a later import an older closure must still execute
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/code-linking.md#retained-code-and-native-admission">its original code</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/code-linking.md#retained-code-and-native-admission">its original code</a> <small>(source access required)</small>.</p>
 <h3 id="which-laws-belong-to-a-library"><a class="header" href="#which-laws-belong-to-a-library">Which laws belong to a library?</a></h3>
 <p><a href="https://ifl2014.github.io/submissions/ifl2014_submission_13.pdf#page=3">Koopman, Plasmeijer and Jansen, <em>Church Encoding of Data Types Considered
 Harmful for Implementations</em>, §4.2</a>
 compare Church and Scott representations of natural numbers. VarioHyve’s
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/lib/native-numbers/README.md">Scott objects and Church closures</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/lib/native-numbers/README.md">Scott objects and Church closures</a> <small>(source access required)</small>
 expose one arithmetic interface. A Scott successor can supply its predecessor
 directly. A Church numeral iterates a step from a base.</p>
 <p>Folding over the predecessor of one must return the base without invoking
 the step. Discarding a step’s result would still leave its effects.
-The <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-library-coverage.md">library proofs</a> <small>(source access required)</small>
+The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/native-library-coverage.md">library proofs</a> <small>(source access required)</small>
 track arithmetic and callback behavior separately for each operation.</p>
 <h3 id="checking-another-implementation"><a class="header" href="#checking-another-implementation">Checking another implementation</a></h3>
 <p><a href="https://www.flux.utah.edu/paper/yang-pldi11">Yang et al., <em>Finding and Understanding Bugs in C Compilers</em> (2011)</a>
 compare implementations on generated programs with defined behavior.
-VarioHyve’s <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/execution-conformance/README.md#generated-differential-campaign">generator</a> <small>(source access required)</small>
+VarioHyve’s <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/execution-conformance/README.md#generated-differential-campaign">generator</a> <small>(source access required)</small>
 also predicts results, aliases and ordered writes independently, so it
 can catch a mistake shared by Java and Lean.</p>
-<p>The <a href="/variohyve-benchmarks/preview/versions/0.10.0/reference/conformance.html#specification-java-and-lean">Java conformance tests</a>
-share a frontend to isolate VM differences, then <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/semantics/native-artifacts.md#sequential-commands">test both frontends</a> <small>(source access required)</small>
+<p>The <a href="/variohyve-benchmarks/preview/versions/0.11.0/reference/conformance.html#specification-java-and-lean">Java conformance tests</a>
+share a frontend to isolate VM differences, then <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/native-artifacts.md#sequential-commands">test both frontends</a> <small>(source access required)</small>
 by running each one’s output on both machines.</p>
 <h3 id="reasoning-about-other-possible-executions"><a class="header" href="#reasoning-about-other-possible-executions">Reasoning about other possible executions</a></h3>
 <p><a href="https://www.cis.upenn.edu/~stevez/papers/XZHH%2B20.pdf">Xia et al., <em>Interaction Trees</em> (2020)</a>
@@ -608,7 +608,7 @@ derive analyses by transforming and bounding machine representations.
 <a href="https://plum-umd.github.io/abstracting-definitional-interpreters/">Darais et al., <em>Abstracting Definitional Interpreters</em> (2017)</a>
 show how an abstract interpreter can inherit precise call and return matching
 from its defining language. A <a href="./interpreter-design.html#connection-to-analysis-tools">VarioHyve analysis</a>
-must also account for <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/newspeak-formal-semantics-and-federation.md">foreign effects and return homes</a> <small>(source access required)</small>.
+must also account for <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/newspeak-formal-semantics-and-federation.md">foreign effects and return homes</a> <small>(source access required)</small>.
 Treating all three versions of <code>ifTrue</code> as ordinary native calls would
 miss the possible failure at the callback barrier.</p>
 

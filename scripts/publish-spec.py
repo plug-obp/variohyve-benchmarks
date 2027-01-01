@@ -10,6 +10,9 @@ from urllib.parse import quote, unquote, urlsplit
 
 REFERENCES = {
     'docs/conformance.md': 'conformance.html',
+    'docs/evals/preview-0110.md': 'vm-measurements.html',
+    'vh-source/lib/native-exceptions/README.md': 'native-exceptions.html',
+    'vh-source/lib/native-recovery/README.md': 'native-recovery.html',
     'examples/world-first/README.md': 'world-first.html',
 }
 

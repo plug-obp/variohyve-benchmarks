@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recovering an uncertain operation · VarioHyve v0.11.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<link data-version-navigation rel="stylesheet" href="../versions.css">
+<script data-version-navigation src="../versions.js" defer></script>
+</head>
+<body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.11.0" data-page="reference/native-recovery.html"><span>Preview v0.11.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.11.0</p><p>This public reference is rendered from the v0.11.0 source commit <code>036f38adac88d499824978da3190c950cc63cfad</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="recovering-an-uncertain-operation">Recovering an uncertain operation</h1>
+<p>The recorder may have written a gap report and lost the reply. The
+<a href="native-exceptions.html">exception library</a> can keep the caller
+running. <strong>Should the caller write again?</strong> The same failure can occur
+before the write. Neither case gives the caller enough evidence to decide.</p>
+<p><a href="native-recovery/Recovery.vh">Recovery</a> keeps one decision and one attempted operation
+with a surviving owner. An authorized collaborator can ask the recorder
+what happened after the original call has ended. The library never repeats
+the operation. It also works when a provider answers normally but leaves
+the outcome open.</p>
+<h2 id="one-write-two-histories">One write, two histories</h2>
+<p>Run each command in a fresh process from the extracted starter root with
+<code>bin</code> on <code>PATH</code>, or from <code>vh-source/</code> with the installed launcher on
+<code>PATH</code>. Substitute <code>variohyve-lean-cli</code> for the other VM. Each command
+sends messages to one retained <a href="native-recovery/Recording.vh">Recording</a> instance.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib --literal host-scalars \
+  --grant files --grant importModule --grant guardMirror --grant ensureMirror \
+  native-recovery/Recording.vh authorize beforeWrite <span class="hljs-built_in">caller</span> failure proceed receipt check receipt attempts
+variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib --literal host-scalars \
+  --grant files --grant importModule --grant guardMirror --grant ensureMirror \
+  native-recovery/Recording.vh authorize afterWrite <span class="hljs-built_in">caller</span> failure proceed receipt check receipt attempts
+</code></pre>
+
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Failed before writing</th>
+<th>Failed after writing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision</td>
+<td>authorized</td>
+<td>authorized</td>
+</tr>
+<tr>
+<td>Write result</td>
+<td>pending confirmation</td>
+<td>pending confirmation</td>
+</tr>
+<tr>
+<td>Caller and failure label</td>
+<td>continued, languageFailure</td>
+<td>continued, languageFailure</td>
+</tr>
+<tr>
+<td>Another <code>proceed</code>, then <code>receipt</code></td>
+<td>pending confirmation, none</td>
+<td>pending confirmation, none</td>
+</tr>
+<tr>
+<td><strong>Independent <code>check</code></strong></td>
+<td><strong>not committed</strong></td>
+<td><strong>committed</strong></td>
+</tr>
+<tr>
+<td>Receipt and number of attempts</td>
+<td>none, once</td>
+<td>original receipt (<code>@1</code>), once</td>
+</tr>
+</tbody>
+</table>
+<p>Try <code>withhold authorize proceed check attempts</code>. The first decision
+stands. Neither the write nor the inquiry runs. These are local models
+of two recorder histories. The driver plays all roles to expose the
+difference. In an application the assembler distributes the grants.</p>
+<h2 id="assemble-one-case">Assemble one case</h2>
+<p>Given a source root of <code>lib</code>, load the two ordinary modules once.</p>
+<pre><code class="hljs language-vh"><span class="hljs-keyword">let</span> exceptions = importModule(files<span class="hljs-title">.resolve</span>(<span class="hljs-string">&quot;native-exceptions/Exceptions.vh&quot;</span>),
+    guardMirror, ensureMirror);
+<span class="hljs-keyword">let</span> recovery = importModule(files<span class="hljs-title">.resolve</span>(<span class="hljs-string">&quot;native-recovery/Recovery.vh&quot;</span>), exceptions);
+<span class="hljs-keyword">let</span> report = recovery<span class="hljs-title">.open</span>(operation,
+    <span class="hljs-keyword">fun</span>(key) { recovery<span class="hljs-title">.committed</span>(recorder<span class="hljs-title">.write</span>(key)) },
+    <span class="hljs-keyword">fun</span>(key) { recorder<span class="hljs-title">.status</span>(key) });
+coordinator<span class="hljs-title">.distribute</span>(report<span class="hljs-title">.choice</span>, report<span class="hljs-title">.work</span>, report<span class="hljs-title">.view</span>, report<span class="hljs-title">.inquiry</span>)
+</code></pre>
+
+<p>This adapter assumes that a normal <code>write</code> result is a receipt and
+<code>status</code> answers with the native evidence protocol below. Keep the whole
+case and the two underlying service grants private to trusted assembly.
+Bind the operation and its two adapters together. Use a stable key that
+both providers interpret as the same operation under the same terms.</p>
+<table>
+<thead>
+<tr>
+<th>Give out</th>
+<th>What it permits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report.choice</code></td>
+<td><code>authorize</code> or <code>withhold</code>. Every later choice returns the first decision. A decision alone issues no request.</td>
+</tr>
+<tr>
+<td><code>report.work</code></td>
+<td><code>proceed</code> issues the authorized request once. Before authorization, during a call and after the first attempt it only returns status.</td>
+</tr>
+<tr>
+<td><code>report.view</code></td>
+<td><code>status</code> reads a snapshot without calling either service.</td>
+</tr>
+<tr>
+<td><code>report.inquiry</code></td>
+<td><code>check</code> consults the bound provider only while confirmation is outstanding and no request is running. An inconclusive inquiry can be followed by another explicit check.</td>
+</tr>
+</tbody>
+</table>
+<p>These are transferable capabilities. Pass only the appropriate object to
+each participant. The whole case also offers <code>receiptOr(absent)</code>,
+<code>writeFailureOr(absent)</code> and <code>inquiryFailureOr(absent)</code>. Pass a zero-argument
+fallback, for example <code>report.receiptOr(fun { unavailable })</code>. The owner
+keeps the original receipt reference and the latest failure label at each
+site, even after a later successful inquiry. A status grants none of them.</p>
+<p>Each role returns an ordinary object. Send <code>status.visit(visitor)</code> to
+select the corresponding zero-argument method. The six selectors are
+<code>waiting</code>, <code>authorized</code>, <code>withheld</code>, <code>pending</code>, <code>committed</code> and
+<code>notCommitted</code>. See the <code>names</code> visitor in <a href="native-recovery/Recording.vh">Recording</a>.
+The choice facet reports the decision, even if execution has since advanced.</p>
+<h3 id="what-may-settle-the-case">What may settle the case?</h3>
+<p>Both adapters take the same key. After any foreign call, translate the
+answer into one of these <strong>native</strong> replies before returning.</p>
+<table>
+<thead>
+<tr>
+<th>Adapter reply</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recovery.committed(receipt)</code></td>
+<td>This operation took effect. Preserve its receipt, even if it looks like a failure label.</td>
+</tr>
+<tr>
+<td><code>recovery.notCommitted</code></td>
+<td>It did not take effect <strong>and cannot still do so</strong>. A missing log row alone rarely establishes this.</td>
+</tr>
+<tr>
+<td><code>recovery.unknown</code></td>
+<td>There is no conclusive evidence yet. Keep the case pending.</td>
+</tr>
+</tbody>
+</table>
+<p>The owner marks the case pending and disables both sends before calling
+out. Re-entry sees pending. A guard contains a delivered failure, and
+cleanup enables inquiry again on an unresolved native exit, including
+a crossing lexical return. A conclusive answer closes both paths. The
+reply's <code>match</code> uses local exits to choose an update. A missing operation
+can fail, a matcher selecting nothing leaves the case pending, and a
+retained callback cannot settle it later. Calling those exits from behind
+an active Alien barrier would violate the callback agreement.</p>
+<h2 id="when-a-successful-reply-leaves-work-open">When a successful reply leaves work open</h2>
+<p><a href="native-recovery/Simulation.vh">Simulation</a> has a budget for one booking. The primary
+simulator returns <code>unknown</code> normally. Its eventual refusal permits the
+integrator to commission a <strong>different operation</strong> with a standby provider.
+The worker cannot make that decision, and an inquiry alone cannot make it.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib --literal host-scalars \
+  --grant files --grant importModule --grant guardMirror --grant ensureMirror \
+  native-recovery/Simulation.vh submit decideBackup declined decideBackup inquire runBackup decideBackup runBackup bookedBy
+</code></pre>
+
+<p>Both early decisions say <code>&quot;wait for evidence&quot;</code>. After inquiry the first
+<code>runBackup</code> still says <code>&quot;no mandate&quot;</code>. Only the next decision authorizes
+the standby booking. Replace <code>declined</code> with <code>accepted</code> in a fresh run.
+The inquiry now supplies the primary receipt and the standby remains
+unauthorized. In either history a booked simulator still owes its report.</p>
+<h2 id="scope-and-next-cases">Scope and next cases</h2>
+<p>This first library assumes sequential execution, a live owner, trusted
+adapters and one case per business operation. Two calls to <code>open</code> create
+two independent cases even with the same key. Nothing here provides
+durable deduplication, a timeout, rollback, crash recovery or a guarantee
+that an inquiry eventually succeeds. The <a href="native-exceptions.html#run-cleanup-on-exit">cleanup limits</a>
+also apply. The owner decides when to retire the case and its references.</p>
+<p>Use <a href="native-recovery/Checks.vh">the checks</a> and <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/tests/common_launch.py" title="Private source repository; access required">launcher histories</a>
+to examine re-entry, failed inquiries, withheld authority, expired callbacks
+and receipt identity. These are executable tests. The
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/recovery-agreements.md#what-would-justify-implementation" title="Private source repository; access required">agreement roadmap</a>
+also calls for proofs and trials with independent services, competing
+commitments and lost replies. To evaluate an 80% target, sample actual
+workflows, count how many can meet their safety and progress requirements
+with these grants, and record which missing agreements block the rest.
+The examples establish no coverage percentage.</p>
+</main>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.11.0</p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/lib/native-recovery/README.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

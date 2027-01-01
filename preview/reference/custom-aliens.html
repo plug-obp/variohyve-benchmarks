@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bring your own Alien package · VarioHyve v0.10.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bring your own Alien package · VarioHyve v0.11.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
 <link data-version-navigation rel="stylesheet" href="../versions.css">
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.10.0" data-page="reference/custom-aliens.html"><span>Preview v0.10.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.11.0" data-page="reference/custom-aliens.html"><span>Preview v0.11.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.10.0</p><p>This public reference is rendered from the v0.10.0 source commit <code>2325d058e4b494442e4976e92fac42ec9b0b07d9</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="bring-your-own-alien-package">Bring your own Alien package</h1>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.11.0</p><p>This public reference is rendered from the v0.11.0 source commit <code>036f38adac88d499824978da3190c950cc63cfad</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="bring-your-own-alien-package">Bring your own Alien package</h1>
 <p>A provider does not need to be shipped by VarioHyve or registered in host code.
 The current folder convention loads Java providers implementing the public
 <code>ForeignObject</code> boundary API. The provider adapts its foreign library; the native
@@ -61,7 +61,7 @@ jar --create --file <span class="hljs-string">&quot;<span class="hljs-variable">
 entries with <code>;</code> instead of <code>:</code>. Java 23+ supplies <code>javac</code> and <code>jar</code>. Compile
 against the API in <code>lib/*</code>. <strong>Never bundle the boundary API.</strong> The loader
 shares that API and isolates implementation classes. Ordinary providers need
-no VM runtime. A <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/examples/interop/native-world/README.md#lean-caller-java-world" title="Private source repository; access required">package that runs a VarioHyve world</a>
+no VM runtime. A <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/examples/interop/native-world/README.md#lean-caller-java-world" title="Private source repository; access required">package that runs a VarioHyve world</a>
 includes its own evaluator and parser dependencies, excluding <code>vh.vm.boundary</code>.
 The installed SDK already provides this JAR. Use <code>packages.world(path).java(folder)</code>
 or <code>packages.module(path).java(folder)</code> to seal <code>.vh</code> sources with it.</p>
@@ -141,4 +141,4 @@ tools installation and foreign source files are not needed at runtime. Both the
 CLI archive journey (<code>--custom-alien</code>) and real VSIX journey exercise this case,
 including a changed dependency pin and removal of the producing tools/project.</p>
 </main>
-<footer class="wrap"><p>Supplemental reference · VarioHyve v0.10.0</p><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/CUSTOM-ALIENS.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.11.0</p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-packaging/CUSTOM-ALIENS.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

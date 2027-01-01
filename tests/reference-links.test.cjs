@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { referenceTarget, assignHeadingIds } = require('../scripts/render-reference.cjs');
+const { referenceTarget, assignHeadingIds, linkStarterGuides } = require('../scripts/render-reference.cjs');
 const commit = 'a'.repeat(40);
 
 test('0.10.0 links only the published migration and provider measurements to the public site', () => {
@@ -13,6 +13,62 @@ test('0.10.0 links only the published migration and provider measurements to the
   assert.deepEqual(changelog(migration), { href: '../#upgrading-an-existing-deployment', privateSource: false });
   assert.equal(changelog(measurements, '0.9.0').privateSource, true);
   assert.equal(changelog('docs/benchmarking.md#other').privateSource, true);
+  assert.deepEqual(changelog(measurements, '0.11.0'), changelog(measurements));
+  assert.deepEqual(changelog(migration, '0.11.0'), {
+    href: '/variohyve-benchmarks/preview/versions/0.10.0/#upgrading-an-existing-deployment', privateSource: false
+  });
+});
+
+test('starter library guides preserve cross-links and publish only reviewed inputs from 0.11.0', () => {
+  const exceptions = 'vh-source/lib/native-exceptions/README.md';
+  const recovery = 'vh-source/lib/native-recovery/README.md';
+  const from = (file, href) => referenceTarget(href, '0.11.0', commit, file);
+  assert.deepEqual(from(exceptions, '../native-recovery/README.md#one-write-two-histories'),
+    { href: 'native-recovery.html#one-write-two-histories', privateSource: false });
+  assert.deepEqual(from(recovery, '../native-exceptions/README.md#run-cleanup-on-exit'),
+    { href: 'native-exceptions.html#run-cleanup-on-exit', privateSource: false });
+  for (const [file, folder] of [[exceptions, 'native-exceptions'], [recovery, 'native-recovery']]) {
+    assert.deepEqual(from(file, 'Checks.vh'), { href: folder + '/Checks.vh', privateSource: false });
+    assert.equal(from(file, 'Unreleased.vh').privateSource, true);
+    assert.equal(referenceTarget(file, '0.10.0', commit, 'CHANGELOG.md').privateSource, true);
+    assert.equal(referenceTarget('Checks.vh', '0.10.0', commit, file).privateSource, true);
+  }
+  assert.equal(from(recovery, '../../../scripts/tests/common_launch.py').privateSource, true);
+});
+
+test('changelog and evidence link inline starter paths without changing examples or existing links', () => {
+  class Token {
+    constructor(type, content) { Object.assign(this, { type, content }); }
+    attrSet(key, value) { this[key] = value; }
+  }
+  for (const file of ['CHANGELOG.md', 'docs/release-evidence.md']) {
+    const code = new Token('code_inline', 'lib/native-exceptions/README.md');
+    const link = [new Token('link_open'), code, new Token('link_close')];
+    const unrelated = new Token('code_inline', 'lib/unreleased');
+    const paragraph = { type: 'inline', children: [code, ...link, unrelated] };
+    const fence = new Token('fence', 'lib/native-exceptions/README.md');
+    linkStarterGuides([paragraph, fence], Token, file);
+    const [opening, label, closing, ...remaining] = paragraph.children;
+    assert.deepEqual(referenceTarget(opening.href, '0.11.0', commit, file),
+      { href: 'native-exceptions.html', privateSource: false });
+    assert.equal(label, code);
+    assert.equal(closing.type, 'link_close');
+    assert.deepEqual(remaining, [...link, unrelated]);
+    assert.equal(fence.content, 'lib/native-exceptions/README.md');
+  }
+});
+
+test('the 0.11.0 VM audit links public guides and identifies its measured private revisions', () => {
+  const file = 'docs/evals/preview-0110.md';
+  assert.deepEqual(referenceTarget(file + '#vm-cost-checks', '0.11.0', commit, 'CHANGELOG.md'),
+    { href: 'vm-measurements.html#vm-cost-checks', privateSource: false });
+  assert.equal(referenceTarget(file, '0.10.0', commit, 'CHANGELOG.md').privateSource, true);
+  assert.deepEqual(referenceTarget('../../vh-packaging/GETTING-STARTED.md#upgrading-from-0100', '0.11.0', commit, file),
+    { href: 'getting-started.html#upgrading-from-0100', privateSource: false });
+  const measured = 'https://github.com/plug-obp/variohyve/commit/' + 'b'.repeat(40);
+  assert.deepEqual(referenceTarget(measured, '0.11.0', commit, file), { href: measured, privateSource: true });
+  const publicSite = 'https://github.com/plug-obp/variohyve-benchmarks/releases';
+  assert.equal(referenceTarget(publicSite, '0.11.0', commit, file).privateSource, false);
 });
 
 test('specification and tutorial references resolve to public pages', () => {

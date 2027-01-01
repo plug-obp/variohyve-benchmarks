@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Raising problems, catching failures and running cleanup · VarioHyve v0.11.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<link data-version-navigation rel="stylesheet" href="../versions.css">
+<script data-version-navigation src="../versions.js" defer></script>
+</head>
+<body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.11.0" data-page="reference/native-exceptions.html"><span>Preview v0.11.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.11.0</p><p>This public reference is rendered from the v0.11.0 source commit <code>036f38adac88d499824978da3190c950cc63cfad</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="raising-problems-catching-failures-and-running-cleanup">Raising problems, catching failures and running cleanup</h1>
+<p><a href="native-exceptions/Exceptions.vh">Exceptions</a> supports the familiar local flow of throw,
+catch and finally on Java and Lean. The caller chooses two things separately.
+Which application problems may the body raise to this handler? Can the
+caller also discard the whole task on an unexpected runtime failure?
+Choose a guard when constructing the library. <code>guardMirror</code> delivers
+only a category. The <a href="native-exceptions/Diagnostics.vh">diagnostic adapter</a> lets the
+handler inspect and propagate an individual VM failure. Both modules
+use scalar-free source and need no kernel.</p>
+<p>Run the shell examples from the extracted starter root with its <code>bin</code>
+directory on <code>PATH</code>. In a source checkout, put the installed launcher on
+<code>PATH</code> and run the same commands from <code>vh-source/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tryCatch(body, failed)</code></td>
+<td>A failed task has a fallback.</td>
+</tr>
+<tr>
+<td><code>tryFinally(body, cleanup)</code></td>
+<td>Release something even when failure or a return leaves the task.</td>
+</tr>
+<tr>
+<td><code>tryCatchFinally(body, failed, cleanup)</code></td>
+<td>The fallback can use the resource before cleanup.</td>
+</tr>
+<tr>
+<td><code>attempt(body, raised)</code></td>
+<td>Give the body a scoped <code>raise</code> function. Leave unexpected runtime failures to the caller.</td>
+</tr>
+<tr>
+<td><code>tryCatch(body, raised, failed)</code></td>
+<td>Give the body <code>raise</code>. Handle a domain object and a runtime failure separately.</td>
+</tr>
+<tr>
+<td><code>tryCatchFinally(body, raised, failed, cleanup)</code></td>
+<td>Run cleanup after the body or whichever handler ran.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>fun { ... }</code> for a plain body and <code>fun(raise) { ... }</code> for a body
+that receives the exit. Each handler takes one argument. Cleanup takes none.</p>
+<h2 id="raise-and-forward-an-application-problem">Raise and forward an application problem</h2>
+<p>A decoder detects a missing unit. It can stop immediately and send the
+original problem to the caller's chosen handler.</p>
+<pre><code class="hljs language-vh">exceptions<span class="hljs-title">.attempt</span>(
+    <span class="hljs-keyword">fun</span>(raise) { decoder<span class="hljs-title">.read</span>(raise) },
+    <span class="hljs-keyword">fun</span>(issue) { issue<span class="hljs-title">.field</span> })
+</code></pre>
+
+<p>Inside <code>read(raise)</code>, calling <code>raise(problem)</code> leaves the read. The
+handler's result replaces the <strong>whole attempt</strong>. Returning <code>problem</code>
+normally skips the handler. A missing send in the decoder propagates
+with its original diagnostic. No guard is installed by <code>attempt</code>.</p>
+<p>Use ordinary issue protocols for selective handling. In
+<a href="native-exceptions/RaiseChecks.vh">RaiseChecks</a>, a missing unit selects the first branch
+of <code>whenMissingUnit</code>. An invalid reading selects the second and passes
+itself to the outer owner, preserving identity.</p>
+<pre><code class="hljs language-vh">exceptions<span class="hljs-title">.attempt</span>(<span class="hljs-keyword">fun</span>(forward) {
+    exceptions<span class="hljs-title">.tryCatchFinally</span>(
+        <span class="hljs-keyword">fun</span>(raise) { decoder<span class="hljs-title">.read</span>(raise) },
+        <span class="hljs-keyword">fun</span>(issue) { issue<span class="hljs-title">.whenMissingUnit</span>(<span class="hljs-keyword">fun</span>(field) { <span class="hljs-string">&quot;L/s&quot;</span> }, forward) },
+        <span class="hljs-keyword">fun</span>(label) { unavailable },
+        <span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.close</span> })
+}, <span class="hljs-keyword">fun</span>(issue) { owner<span class="hljs-title">.review</span>(issue) })
+</code></pre>
+
+<p>Both handlers run outside the body's guard, after its <code>raise</code> has
+expired. An error in one handler cannot select its sibling. Forwarding
+leaves through <code>reader.close</code> before <code>owner.review</code> runs. Put a
+<code>tryFinally</code> <strong>inside</strong> the body to close something before either handler.
+The runnable decoder does both.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant files --grant importModule --grant guardMirror --grant ensureMirror \
+  RaiseChecks.vh missingUnit earlier previous last badReading asValue forwardReading first earlier previous last
+</code></pre>
+
+<p>Expect <code>&quot;L/s&quot;</code>, then <code>&quot;close&quot; &quot;flow&quot; &quot;finish&quot;</code>. The next three results
+all denote the same invalid reading. Only the raised one follows the
+path <code>&quot;close&quot; &quot;forward&quot; &quot;finish&quot; &quot;owner&quot;</code>. Try <code>fault earlier previous last</code>
+to see <code>&quot;languageFailure&quot;</code> and <code>&quot;close&quot; &quot;fault&quot; &quot;finish&quot;</code>.</p>
+<h2 id="how-close-is-this-to-conventional-exceptions">How close is this to conventional exceptions?</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What the caller can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An application wants to throw, catch selectively or rethrow</td>
+<td>Pass <code>raise</code> to cooperating code. Handle an agreed object or call an explicitly retained outer exit. The issue can contain context or a cause. Sharing it also shares its public capabilities.</td>
+</tr>
+<tr>
+<td>A callee has no exit parameter</td>
+<td>It cannot throw an arbitrary object to a dynamically nearest handler. There is no ambient exception class or checked <code>throws</code> declaration. A domain issue supplies its own context.</td>
+</tr>
+<tr>
+<td>Missing selector, wrong arity, uninitialized read, hole, failed construction or member realization, dead or premature return</td>
+<td>The plain guard selects <code>failed(&quot;languageFailure&quot;)</code>. The diagnostic adapter supplies a report with a specific reason. A valid crossing <code>^</code> skips both handlers.</td>
+</tr>
+<tr>
+<td>Arithmetic, I/O or another provider operation</td>
+<td>Its agreement determines whether it returns a value or delivers a failure. The <a href="/variohyve-benchmarks/spec/foreign-objects.html#guardmirror">guard</a> supplies one of <code>languageFailure</code>, <code>foreignFailure</code>, <code>conversion</code>, <code>ownership</code> or <code>executionPolicy</code>. A failure handled privately by the provider never arrives.</td>
+</tr>
+<tr>
+<td>Catch a particular VM diagnostic or let it propagate</td>
+<td>Use <a href="#catch-a-specific-vm-diagnostic"><code>diagnostics.on</code></a>. An unmatched reason propagates unchanged. A handler can explicitly send <code>report.rethrow</code>.</td>
+</tr>
+<tr>
+<td>Inspect the stack or find an earlier failure</td>
+<td>Use the <a href="#inspect-the-stack-and-causes">report</a>. Fresh failures in a diagnostic handler or during propagation through cleanup acquire an automatic cause.</td>
+</tr>
+<tr>
+<td>Source or launch rejected before entry, suspended budget, cancellation, host loss or compulsory callback rejection</td>
+<td>These follow their own control rules. A pause preserves pending work. See the <a href="#run-cleanup-on-exit">cleanup limits</a>.</td>
+</tr>
+<tr>
+<td>A remote request may already have taken effect</td>
+<td>Use <a href="native-recovery.html">Recovery</a> to preserve the decision while the operation awaits confirmation. A failure label cannot establish whether a write happened.</td>
+</tr>
+</tbody>
+</table>
+<p>The scoped exit uses two <a href="/variohyve-benchmarks/spec/literals.html#early-return-with-">lexical return homes</a>.
+It can cross cooperating native helpers, including nested guards. Saving
+the function does not extend its home. Calling it after the body exits
+fails with <code>deadContext</code>. Never pass it through an active foreign callback
+barrier or to code that has not agreed to abandon the intervening work.</p>
+<h2 id="catch-a-specific-vm-diagnostic">Catch a specific VM diagnostic</h2>
+<p>Supply the extra authority only where the caller should see failure
+details. The adapter implements the same <code>run(body, failed)</code> protocol as
+the plain guard. Choose <strong>one</strong> of them as the first input to <code>Exceptions</code>.
+With the adapter, every runtime failure handler receives a report.
+The application handler still receives exactly what the body raised.
+Install the diagnostic grant before starting the task. Publishing it
+later cannot recreate evidence the owner never captured.</p>
+<pre><code class="hljs language-vh"><span class="hljs-keyword">let</span> diagnostics = importModule(files<span class="hljs-title">.resolve</span>(<span class="hljs-string">&quot;Diagnostics.vh&quot;</span>), diagnosticMirror);
+<span class="hljs-keyword">let</span> exceptions = importModule(files<span class="hljs-title">.resolve</span>(<span class="hljs-string">&quot;Exceptions.vh&quot;</span>), diagnostics, ensureMirror);
+exceptions<span class="hljs-title">.tryCatchFinally</span>(
+    <span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.read</span> },
+    diagnostics<span class="hljs-title">.on</span>(<span class="hljs-string">&quot;messageNotUnderstood&quot;</span>, <span class="hljs-keyword">fun</span>(report) { <span class="hljs-string">&quot;unavailable&quot;</span> }),
+    <span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.close</span> })
+</code></pre>
+
+<p><code>on</code> builds an ordinary one-argument handler. It compares the exact,
+case-sensitive reason text. A normal answer of <code>&quot;messageNotUnderstood&quot;</code>
+is still a success. Protect a small task. A missing send <strong>inside</strong>
+<code>read</code> can have the same reason as a missing <code>read</code> operation.
+The reported selector and arity describe the failed send when available.
+For example, lookup of an absent <code>read/1</code> can give <code>messageNotUnderstood</code>
+even when <code>read/0</code> exists. Use <code>arityMismatch</code> only when the operation
+actually reports it.</p>
+<p>Try the <a href="native-exceptions/DiagnosticChecks.vh">reader fixture</a>. Its <code>read/0</code> sends
+<code>reading/1</code> once. The result is <code>&quot;unavailable&quot;</code>, then <code>&quot;languageFailure&quot;</code>,
+<code>&quot;messageNotUnderstood&quot;</code>, <code>&quot;reading&quot;</code>, <code>1</code>, <code>&quot;method&quot;</code>, <code>&quot;read/0&quot;</code>,
+<code>&quot;once&quot;</code> and <code>&quot;closed&quot;</code>.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant files --grant importModule --grant diagnosticMirror --grant ensureMirror \
+  DiagnosticChecks.vh fallback kind reason selector arity firstRole firstLabel calls status
+</code></pre>
+
+<p>For ordered catches, pass the next handler as the third argument.
+The final two-argument <code>on</code> propagates any other reason. A misspelled
+name also takes this path. Use the <a href="#reason-names">reason reference</a>.</p>
+<pre><code class="hljs language-vh">exceptions<span class="hljs-title">.tryCatch</span>(<span class="hljs-keyword">fun</span> { decoder<span class="hljs-title">.read</span> },
+    diagnostics<span class="hljs-title">.on</span>(<span class="hljs-string">&quot;uninitialized&quot;</span>, <span class="hljs-keyword">fun</span>(report) { <span class="hljs-string">&quot;not ready&quot;</span> },
+        diagnostics<span class="hljs-title">.on</span>(<span class="hljs-string">&quot;hole&quot;</span>, <span class="hljs-keyword">fun</span>(report) { <span class="hljs-string">&quot;unfinished&quot;</span> })))
+</code></pre>
+
+<h3 id="reason-names">Reason names</h3>
+<p>Match the exact text of <code>report.reason</code>. An embedding can supply additional
+reasons, such as Java's <code>ownershipViolation</code> or <code>foreignRejection</code>. Let
+unknown reasons propagate. A suspension, compulsory callback rejection
+or rejection before entry has its own control rules.</p>
+<table>
+<thead>
+<tr>
+<th>Origin</th>
+<th>Names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispatch and evaluation</td>
+<td><code>messageNotUnderstood</code>, <code>arityMismatch</code>, <code>invalidReceiver</code>, <code>invalidOuter</code>, <code>uninitialized</code>, <code>hole</code>, <code>unsupported</code></td>
+</tr>
+<tr>
+<td>Construction and realization</td>
+<td><code>invalidContributor</code>, <code>invalidDeclaration</code>, <code>cyclicRealization</code>, <code>abandonedRealization</code></td>
+</tr>
+<tr>
+<td>Return</td>
+<td><code>deadContext</code>, <code>prematureCompletion</code>, <code>invalidReturn</code></td>
+</tr>
+<tr>
+<td>Composition</td>
+<td><code>invalidSelector</code>, <code>absentExposureSource</code>, <code>absentPublicTarget</code>, <code>absentPublicAnchor</code>, <code>arityMismatch</code>, <code>duplicateExposureKey</code>, <code>duplicateBindingKey</code>, <code>outputCollision</code></td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td><code>conversionFailed</code>, <code>foreignExecutionFailure</code>, <code>foreignResolutionFailure</code>, <code>invalidModule</code>, <code>invalidLifetimeEvidence</code>, <code>admissionRejected</code>, <code>callbackLimitExceeded</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="rethrow-the-original-diagnostic">Rethrow the original diagnostic</h2>
+<p>Send <code>report.rethrow</code> to propagate after recording a failure. The VM
+keeps the original reason, dispatch evidence, captured stack and causes.
+This works even in a later call in the same live session. It neither
+repeats the failed work nor adds a self-cause. Any new failure in the
+recording step has its own diagnostic.</p>
+<pre><code class="hljs language-vh">exceptions<span class="hljs-title">.tryCatch</span>(<span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.read</span> }, <span class="hljs-keyword">fun</span>(report) {
+    audit<span class="hljs-title">.record</span>(report<span class="hljs-title">.reason</span>);
+    report<span class="hljs-title">.rethrow</span>
+})
+</code></pre>
+
+<p>In this example the inner catch accepts only <code>hole</code>. Cleanup runs and
+the outer handler receives the original miss. <code>again</code> rethrows the saved
+report to another guard. Both show <code>&quot;messageNotUnderstood&quot;</code> at <code>&quot;reading&quot;</code>.
+The remaining answers are <code>&quot;none&quot;</code>, <code>&quot;once&quot;</code> and <code>&quot;closed&quot;</code>. Add <code>rethrow</code>
+at the end to see the uncaught failure and exit status 1.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant files --grant importModule --grant diagnosticMirror --grant ensureMirror \
+  DiagnosticChecks.vh unmatched selector again selector cause calls status
+</code></pre>
+
+<h2 id="inspect-the-stack-and-causes">Inspect the stack and causes</h2>
+<table>
+<thead>
+<tr>
+<th>Report send</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code>, <code>reason</code></td>
+<td>Broad guard label and specific VM reason.</td>
+</tr>
+<tr>
+<td><code>selector</code>, <code>arity</code></td>
+<td>Failed send, or <code>&quot;&quot;</code> and <code>-1</code> when unavailable.</td>
+</tr>
+<tr>
+<td><code>whenReason(name, yes, no)</code></td>
+<td>Call the matching or alternative action with this report.</td>
+</tr>
+<tr>
+<td><code>frameCount</code>, <code>frameRole(i)</code>, <code>frameLabel(i)</code></td>
+<td>At most 32 native frames, innermost first. Use indices from 0 through count minus one. Invalid indices fail with <code>conversionFailed</code>.</td>
+</tr>
+<tr>
+<td><code>truncated</code></td>
+<td>1 when stack detail was omitted, otherwise 0. Compact calls can retire frames. Embeddings can restrict capture further.</td>
+</tr>
+<tr>
+<td><code>causeOr(absent)</code></td>
+<td>Immediate older report if present. Otherwise invoke the zero-argument fallback.</td>
+</tr>
+<tr>
+<td><code>causesTruncated</code></td>
+<td>1 when older causes were dropped. At most eight reports including this one are kept.</td>
+</tr>
+<tr>
+<td><code>rethrow</code></td>
+<td>Leave with this failure, including when this is an older report.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>report.causeOr(fun { ^ &quot;none&quot; }).reason</code> inside a method to return
+the older reason or leave with <code>&quot;none&quot;</code>. Each new failure records the
+nearest pending diagnostic when it arises. A successful handler ends
+that association. The plain label guard does not establish a diagnostic
+handler context. An ordinary value or a crossing return carries no
+failure to chain. Two distinct failures with identical reasons still
+produce two reports.</p>
+<p>The next command fails while reading, reaches a hole in the handler,
+then fails closing the reader. Expect <code>&quot;messageNotUnderstood&quot;</code> at
+<code>&quot;closeReader&quot;</code>, caused by <code>&quot;hole&quot;</code>, originally <code>&quot;messageNotUnderstood&quot;</code>.
+Rethrowing the immediate cause gives <code>&quot;hole&quot;</code> and its own earlier site
+<code>&quot;reading&quot;</code>.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant files --grant importModule --grant diagnosticMirror --grant ensureMirror \
+  DiagnosticChecks.vh chain selector cause original rethrowCause priorSelector
+</code></pre>
+
+<p><strong>Treat a report as a capability.</strong> It permits disclosure of operation
+names and rethrow in the issuing session. Send only <code>kind</code> or <code>reason</code> to
+someone who needs a label. Stack inspection is limited to the protected
+native computation. It gives no locals, arguments, receivers, host stack,
+source excerpts or way to resume the failed expression.</p>
+<h2 id="replace-one-failed-task">Replace one failed task</h2>
+<p>Protect just the work that may be discarded, such as a single preview.</p>
+<pre><code class="hljs language-vh">exceptions<span class="hljs-title">.tryCatch</span>(
+    <span class="hljs-keyword">fun</span> { renderer<span class="hljs-title">.make</span>(item) },
+    <span class="hljs-keyword">fun</span>(problem) { placeholder })
+</code></pre>
+
+<p>With the plain guard the handler receives a label only on a delivered failure. The
+body can return any ordinary value, including a lambda or the same text
+as a failure label. A catch also covers a bug inside the renderer. If
+“no preview” is an expected answer, consider returning it directly.
+Catching a failure cannot establish whether external work committed,
+undo writes or authorize a retry.</p>
+<h2 id="supply-a-value-and-keep-decoding">Supply a value and keep decoding</h2>
+<p>Return an explicit outcome when the caller can decide afterward. When
+the decision has to be made inside the computation, pass a function to
+the component that encounters the problem. In <a href="native-exceptions/Checks.vh">Checks</a>,
+<code>decode(ask)</code> evaluates <code>let unit = ask(problem)</code> and keeps decoding
+if it gets an answer. One caller supplies <code>&quot;L/s&quot;</code>. Another can leave
+the assessment with the original problem object.</p>
+<pre><code class="hljs language-vh"><span class="hljs-keyword">pub</span> <span class="hljs-title">deferUnit</span> {
+    exceptions<span class="hljs-title">.tryFinally</span>(
+        <span class="hljs-keyword">fun</span> { <span class="hljs-title">decode</span>(<span class="hljs-keyword">fun</span>(issue) { <span class="hljs-keyword">^</span> issue }) },
+        <span class="hljs-keyword">fun</span> { release() })
+}
+</code></pre>
+
+<p>The return belongs to <code>deferUnit</code>. It crosses cleanup, bypasses catch
+and delivers the issue to the caller if cleanup completes normally.
+Only give this callback to code that agrees to such an exit. It needs
+a live return home and cannot cross the default foreign callback barrier.
+For a decision that may come later, return a pending assessment instead.</p>
+<p>The <code>Checks</code> fixture installs a catch to check that neither decoder
+choice enters it.
+Expect <code>&quot;L/s&quot;</code>, the events <code>&quot;start&quot; &quot;missing&quot; &quot;flow&quot; &quot;continued&quot; &quot;cleanup&quot;</code>,
+then two references to the same object and <code>&quot;start&quot; &quot;missing&quot; &quot;cleanup&quot;</code>.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant files --grant importModule --grant guardMirror --grant ensureMirror \
+  Checks.vh supplyUnit beforeFirst first earlier previous last problem deferUnit earlier previous last
+</code></pre>
+
+<h2 id="run-cleanup-on-exit">Run cleanup on exit</h2>
+<p>Use <code>tryFinally</code> when the caller should still receive any failure.
+Here a successful <a href="/variohyve-benchmarks/spec/literals.html#early-return-with-">lexical return</a>
+also runs <code>close</code> before leaving the method.</p>
+<pre><code class="hljs language-vh"><span class="hljs-keyword">pub</span> <span class="hljs-title">read</span>(reader) {
+    exceptions<span class="hljs-title">.tryFinally</span>(<span class="hljs-keyword">fun</span> { <span class="hljs-keyword">^</span> reader<span class="hljs-title">.read</span> }, <span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.close</span> })
+}
+</code></pre>
+
+<p>Use <code>tryCatchFinally</code> to try a fallback while the reader is still open.</p>
+<pre><code class="hljs language-vh">exceptions<span class="hljs-title">.tryCatchFinally</span>(
+    <span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.read</span> },
+    <span class="hljs-keyword">fun</span>(problem) { reader<span class="hljs-title">.lastReading</span> },
+    <span class="hljs-keyword">fun</span> { reader<span class="hljs-title">.close</span> })
+</code></pre>
+
+<p>The library places the guard around the body and cleanup around both
+body and handler. The handler is outside its own guard. A failure there
+passes through cleanup to the next enclosing guard or caller.</p>
+<table>
+<thead>
+<tr>
+<th>Exit from body or handler</th>
+<th>If cleanup returns normally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary value</td>
+<td>Deliver that exact value, ignoring the cleanup result.</td>
+</tr>
+<tr>
+<td>Escaping failure</td>
+<td>Propagate the original diagnostic.</td>
+</tr>
+<tr>
+<td>Valid <code>^</code> crossing the protected call</td>
+<td>Continue to the original home without evaluating the operand again.</td>
+</tr>
+</tbody>
+</table>
+<p>Nested cleanups run innermost first. Each action is removed before it
+runs. <strong>An escaping failure or a valid crossing <code>^</code> in cleanup replaces
+the pending exit.</strong> For example, a failed <code>close</code> can replace a pending
+return. To keep the return, handle the failure inside cleanup with a
+separate <code>tryCatch</code> whose handler returns normally.</p>
+<p>Wrap foreign sends in native lambdas. Argument
+evaluation and admission of the cleanup call happen before installation.
+In <code>tryCatchFinally/3</code>, admission of the inner guard happens <em>after</em>
+installation, so even rejection of its handler runs cleanup. The
+four-argument form passes native wrappers to the guard and invokes
+the selected client handler by an ordinary send. The diagnostic adapter
+also wraps the runtime failure action. The VM admits the wrapper up front
+and the adapter calls the client handler only on a delivered failure.</p>
+<p>A budget pause retains pending work. Forced cancellation, host loss and
+<a href="/variohyve-benchmarks/spec/foreign-objects.html#non-local-returns-across-the-boundary">mandatory return rejection</a>
+to a foreign caller can bypass cleanup. Cleanup itself can fail or block.
+An invocation of <code>close</code> is no proof that resource release succeeded.</p>
+<h2 id="construction-and-checks">Construction and checks</h2>
+<p>Supply the chosen guard and cleanup service when importing the library. Pass the resulting
+object to clients. A world needing only a fallback can use the guard
+directly. A world needing only cleanup can use the ensure directly.</p>
+<pre><code class="hljs language-vh"><span class="hljs-keyword">let</span> exceptions = importModule(files<span class="hljs-title">.resolve</span>(<span class="hljs-string">&quot;Exceptions.vh&quot;</span>), guardMirror, ensureMirror);
+importModule(files<span class="hljs-title">.resolve</span>(<span class="hljs-string">&quot;Client.vh&quot;</span>), exceptions)
+</code></pre>
+
+<p>Run the <a href="native-exceptions/Checks.vh">library fixture</a> with explicit grants.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant files --grant importModule --grant guardMirror --grant ensureMirror \
+  Checks.vh handled first earlier previous last
+</code></pre>
+
+<p>Expect a <code>&quot;languageFailure&quot;</code> reply, then <code>&quot;start&quot;</code>, <code>&quot;body&quot;</code>, <code>&quot;handler&quot;</code>
+and <code>&quot;cleanup&quot;</code>. Try <code>escape previous last</code> to see <code>&quot;left&quot;</code>, <code>&quot;body&quot;</code> and
+<code>&quot;cleanup&quot;</code>. With <code>handlerFailed previous last</code> the first send fails with
+<code>messageNotUnderstood</code>, the next two return <code>&quot;handler&quot;</code> and <code>&quot;cleanup&quot;</code>,
+and the observer exits with status 1.</p>
+<p>The <code>barrier</code> check imports a <a href="native-exceptions/Callback.vh">callback</a> whose exit tries
+to cross the active importer. The rejection bypasses the callback's
+guard and cleanup. The caller handles the import failure and runs its
+own cleanup.</p>
+<p>The <a href="native-exceptions/EnsureChecks.vh">direct cleanup fixture</a> needs only one grant.
+Its cleanup returns to an intervening method. Expect <code>&quot;new&quot;</code> followed
+by <code>&quot;continued&quot;</code>, showing that the method's home was still live.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant ensureMirror EnsureChecks.vh changeHome state
+</code></pre>
+
+<p>The <a href="native-exceptions/GuardChecks.vh">direct guard fixture</a> needs only one grant. It also
+tests identity, return operands, dead homes, initialization and member
+failure caching. Compare these two independent runs.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant guardMirror GuardChecks.vh beforeWrite state proceed audit
+variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal host-scalars --grant guardMirror GuardChecks.vh afterWrite state proceed audit
+</code></pre>
+
+<p>Both should return <code>&quot;pending confirmation&quot;</code>, <code>&quot;continued&quot;</code> and
+<code>&quot;pending confirmation&quot;</code>. The test driver's final audit distinguishes
+<code>&quot;absent&quot;</code> from <code>&quot;committed&quot;</code>. Keeping the caller alive supplies no
+additional knowledge about the write. Substitute <code>variohyve-lean-cli</code>
+for the other VM. Add <code>--tail-calls</code> after <code>observe</code> for compact execution.
+The <a href="native-recovery.html#one-write-two-histories">recording example</a>
+continues these histories through an authorized inquiry.</p>
+<p>The <a href="native-exceptions/ScalarFree.vh">scalar-free example</a> uses no text or number literals.
+The result of <code>escape</code> and the value installed by cleanup both denote the
+original token. Expect <code>@1</code>, <code>@1</code>, <code>@1</code>, <code>@2</code>, <code>@1</code>, <code>@1</code>.</p>
+<pre><code class="hljs language-sh">variohyve-java-cli observe --readable --<span class="hljs-built_in">source</span>-root lib/native-exceptions \
+  --literal scalar-free --grant guardMirror --grant ensureMirror \
+  ScalarFree.vh token success recover cleaned escape cleaned
+</code></pre>
+
+</main>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.11.0</p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/lib/native-exceptions/README.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

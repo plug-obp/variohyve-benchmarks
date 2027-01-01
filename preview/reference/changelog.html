@@ -1,17 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changelog · VarioHyve v0.10.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changelog · VarioHyve v0.11.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
 <link data-version-navigation rel="stylesheet" href="../versions.css">
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.10.0" data-page="reference/changelog.html"><span>Preview v0.10.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.11.0" data-page="reference/changelog.html"><span>Preview v0.11.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.10.0</p><p>This public reference is rendered from the v0.10.0 source commit <code>2325d058e4b494442e4976e92fac42ec9b0b07d9</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="changelog">Changelog</h1>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.11.0</p><p>This public reference is rendered from the v0.11.0 source commit <code>036f38adac88d499824978da3190c950cc63cfad</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><p><a href="vm-measurements.html">0.11.0 preview audit and VM measurements</a></p><h1 id="changelog">Changelog</h1>
 <p>User-visible changes to the public VarioHyve preview. Preview versions may change
 the Java embedding API. The Java tools require a separate Java 23 installation.</p>
+<h2 id="0110--2027-01-01">0.11.0 — 2027-01-01</h2>
+<p><strong>Rebuild Lean plugins for boundary ABI 16.</strong> Rebuild both evaluators
+and provider runners together, refresh manifest and runner pins, and
+repackage deployed worlds. <a href="getting-started.html#upgrading-from-0100">Upgrade instructions</a>
+cover the unchanged <code>alien-1</code> protocol and the new timeout defaults.</p>
+<ul>
+<li>The starter includes <a href="native-exceptions.html"><code>lib/native-exceptions</code></a> for scoped raises,
+failure handling, rethrow and cleanup. Grant <code>guardMirror</code> for a
+category, <code>diagnosticMirror</code> for a bounded report with causes and
+<code>ensureMirror</code> for cleanup. Use these grants in direct runs and
+observations. Saved deployment inventories omit all three.</li>
+<li>The starter's <a href="native-recovery.html"><code>lib/native-recovery</code></a> keeps a decision and one attempted
+operation together. An authorized inquiry can resolve a lost reply
+without repeating the operation. Cases live in the current session.</li>
+<li>Rethrowing a saved diagnostic preserves the original failing send
+and its causes, including across module callbacks. A Java worker
+forwarding a failed callback now identifies the original request.</li>
+<li>A stalled provider can now block indefinitely by default. To set the
+previous wait durations, use <code>VH_ALIEN_TRANSFER_TIMEOUT_MS=15000</code> and
+<code>VH_ALIEN_SHUTDOWN_TIMEOUT_MS=2000</code>. Admission, arity and frame size
+budgets are also optional.</li>
+<li>Portable providers can nest beyond 16 active calls, keep more than
+1,025 live receipts and ask more than 1,024 questions per call by
+default. Operators can set <a href="getting-started.html#upgrading-from-0100">independent limits</a>.
+To restore the previous nesting limit, set <code>VH_ALIEN_CALL_DEPTH_LIMIT=16</code>.
+Releasing a receipt consumes no question quota. Synchronous calls
+still use host stack space.</li>
+<li>Both evaluators reuse verified package data for repeated grants.
+Lean providers can return a newly published object directly through
+<code>Call.deliverStable</code>. The 0.10.0 Lean runner lacks this operation.</li>
+</ul>
 <h2 id="0100--2026-12-29">0.10.0 — 2026-12-29</h2>
 <p>The shared <code>variohyve</code> command runs the same application on Java or Lean.
-For an existing deployment, <a href="../#upgrading-an-existing-deployment">review the grants and rebuild the providers</a>
+For an existing deployment, <a href="/variohyve-benchmarks/preview/versions/0.10.0/#upgrading-an-existing-deployment">review the grants and rebuild the providers</a>
 before switching hosts. The Lean boundary ABI has changed from 6 to 15.</p>
 <ul>
 <li>Use <code>vh.worldProviderPlan</code> in VS Code for a paired worker plan or
@@ -19,9 +50,9 @@ before switching hosts. The Lean boundary ABI has changed from 6 to 15.</p>
 A package root alone grants neither loader.</li>
 <li>The Java starter and packaging tools both include the template for
 building Java-backed VarioHyve world packages with <code>build-providers</code>.
-<a href="/variohyve-benchmarks/preview/versions/0.10.0/learn/17-java-lean.html">Lesson 17</a> uses a Java worker
+<a href="/variohyve-benchmarks/preview/versions/0.11.0/learn/17-java-lean.html">Lesson 17</a> uses a Java worker
 to update a departure board running on the standalone Lean preview.</li>
-<li>Java lists and maps support <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/catalog/java-aliens.md#visiting-a-collection-in-pages" title="Private source repository; access required">paged visits</a>
+<li>Java lists and maps support <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/catalog/java-aliens.md#visiting-a-collection-in-pages" title="Private source repository; access required">paged visits</a>
 with <code>cursor.open</code> and <code>next(limit, block)</code>. Snapshots retain the original
 entries across mutation without duplicating their wire receipts.
 List and map <code>close</code> now return <code>0</code> in place of host null so cleanup
@@ -51,18 +82,18 @@ owners report <code>conversionFailed</code> for malformed captured source names.
 with that instance. Lean providers with open dictionaries can opt in
 using <code>Object.reclaimableDynamic</code>.</li>
 <li>Java and Lean providers can opt short-lived products into
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-lean/platform/foreign-worlds.md#cooperative-object-retirement" title="Private source repository; access required">cooperative retirement</a>.
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/platform/foreign-worlds.md#cooperative-object-retirement" title="Private source repository; access required">cooperative retirement</a>.
 Both evaluators can free publications while the worker keeps running.
 Set <code>VH_ALIEN_OBJECT_LIMIT</code> to bound live publications per instance.
 The default remains uncapped.</li>
-<li>Package VarioHyve <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/examples/interop/native-world/README.md" title="Private source repository; access required">modules and worlds</a>
+<li>Package VarioHyve <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/examples/interop/native-world/README.md" title="Private source repository; access required">modules and worlds</a>
 from <code>.vh</code> sources for Java or Lean. Both hosts can load either evaluator's
 packages in workers. A trusted matching host can run them in process.
 Public keys come from the object, including any ordinary <code>close</code> method.</li>
-<li>Grant <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/examples/interop/native-world/README.md#import-text-supplied-by-another-world" title="Private source repository; access required"><code>captureSource</code></a>
+<li>Grant <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/examples/interop/native-world/README.md#import-text-supplied-by-another-world" title="Private source repository; access required"><code>captureSource</code></a>
 to capture provider-supplied text on Java or Lean. The caller separately
 chooses whether to import or evaluate it.</li>
-<li>Java module deployments use a <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-source/recipes/packaging/DeploymentMetadata.vh" title="Private source repository; access required">VarioHyve writer</a>
+<li>Java module deployments use a <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-source/recipes/packaging/DeploymentMetadata.vh" title="Private source repository; access required">VarioHyve writer</a>
 for the manifest and provenance. The host still verifies the pinned files.</li>
 <li>Grant <code>interfaceMirror</code> to inspect native public keys and complete static
 Alien dictionaries with the host-specific launchers.</li>
@@ -104,7 +135,7 @@ Ordinary execution remains the default. Choose step limits for the selected
 engine. Synchronous foreign callbacks still use the host stack.</p>
 </li>
 <li>
-<p>Java providers can opt into <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-core/README.md#delegating-an-alien-result" title="Private source repository; access required">terminal delegation</a>
+<p>Java providers can opt into <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-core/README.md#delegating-an-alien-result" title="Private source repository; access required">terminal delegation</a>
 with <code>ForeignOperation.completing</code>. Return <code>call.tailSend(...)</code> or
 <code>call.tailApply(...)</code> to let the VM deliver the answer directly to the
 caller. Both execution modes support this. The starter's <code>ifTrue</code> still
@@ -224,7 +255,7 @@ extension <strong>0.6.0</strong>; the installation lesson points to this release
 </ul>
 <p>Source/native proof integration, the full Lean audit, Java tests and cross-VM
 conformance checks pass. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/seedless-language-and-explicit-values.md" title="Private source repository; access required">accepted design note</a>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/seedless-language-and-explicit-values.md" title="Private source repository; access required">accepted design note</a>
 records the contract, validation evidence and proof boundaries.</p>
 <h2 id="050--2026-10-28">0.5.0 — 2026-10-28</h2>
 <p>Release the native execution and frontend refinements before the seedless
@@ -379,4 +410,4 @@ Run/Test/Stop commands.</li>
 <p>Downloads and per-release checksums:
 <a href="https://github.com/plug-obp/variohyve-benchmarks/releases">public preview releases</a>.</p>
 </main>
-<footer class="wrap"><p>Supplemental reference · VarioHyve v0.10.0</p><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/CHANGELOG.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.11.0</p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/CHANGELOG.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

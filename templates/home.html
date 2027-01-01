@@ -3,7 +3,7 @@
 <meta name="description" content="Run VarioHyve on Java or Lean. Build a departure board that uses both runtimes, try the preview and compare benchmark results.">
 <title>VarioHyve · Components, on your terms</title><link rel="stylesheet" href="preview/preview.css"><link rel="stylesheet" href="site.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header wrap"><a class="wordmark" href="./">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Project navigation"><a href="preview/">Downloads</a><a href="preview/learn/">Learn</a><a href="spec/">Specification</a><a href="dev/bench/$version/">Benchmarks</a></nav></header>
+<header class="site-header wrap"><a class="wordmark" href="./">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Project navigation"><a href="preview/">Downloads</a><a href="preview/learn/">Learn</a><a href="spec/">Specification</a><a href="dev/bench/">Benchmarks</a></nav></header>
 <main id="main" class="wrap">
 <section class="project-intro">
   <p class="eyebrow">EXPERIMENTAL LANGUAGE · PUBLIC PREVIEW v$version</p>
@@ -38,19 +38,19 @@
     <p>Both downloads include the <code>variohyve</code> command. The Java starter, packaging tools and VS Code extension require JDK 23 or newer. The standalone Lean VM runs its own examples without a JDK or Lean compiler.</p>
     <p><a href="preview/#lean">Find a Lean build for your machine →</a></p>
     <p><a href="preview/#platforms">Platform validation</a> · <a href="preview/versions.html">Earlier releases</a> · <a href="preview/reference/changelog.html">Release notes</a></p>
+    <p>Already using Lean providers? <a href="preview/reference/getting-started.html#upgrading-from-0100">Check the plugin and timeout changes before upgrading.</a></p>
   </div>
   <aside class="validation">
-    <p class="eyebrow">BENCHMARKS</p><h2>How do the runtimes compare?</h2>
-    <p>Compare elapsed times for Lean and Java, then Java and GraalPy with guest JIT off. Explore calls and callbacks between Java and Lean workers, memory use and collection pauses.</p>
-    <p><a href="dev/bench/$version/">Explore the v$version benchmark report →</a></p>
-    <p>These measurements preceded the release build. The report lists the measured revisions alongside the release revision.</p>
-    <a href="dev/bench/">Performance history →</a>
+    <p class="eyebrow">PERFORMANCE</p><h2>What does failure handling cost?</h2>
+    <p>See how the new exception support affected ordinary calls on Java and Lean. The local measurements cover preview candidates built before the release. Each comparison names the revisions and the work it timed.</p>
+    <p><a href="preview/reference/vm-measurements.html">Read the v$version preview audit and VM measurements →</a></p>
+    <a href="dev/bench/">Explore the benchmark history →</a>
   </aside>
 </section>
 <section class="section details-grid">
   <div>
     <p class="eyebrow">SPECIFICATION</p><h2>Explore the language.</h2>
-    <p>Look up the rules for messages, objects and capabilities.</p>
+    <p>Look up the rules for messages, objects and capabilities. Try the starter examples to <a href="preview/reference/native-exceptions.html">handle a failure</a> or <a href="preview/reference/native-recovery.html">check whether a write succeeded</a> after a lost reply.</p>
     <a href="spec/">Web specification →</a> · <a href="$spec_pdf">Specification PDF · $spec_date →</a>
   </div>
   <div>

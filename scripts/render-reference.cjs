@@ -14,6 +14,48 @@ const references = {
 };
 const worldProject = 'examples/world-first/';
 const worldInput = /^(?:[\w.-]+\.(?:vh|json)|\.variohyve-project)$/;
+// Publish only reviewed starter inputs. Keep each library's Checks.vh separate.
+const starterLibraries = {
+  'native-exceptions': ['Callback', 'Checks', 'DiagnosticChecks', 'Diagnostics', 'EnsureChecks',
+    'Exceptions', 'GuardChecks', 'RaiseChecks', 'ScalarFree'],
+  'native-recovery': ['Checks', 'Recording', 'Recovery', 'Simulation']
+};
+const starterFiles = new Map(Object.entries(starterLibraries).flatMap(([library, names]) =>
+  names.map(name => [`vh-source/lib/${library}/${name}.vh`, `${library}/${name}.vh`])));
+
+function hasStarterGuides(version) {
+  const [major, minor] = version.split('.').map(Number);
+  return major > 0 || minor >= 11;
+}
+
+function releaseReferences(version) {
+  if (!hasStarterGuides(version)) return references;
+  const pages = { ...references };
+  for (const library of Object.keys(starterLibraries)) {
+    pages[`vh-source/lib/${library}/README.md`] = `${library}.html`;
+  }
+  if (version === '0.11.0') pages['docs/evals/preview-0110.md'] = 'vm-measurements.html';
+  return pages;
+}
+
+// The changelog and evidence name the starter paths as inline code, including
+// in tables. Preserve the code and avoid changing fenced examples or links.
+function linkStarterGuides(tokens, Token, sourceFile) {
+  for (const token of tokens) {
+    if (token.type !== 'inline') continue;
+    let linked = false;
+    token.children = token.children.flatMap(child => {
+      if (child.type === 'link_open') linked = true;
+      if (child.type === 'link_close') linked = false;
+      if (linked || child.type !== 'code_inline') return [child];
+      const library = /^lib\/([^/]+)(?:\/README\.md)?$/.exec(child.content)?.[1];
+      if (!Object.hasOwn(starterLibraries, library)) return [child];
+      const open = new Token('link_open', 'a', 1);
+      open.attrSet('href', path.posix.relative(path.posix.dirname(sourceFile), `vh-source/lib/${library}/README.md`));
+      return [open, child, new Token('link_close', 'a', -1)];
+    });
+  }
+}
 
 function assignHeadingIds(tokens) {
   // Use rendered inline text, so emphasis and link destinations do not enter IDs.
@@ -36,6 +78,7 @@ function assignHeadingIds(tokens) {
 }
 
 function referenceTarget(href, version, commit, sourceFile = 'docs/conformance.md') {
+  if (/^https:\/\/github\.com\/plug-obp\/variohyve(?:\/|$)/.test(href)) return { href, privateSource: true };
   if (/^(?:[a-z]+:|\/\/|#)/i.test(href)) return { href, privateSource: false };
   const hash = href.indexOf('#');
   const suffix = hash < 0 ? '' : href.slice(hash);
@@ -43,19 +86,24 @@ function referenceTarget(href, version, commit, sourceFile = 'docs/conformance.m
   const source = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile), pathname));
   // The download page has a Lean quick start from v0.9.0 onward.
   const [major, minor] = version.split('.').map(Number);
-  if (version === '0.10.0') {
+  if (version === '0.10.0' || (sourceFile === 'CHANGELOG.md' && hasStarterGuides(version))) {
     if (source === 'docs/benchmarking.md' && suffix === '#provider-memory-and-collection-pauses') {
-      return { href: `/variohyve-benchmarks/dev/bench/${version}/${suffix}`, privateSource: false };
+      return { href: `/variohyve-benchmarks/dev/bench/0.10.0/${suffix}`, privateSource: false };
     }
     if (source === 'vh-lean/platform/mixed-deployment.md' && suffix === '#upgrading-an-existing-deployment') {
-      return { href: '../' + suffix, privateSource: false };
+      const release = version === '0.10.0' ? '../' : '/variohyve-benchmarks/preview/versions/0.10.0/';
+      return { href: release + suffix, privateSource: false };
     }
   }
   if (source === 'vh-lean/semantics/native-artifacts.md' && suffix === '#relocatable-native-bundle'
       && sourceFile === 'docs/release-evidence.md' && (major > 0 || minor >= 9)) {
     return { href: '../#lean', privateSource: false };
   }
-  if (references[source]) return { href: references[source] + suffix, privateSource: false };
+  const pages = releaseReferences(version);
+  if (Object.hasOwn(pages, source)) return { href: pages[source] + suffix, privateSource: false };
+  if (hasStarterGuides(version) && starterFiles.has(source)) {
+    return { href: starterFiles.get(source) + suffix, privateSource: false };
+  }
   if (source.startsWith(worldProject) && worldInput.test(source.slice(worldProject.length))) {
     return { href: 'world-first/' + source.slice(worldProject.length) + suffix, privateSource: false };
   }
@@ -98,7 +146,14 @@ function render(sourceRepository, commit, version, destination, markdownModule) 
       '--output=' + path.resolve(destination, zip), commit, '--', ...projectFiles]);
     projectDownloads = `<h2 id="project-files">Project files</h2><p><a class="button" download href="${zip}">Download the complete station project (ZIP)</a></p><ul>${links.join('')}</ul>`;
   }
-  for (const [sourceFile, output] of Object.entries(references)) {
+  const pages = releaseReferences(version);
+  if (hasStarterGuides(version)) {
+    for (const [file, output] of starterFiles) {
+      fs.mkdirSync(path.join(destination, path.dirname(output)), { recursive: true });
+      fs.writeFileSync(path.join(destination, output), show(file));
+    }
+  }
+  for (const [sourceFile, output] of Object.entries(pages)) {
     if (sourceFile === worldProject + 'README.md' && !worldFiles.includes(sourceFile)) continue;
     const markdown = show(sourceFile);
     const md = new MarkdownIt({
@@ -111,6 +166,12 @@ function render(sourceRepository, commit, version, destination, markdownModule) 
       }
     });
     md.core.ruler.push('reference_heading_ids', state => assignHeadingIds(state.tokens));
+    const releaseOverview = output === 'changelog.html' || output === 'evidence.html';
+    if (releaseOverview && hasStarterGuides(version)) {
+      md.core.ruler.push('starter_guides', state => linkStarterGuides(state.tokens, state.Token, sourceFile));
+    }
+    const measurements = releaseOverview && pages['docs/evals/preview-0110.md']
+      ? '<p><a href="vm-measurements.html">0.11.0 preview audit and VM measurements</a></p>' : '';
     const baseLink = md.renderer.rules.link_open || ((tokens, index, options, env, self) => self.renderToken(tokens, index, options));
     md.renderer.rules.link_open = (tokens, index, options, env, self) => {
       const token = tokens[index];
@@ -124,7 +185,7 @@ function render(sourceRepository, commit, version, destination, markdownModule) 
     fs.writeFileSync(path.join(destination, output), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · VarioHyve v${version}</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css"></head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V${version}</p><p>This public reference is rendered from the v${version} source commit <code>${commit}</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p>${md.render(markdown)}${output === 'world-first.html' ? projectDownloads : ''}${output === 'evidence.html' ? '<h2 id=theorem-statements>Selected theorem statements</h2><p><a href=theorem-statements.json download>Download exact declarations, premises and source hashes</a>. The file identifies its source revision and toolchain. It is statement evidence, not a replayable proof bundle.</p><p><a href=../manifest.json>Release validation, commands and artifact hashes</a></p>' : ''}</main>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V${version}</p><p>This public reference is rendered from the v${version} source commit <code>${commit}</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p>${measurements}${md.render(markdown)}${output === 'world-first.html' ? projectDownloads : ''}${output === 'evidence.html' ? '<h2 id=theorem-statements>Selected theorem statements</h2><p><a href=theorem-statements.json download>Download exact declarations, premises and source hashes</a>. The file identifies its source revision and toolchain. It is statement evidence, not a replayable proof bundle.</p><p><a href=../manifest.json>Release validation, commands and artifact hashes</a></p>' : ''}</main>
 <footer class="wrap"><p>Supplemental reference · VarioHyve v${version}</p><a href="${sourceUrl}" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
 `);
   }
@@ -156,4 +217,4 @@ if (require.main === module) {
   }
   render(...process.argv.slice(2));
 }
-module.exports = { referenceTarget, assignHeadingIds, render };
+module.exports = { referenceTarget, assignHeadingIds, linkStarterGuides, render };

@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>From a module to a deployed application · VarioHyve v0.10.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>From a module to a deployed application · VarioHyve v0.11.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
 <link data-version-navigation rel="stylesheet" href="../versions.css">
 <script data-version-navigation src="../versions.js" defer></script>
 </head>
 <body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
-<!-- version navigation --><div class="version-navigation wrap" data-version="0.10.0" data-page="reference/getting-started.html"><span>Preview v0.10.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.11.0" data-page="reference/getting-started.html"><span>Preview v0.11.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
 
-<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.10.0</p><p>This public reference is rendered from the v0.10.0 source commit <code>2325d058e4b494442e4976e92fac42ec9b0b07d9</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="from-a-module-to-a-deployed-application">From a module to a deployed application</h1>
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.11.0</p><p>This public reference is rendered from the v0.11.0 source commit <code>036f38adac88d499824978da3190c950cc63cfad</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="from-a-module-to-a-deployed-application">From a module to a deployed application</h1>
 <p>Install JDK 23 or newer (tested with JDK 23). Use the guide bundled with
-your <a href="https://obpcdl.org/variohyve-benchmarks/preview/versions/0.10.0/">0.10.0 packaging download</a>.
+your <a href="https://obpcdl.org/variohyve-benchmarks/preview/versions/0.11.0/">0.11.0 packaging download</a>.
 Check that <code>bin/variohyve --version</code> prints <code>variohyve-common-1</code>. From a current
 checkout, run <code>./gradlew :vh-packaging:installDist</code> and use
 <code>vh-packaging/build/install/vh-packaging</code> as the installation directory.
@@ -97,6 +97,84 @@ or machine with Java 23+. It includes both Unix and Windows launchers. Run:</p>
 installation nor the source project. Keep the package intact: declared files
 are checked against their captured SHA-256 digests before execution. Files merely
 placed next to a package are not additional dependencies.</p>
+<h2 id="upgrading-from-0100">Upgrading from 0.10.0</h2>
+<p>If you use provider plans or Lean plugins, upgrade the runners together.
+The common command still reports <code>variohyve-common-1</code> and the wire protocol
+remains <code>alien-1</code>. The native Lean interface has changed.</p>
+<ol>
+<li>Install the matching Java tools and Lean CLI. Check that
+<code>variohyve-lean-cli --version</code> reports <code>variohyve-lean-boundary-16</code>,
+the expected Lean version and the target for this computer.</li>
+<li>Obtain ABI 16 packages for your platform from your provider, or rebuild
+each Lean plugin and linked client with the matching SDK. The preview
+archive contains the runtime only. To compile a provider on macOS or
+Linux, pass the built Lean workspace to <code>--lean-sdk</code> and make Lake,
+the matching Lean toolchain and a C compiler available. A plugin can
+now deliver a new object directly with <code>Call.deliverStable</code>. The ABI 15
+runner lacks this operation. Changing the version text in <code>alien.json</code>
+cannot update the compiled library.</li>
+<li>Refresh the SHA-256 pins for each rebuilt package manifest and both
+runners. Use <code>variohyve hash FILE</code> on the actual files. The Java runner
+is <code>libexec/variohyve-java-provider.jar</code> and the Lean runner is
+<code>bin/variohyve-lean-cli</code>. Keep the reviewed grant names, order and
+placement. Repackage affected deployments into fresh directories.</li>
+<li>Run <code>variohyve inspect --providers PLAN --alien-root DIR</code>. Then launch
+the relocated application on each intended evaluator and check the
+results. Inspection verifies the declared files without executing them.</li>
+</ol>
+<p><strong>Worker waits are now unlimited by default.</strong> A stalled worker can
+block a command even with a VM step limit. To set the previous wait
+durations, put these settings in the launcher's environment.</p>
+<pre><code class="hljs language-sh"><span class="hljs-built_in">export</span> VH_ALIEN_TRANSFER_TIMEOUT_MS=15000
+<span class="hljs-built_in">export</span> VH_ALIEN_SHUTDOWN_TIMEOUT_MS=2000
+</code></pre>
+
+<p>The first limit covers each request or answer through the complete reply,
+including the reply to a close request. The second covers worker exit and
+I/O completion after the last goodbye or forced retirement. Neither bounds
+the whole launch. A timeout can follow a committed effect. Check with
+the owner before deciding what to do next.</p>
+<p>The following independent limits also default to unrestricted. Each
+setting takes a positive decimal integer without a sign or leading zeros,
+up to 9223372036854775807.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Environment setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grants per owner or in-process list</td>
+<td><code>VH_ALIEN_GRANT_LIMIT</code></td>
+</tr>
+<tr>
+<td>Bytes per plan or manifest, per artifact, per package and per runner</td>
+<td><code>VH_ALIEN_MANIFEST_BYTES</code>, <code>VH_ALIEN_ARTIFACT_BYTES</code>, <code>VH_ALIEN_PACKAGE_BYTES</code>, <code>VH_ALIEN_RUNNER_BYTES</code></td>
+</tr>
+<tr>
+<td>Declared artifacts per package</td>
+<td><code>VH_ALIEN_ARTIFACT_LIMIT</code></td>
+</tr>
+<tr>
+<td>Live objects per generation and receipts per channel</td>
+<td><code>VH_ALIEN_OBJECT_LIMIT</code>, <code>VH_ALIEN_RECEIPT_LIMIT</code></td>
+</tr>
+<tr>
+<td>Questions per call, excluding releases</td>
+<td><code>VH_ALIEN_QUESTION_LIMIT</code></td>
+</tr>
+<tr>
+<td>Active calls including the outermost call</td>
+<td><code>VH_ALIEN_CALL_DEPTH_LIMIT</code> (previously 16)</td>
+</tr>
+<tr>
+<td>Operands per message and bytes per general frame</td>
+<td><code>VH_ALIEN_ARITY_LIMIT</code>, <code>VH_ALIEN_FRAME_BYTES</code> (minimum 128 bytes)</td>
+</tr>
+</tbody>
+</table>
 <h2 id="vs-code">VS Code</h2>
 <p>Install Java 23+ and the matching VarioHyve VSIX from the same release downloads. The VSIX
 already includes the packaging distribution. In a trusted workspace:</p>
@@ -117,4 +195,4 @@ are reported against the matching open source revision. Ordinary Run treats
 A recipe sidecar grants no implicit JavaHostKernel input. Editor API assistance
 remains conservative for custom recipe inputs and startup adapters.</p>
 </main>
-<footer class="wrap"><p>Supplemental reference · VarioHyve v0.10.0</p><a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-packaging/GETTING-STARTED.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.11.0</p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-packaging/GETTING-STARTED.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

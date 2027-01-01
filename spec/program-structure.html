@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cd856521.js";
+            window.path_to_searchindex_js = "searchindex-694403c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2027-01-01.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.11.0. Source <code>036f38adac88</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="program-structure"><a class="header" href="#program-structure">Program Structure</a></h1>
 <p>Operational definition: <a href="./formal-core.html#entry-observations-and-remaining-parameters">SOS entry rules</a>.</p>
 <h2 id="a-program-is-a-single-expression"><a class="header" href="#a-program-is-a-single-expression">A Program Is a Single Expression</a></h2>
@@ -320,16 +320,26 @@ are explicit implementation choices, described under
 budget. Host sends supply an empty caller activation; the target’s definition
 supplies its lexical scope. The concrete APIs and validation are documented under
 <a href="./interpreter-design.html#module-entry">module entry</a> and in the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/isolated-module-entry.md">implemented entry decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/isolated-module-entry.md">implemented entry decision</a> <small>(source access required)</small>.</p>
 <h2 id="development-and-debugging-contexts"><a class="header" href="#development-and-debugging-contexts">Development and Debugging Contexts</a></h2>
 <p>Richer <a href="./tooling-architecture.html#evaluation-contexts">tool evaluation contexts</a>
 are distinct from normal module entry. A class created with tooling authority
 retains those captures and cannot silently be treated as an isolated module.</p>
 <h2 id="error-handling"><a class="header" href="#error-handling">Error Handling</a></h2>
-<p>Current execution failures abort their native continuation; they are not
-catchable language values. A failed FN callback reports its diagnostic to foreign
-code, which may handle it and complete the enclosing NF call normally.
-Exhausting lookup reports a missing-selector failure. There is no
+<p>A delivered execution failure ends the failed work. With an explicitly
+supplied <a href="foreign-objects.html#guardmirror">guard</a>, a native caller can protect
+one task and handle its failure. A <a href="foreign-objects.html#diagnosticmirror">diagnostic guard</a>
+can distinguish reasons, inspect bounded native frames and causes, and
+propagate the original failure unchanged. An independent
+<a href="foreign-objects.html#ensuremirror">ensure</a> can run cleanup before a
+value, failure or non-local return leaves a protected task. A failure
+that escapes these actions reaches the current entry or callback
+boundary. Under the <a href="foreign-objects.html#non-local-returns-across-the-boundary">default crossing agreement</a>,
+a callback’s attempt to return to a live home beyond its foreign caller
+must reach that caller as a failure. It bypasses the callback’s guards and
+cleanups. Foreign code may handle a failed FN callback and complete the
+enclosing NF call normally.</p>
+<p>Exhausting lookup reports a missing-selector failure. There is no
 language-level <code>doesNotUnderstand</code> handler. <a href="interpreter-design.html#runtime-diagnostics">Java diagnostics</a>
 distinguish an unresolved lexical receiver from a missing operation on a
 known receiver.
@@ -338,7 +348,8 @@ also fail explicitly; <a href="./literals.html">return rules</a> specify dead ho
 initializer completion and callback barriers. Public diagnostics expose neither
 raw activation addresses nor host exceptions. The boundary preserves its
 <a href="./foreign-objects.html#error-propagation">defined failure kinds</a>.
-<a href="./future.html#exception-system">Conditions and restarts</a> remain proposed work.</p>
+A guard cannot resume the failed expression or undo earlier effects.
+<a href="./future.html#exception-system">Live conditions and restarts</a> remain proposed work.</p>
 
                     </main>
 

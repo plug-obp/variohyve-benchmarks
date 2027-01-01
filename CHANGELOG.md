@@ -3,6 +3,19 @@
 User-visible changes to the public VarioHyve preview. Preview versions may change
 the Java embedding API. The Java tools require a separate Java 23 installation.
 
+## 0.11.0 — 2027-01-01
+
+- [Handle a failure and run cleanup](preview/versions/0.11.0/reference/native-exceptions.html).
+  Diagnostics preserve the original failing send and bounded cause history
+  across callbacks and rethrows.
+- [Recover a lost reply](preview/versions/0.11.0/reference/native-recovery.html).
+  An authorized inquiry can distinguish a successful write from a failed
+  one without making a second attempt.
+- [Upgrade existing providers](preview/versions/0.11.0/reference/getting-started.html#upgrading-from-0100)
+  together for Lean boundary ABI 16. Worker waits are unlimited by default.
+- Read the [VM measurements](preview/versions/0.11.0/reference/vm-measurements.html)
+  and the updated [formal rules](spec/formal-core.html).
+
 ## 0.10.0 — 2026-12-29
 
 The shared `variohyve` command runs the same application on Java or Lean.

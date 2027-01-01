@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VarioHyve 0.11.0 preview audit · VarioHyve v0.11.0</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="../learn/learn.css"><link rel="stylesheet" href="../learn/highlight.css">
+<link data-version-navigation rel="stylesheet" href="../versions.css">
+<script data-version-navigation src="../versions.js" defer></script>
+</head>
+<body><a class="skip" href="#reference">Skip to reference</a><header class="site-header wrap"><a class="wordmark" href="../">VarioHyve<span aria-hidden="true">.</span></a><nav aria-label="Release navigation"><a href="../learn/">Tutorial</a><a href="../#downloads">Downloads</a></nav></header>
+<!-- version navigation --><div class="version-navigation wrap" data-version="0.11.0" data-page="reference/vm-measurements.html"><span>Preview v0.11.0</span> · <a href="../versions.html">All tutorial versions</a></div><!-- /version navigation -->
+
+<main id="reference" class="lesson"><p class="eyebrow">RELEASE REFERENCE · V0.11.0</p><p>This public reference is rendered from the v0.11.0 source commit <code>036f38adac88d499824978da3190c950cc63cfad</code>. The specification, tutorial, packaging guides and published example files are available here. Links to other source and tests open the private repository and require access.</p><h1 id="variohyve-0110-preview-audit">VarioHyve 0.11.0 preview audit</h1>
+<p>The January 1, 2027 candidate is
+<a href="https://github.com/plug-obp/variohyve/commit/ad89f0e923965cfccfba55736001b297989ff657" title="Private source repository; access required"><code>ad89f0e9</code></a>.
+The main performance issue was extra work in Lean even on successful
+calls. The final ordinary and compact versions of the five retained
+operations without exception grants measured within 2.4% of 0.10.0.
+Small costs remain, especially on short ordinary calls.</p>
+<p>The <a href="getting-started.html#upgrading-from-0100">upgrade guide</a>
+covers the coordinated provider rebuild, new pins and optional timeouts.
+This assessment covers a local macOS arm64 rehearsal. The
+<a href="evidence.html#validation-identity">release checklist</a> still applies
+to the tagged artifacts and each advertised operating system.</p>
+<h2 id="what-changed">What changed</h2>
+<ul>
+<li>An imported callback could substitute the importer's <code>apply/2</code> for the
+failing send in Lean. On both hosts a rethrow could acquire a pending
+cause that belonged to a different failure. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/tests/common_launch.py" title="Private source repository; access required">shared launch checks</a>
+now distinguish fresh failures, rethrows and a handled callback followed
+by another failure. They check the original selector, arity, reason,
+authorized frames, causes and effects in both control modes.</li>
+<li>When a Java worker hosted a private world, it could send <code>ERROR missing</code>
+after a callback failed. The caller could no longer tell which callback
+to recover. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-packaging/src/test/java/vh/packaging/JavaProviderRunnerTest.java" title="Private source repository; access required">runner tests</a>
+distinguish the first of two equal failures from a new copy. They
+also check that a failed join carries the posted selector and arity
+and identifies the join question. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/tests/native_world_provider.py" title="Private source repository; access required">shared wire history</a>
+checks the question number, an earlier write and the next successful
+call through the same receipt on both workers.</li>
+<li>A cancellation can interrupt a callback after a failed send. The
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/lean-platform-checks.lean" title="Private source repository; access required">SDK checks</a> vary the budget
+across 64 cuts per backend and mode. The enclosing guard must report
+the cancellation the provider received, with no stale selector.
+These tests cover live delivery. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/semantics/proof-obligations.md#native-failure-containment" title="Private source repository; access required">proof ledger</a>
+describes the separate laws for resolved reports.</li>
+<li>The new multiplier plugin uses <code>Call.deliverStable</code>, absent from the
+0.10.0 runtime. The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/platform/VarioHyve/Platform/Capture.lean" title="Private source repository; access required">loader</a>
+and <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-packaging/src/main/java/vh/packaging/LeanProviderChannel.java" title="Private source repository; access required">worker greeting</a>
+require ABI 16. In the local cross-check each generation admitted its
+own static and dynamic plugins. Both rejected the other generation at
+inspection and pinned launch, before native activation.</li>
+<li>The installed editor ran <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/examples/lean-platform/app/Mixed.world.json" title="Private source repository; access required">Mixed.world.json</a>
+with a stale ambient <code>JAVA_HOME</code> and an explicit user <code>vh.javaHome</code>.
+Both hosts returned 70. <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lsp-vscode/tests/extension.test.js" title="Private source repository; access required">Editor tests</a>
+also cover entry inspection, an unset user setting and the unchanged
+parent environment.</li>
+</ul>
+<h2 id="local-release-checks">Local release checks</h2>
+<p>The package rehearsals used local tags in disposable checkouts.
+Both passed <code>validateTagVersion</code>, the strict public distribution checks
+for both ZIPs and the VSIX, the editor typecheck and 92 editor tests.
+The <a href="https://github.com/plug-obp/variohyve/commit/2a7568df1c241cc0bfd763d77040167639caa513" title="Private source repository; access required">Java worker revision</a>
+passed 2,129 Java tests. Its Java sources are unchanged in the final
+candidate. The extracted starter passed 21 Learn cases, 10 exception
+examples and three recovery examples. The two packaging tutorials passed
+18 and 29 checks. The macOS arm64 Lean archive passed the clean installation
+check, including 50 wire commands. The installed extension passed its smoke
+test on VS Code 1.151.0. Both evaluators returned 70 again after regenerating
+the provider plan with the corrected runner.</p>
+<p>The final candidate passed <code>bash scripts/check-lean.sh</code> with the local
+Lake cache, including the proof audits, audit regressions and inventory.
+Its CLI matched the measured executable byte for byte. The six
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/README.md#validation" title="Private source repository; access required">Java–Lean comparisons</a> passed,
+including 1,006 native execution observations,
+4,397 retained-state checks, 9,528 entrypoint protocol checks and the
+live boundary histories. The protected execution suite checked
+352 cases per guard and 24,834 observations across Java, both Lean
+backends and both continuation modes.</p>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/check-lean-platform.sh" title="Private source repository; access required">platform checks</a> ran in stages
+across the fixes. The native world matrix exposed
+the Java worker failure. It passed after the packaging correction with
+both evaluators and both worker owners. Repeating the wire, nested and
+failure suites on that build matched 116 exchanges and 360 nested frames,
+and preserved caught and propagated failures after relocation. The final
+Lean build passed the SDK checks. Both hosts passed the common-launch
+checks, the native world matrix, mixed deployment and the cold and
+retained budgets for calling between hosts.</p>
+<p>The Java runner in this local build had SHA-256
+<code>852dae83901f667b9c92868bc0b0b30eb14619d278eac9109bfa1993e6dce390</code>.
+The measured Lean CLI had SHA-256
+<code>4e8e43b305f1284c70a04cdc8ec158d58de6b30d9195aca58bef327df3789f2a</code>.
+Generate pins from the actual deployment artifacts.</p>
+<h2 id="vm-cost-checks">VM cost checks</h2>
+<p>Measurements used an Apple M5, macOS 26.6 arm64, GraalVM CE 23.0.2
+and Lean 4.35.0. Compare each VM with itself. For existing operations
+the baseline is <a href="https://github.com/plug-obp/variohyve/commit/2325d058e4b494442e4976e92fac42ec9b0b07d9" title="Private source repository; access required">0.10.0</a>.
+For the newly introduced mirrors the baseline is
+<a href="https://github.com/plug-obp/variohyve/commit/dfac91610d429fb0bba660504a1979b0c41f23ec" title="Private source repository; access required">the audited branch</a>.
+The Java allocation and elapsed-time checks use the same VM sources.
+The <a href="https://github.com/plug-obp/variohyve/commit/2a7568df1c241cc0bfd763d77040167639caa513" title="Private source repository; access required">worker correction</a>
+after the allocation runs changed the packaging layer.</p>
+<h3 id="java-allocation">Java allocation</h3>
+<p>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/exception-costs.md#java-allocation-per-invocation" title="Private source repository; access required">allocation probe</a>
+uses a 512 MiB fixed heap, <code>-Xint</code> and the invoking thread's allocated-byte
+counter. Each selector gets 40 warmups and seven batches of 40 checked
+invocations. The table gives median bytes per invocation with default
+diagnostics, ordinary / compact.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th style="text-align:right">Baseline</th>
+<th style="text-align:right">Candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 native sends</td>
+<td style="text-align:right">35,477 / 31,441</td>
+<td style="text-align:right">35,477 / 31,441</td>
+</tr>
+<tr>
+<td>Pass two lambdas and call one</td>
+<td style="text-align:right">3,811 / 3,659</td>
+<td style="text-align:right">3,811 / 3,659</td>
+</tr>
+<tr>
+<td>Escape through a lambda</td>
+<td style="text-align:right">6,163 / 3,035</td>
+<td style="text-align:right">3,427 / 3,035</td>
+</tr>
+<tr>
+<td>Dynamic foreign send</td>
+<td style="text-align:right">2,725 / 2,733</td>
+<td style="text-align:right">2,693 / 2,701</td>
+</tr>
+<tr>
+<td>Static foreign send</td>
+<td style="text-align:right">2,581 / 2,589</td>
+<td style="text-align:right">2,549 / 2,557</td>
+</tr>
+<tr>
+<td>Successful guard</td>
+<td style="text-align:right">4,083 / 4,099</td>
+<td style="text-align:right">4,051 / 4,067</td>
+</tr>
+<tr>
+<td>Return across cleanup</td>
+<td style="text-align:right">5,659 / 5,552</td>
+<td style="text-align:right">5,627 / 5,520</td>
+</tr>
+</tbody>
+</table>
+<p>For the foreign rows, give a module a dynamic and a static provider
+that each return 42 on <code>ping/0</code>. Time a separate public method per
+provider using the same counter and batch sizes. The first callback fix
+added eight bytes to every foreign call. The final implementation stores
+weak exception identities only for calls that forward a saved report,
+using the existing lifetime registry. With tracing disabled, it builds
+the selector context only on failure. Both foreign probes also saved
+32 bytes versus 0.10.0 with tracing disabled.</p>
+<h3 id="measuring-elapsed-time">Measuring elapsed time</h3>
+<p>Each pair used one fresh process per build, alternating which ran first.
+Each retained operation checked its result against 42. A positive change
+means a longer time. For each pair, divide the candidate's median by the
+baseline's median and subtract one. Report the median of those changes.
+The measurements exclude launch and module setup.</p>
+<ul>
+<li>Java used a 512 MiB fixed heap and <code>-Xbatch</code>. After 14 warmup batches,
+measure 11 batches per operation. Each batch ran 350 chains of 128 sends,
+800 short protected operations or 2,500 short unprotected operations.
+Rotate the operation order between batches.</li>
+<li>Lean used the prepared backend with automatic collection. Each
+<code>observe --timings</code> process rotated the sends for 24 warmup cycles
+and 96 measured cycles. The import callback uses the public timing
+command on both hosts. Java warmed that case for 160 cycles and
+measured another 160.</li>
+<li>The <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/scripts/benchmark_runtimes.py" title="Private source repository; access required">native session driver</a>
+measures a different operation. It includes protocol traffic and checks
+object identity. Both versions received identical scalar-free core.
+After 32 Java or 16 Lean warmup batches, each process measured 11
+batches of eight runs with 32 repetitions per workload. The two Lean
+session executables had identical SHA-256
+<code>40ccbd7e1531fc2ccba9c7e65875b9c3c0cfc1b3a27926e14fa8efba717e4836</code>.
+Their variation is a control for noise. The Lean platform CLI used
+for the retained operations changed between releases.</li>
+</ul>
+<h3 id="java-elapsed-time">Java elapsed time</h3>
+<p>Six process pairs per case gave the following median changes. For the
+first five rows compare with 0.10.0. The remaining rows compare with
+the audited branch. The chains with a guard exercise both orders so a
+completed guard cannot hide a cost on the rest of the chain.</p>
+<table>
+<thead>
+<tr>
+<th>Retained operation</th>
+<th style="text-align:right">Ordinary</th>
+<th style="text-align:right">Compact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128 native sends</td>
+<td style="text-align:right">−0.7%</td>
+<td style="text-align:right">−1.5%</td>
+</tr>
+<tr>
+<td>Pass two lambdas and call one</td>
+<td style="text-align:right">−1.4%</td>
+<td style="text-align:right">−3.2%</td>
+</tr>
+<tr>
+<td>Construct an object and read its answer</td>
+<td style="text-align:right">−2.4%</td>
+<td style="text-align:right">+1.8%</td>
+</tr>
+<tr>
+<td>Escape through a lambda</td>
+<td style="text-align:right">−38.6%</td>
+<td style="text-align:right">+2.4%</td>
+</tr>
+<tr>
+<td>Successful imported callback</td>
+<td style="text-align:right">+1.0%</td>
+<td style="text-align:right">−1.0%</td>
+</tr>
+<tr>
+<td>Guard before chain</td>
+<td style="text-align:right">+0.4%</td>
+<td style="text-align:right">+0.3%</td>
+</tr>
+<tr>
+<td>Guard after chain</td>
+<td style="text-align:right">−1.0%</td>
+<td style="text-align:right">−0.1%</td>
+</tr>
+<tr>
+<td>Catch a hole</td>
+<td style="text-align:right">+1.5%</td>
+<td style="text-align:right">−1.6%</td>
+</tr>
+<tr>
+<td>Return across cleanup</td>
+<td style="text-align:right">+0.9%</td>
+<td style="text-align:right">−3.7%</td>
+</tr>
+<tr>
+<td>Rethrow and select the reason</td>
+<td style="text-align:right">−0.1%</td>
+<td style="text-align:right">−1.3%</td>
+</tr>
+</tbody>
+</table>
+<p>The ordinary escape improved in all six pairs, from 1.158 to 0.715 µs
+at the median. Every other Java row above had both faster and slower
+pairs. The callback includes resolving a file and invoking the importer.</p>
+<h3 id="lean-elapsed-time">Lean elapsed time</h3>
+<p>These are 16 process pairs per case, with the same baselines as the Java
+table. Every guard, cleanup and rethrow row improved in all 16 pairs.
+Ordinary closure invocation and escape were slower in 15 of 16 pairs.
+Those are small, repeatable differences of about 0.2–0.3 µs.</p>
+<table>
+<thead>
+<tr>
+<th>Retained operation</th>
+<th style="text-align:right">Ordinary</th>
+<th style="text-align:right">Compact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128 native sends</td>
+<td style="text-align:right">+0.6%</td>
+<td style="text-align:right">+1.0%</td>
+</tr>
+<tr>
+<td>Pass two lambdas and call one</td>
+<td style="text-align:right">+2.0%</td>
+<td style="text-align:right">+0.6%</td>
+</tr>
+<tr>
+<td>Construct an object and read its answer</td>
+<td style="text-align:right">+2.4%</td>
+<td style="text-align:right">+0.2%</td>
+</tr>
+<tr>
+<td>Escape through a lambda</td>
+<td style="text-align:right">+1.8%</td>
+<td style="text-align:right">+0.5%</td>
+</tr>
+<tr>
+<td>Successful imported callback</td>
+<td style="text-align:right">+0.4%</td>
+<td style="text-align:right">+0.6%</td>
+</tr>
+<tr>
+<td>Guard before chain</td>
+<td style="text-align:right">−14.0%</td>
+<td style="text-align:right">−26.0%</td>
+</tr>
+<tr>
+<td>Guard after chain</td>
+<td style="text-align:right">−14.3%</td>
+<td style="text-align:right">−26.0%</td>
+</tr>
+<tr>
+<td>Catch a hole</td>
+<td style="text-align:right">−9.0%</td>
+<td style="text-align:right">−7.6%</td>
+</tr>
+<tr>
+<td>Return across cleanup</td>
+<td style="text-align:right">−6.8%</td>
+<td style="text-align:right">−5.7%</td>
+</tr>
+<tr>
+<td>Rethrow and select the reason</td>
+<td style="text-align:right">−8.7%</td>
+<td style="text-align:right">−7.3%</td>
+</tr>
+</tbody>
+</table>
+<p>Two comparisons explain the changes to the
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-lean/boundary/VarioHyve/Boundary/Runtime/HostEmbedding.lean" title="Private source repository; access required">Lean session owner</a>.</p>
+<ol>
+<li>Give the same 128-send chain an unused <code>diagnosticMirror</code> constructor
+input. Compare it with the module without that input, discarding the
+first 16 of 96 sends. Across 16 alternating pairs the penalty was
++16.6% ordinary and +37.9% compact on the
+<a href="https://github.com/plug-obp/variohyve/commit/cc125156bbd9030c964a6a50e7c0604f7121dc36" title="Private source repository; access required">first callback fix</a>.
+It fell to +1.7% and +1.5%. The owner can keep cached dispatch in a
+group until it reaches a member realization or needs active tracing.
+The SDK checks compare grouped and observed execution under tight
+budgets, cancellation and collection.</li>
+<li>Even without a grant, the first ten pairs on the Java worker revision
+showed a +10.5% / +14.3% cost for creating an object among mixed
+operations. A separate comparison reproduced the effect on the
+audited branch, including with automatic collection disabled. The
+owner now shares diagnostic and provider state across native groups
+and skips a state rewrite when there are no outputs, invocations or
+closed receipts. The final table includes those changes. The measured
+benefit depends on the surrounding workload.</li>
+</ol>
+<h3 id="native-session-checks">Native session checks</h3>
+<p>Six process pairs per case compared the same workloads to 0.10.0.
+The arguments, slots, closure, object, inherited call, super chain,
+recursion and binary tree inputs used sizes 8, 32, 1, 1, 32, 32, 16 and 3.</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align:right">Java</th>
+<th style="text-align:right">Lean noise control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arguments</td>
+<td style="text-align:right">+0.7%</td>
+<td style="text-align:right">+0.1%</td>
+</tr>
+<tr>
+<td>Slots</td>
+<td style="text-align:right">+2.3%</td>
+<td style="text-align:right">−0.5%</td>
+</tr>
+<tr>
+<td>Closure</td>
+<td style="text-align:right">+1.3%</td>
+<td style="text-align:right">0.0%</td>
+</tr>
+<tr>
+<td>Object</td>
+<td style="text-align:right">−1.1%</td>
+<td style="text-align:right">−0.8%</td>
+</tr>
+<tr>
+<td>Inherited call</td>
+<td style="text-align:right">−0.2%</td>
+<td style="text-align:right">−0.1%</td>
+</tr>
+<tr>
+<td>Super chain</td>
+<td style="text-align:right">−0.4%</td>
+<td style="text-align:right">−0.3%</td>
+</tr>
+<tr>
+<td>Recursion</td>
+<td style="text-align:right">+2.8%</td>
+<td style="text-align:right">−1.5%</td>
+</tr>
+<tr>
+<td>Binary trees</td>
+<td style="text-align:right">+0.6%</td>
+<td style="text-align:right">+0.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Java slots measured +7.0% in the first six pairs and +2.0% in 18
+additional pairs. The table gives the median over all 24. Fourteen were
+slower, ranging across all pairs from −32.6% to +18.4%. This run does
+not establish a persistent 7% penalty. Short session measurements include
+JIT activity, collection and scheduling. Use the retained timings to
+assess steady calls and the session measurements to assess the checked
+protocol workload. Neither predicts another machine's latency.</p>
+</main>
+<footer class="wrap"><p>Supplemental reference · VarioHyve v0.11.0</p><a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/evals/preview-0110.md" title="Private source repository; access required">Pinned Markdown source (access required)</a></footer></body></html>

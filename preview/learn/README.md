@@ -56,4 +56,4 @@ Keep the [starter reference](reference.md) handy while editing. The
 [runnable examples](examples/README.md) and [recipe projects](projects/README.md)
 collect the lesson files and contributor checks.
 
-This edition accompanies VarioHyve **0.10.0**. [Matching downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.10.0/)
+This edition accompanies VarioHyve **0.11.0**. [Matching downloads](https://obpcdl.org/variohyve-benchmarks/preview/versions/0.11.0/)

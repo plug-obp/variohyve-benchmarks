@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cd856521.js";
+            window.path_to_searchindex_js = "searchindex-694403c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-253640ee.js"></script>
@@ -176,7 +176,7 @@
                 </script>
 
                 <div id="mdbook-content" class="content">
-                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2026-12-29.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.10.0. Source <code>2325d058e4b4</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
+                    <main><!-- public project navigation --><aside aria-label="Public project navigation" style="border:1px solid currentColor;padding:.8rem 1rem;margin:0 0 2rem;font-size:.85em"><nav aria-label="Project"><a href="../">VarioHyve</a> · <a href="../preview/">Downloads</a> · <a href="../preview/learn/">Learn</a> · <a href="../dev/bench/">Benchmarks</a> · <a href="../spec/variohyve-spec-2027-01-01.pdf">PDF</a> · <a href="../preview/reference/evidence.html">Evidence</a></nav><p>Specification published with preview v0.11.0. Source <code>036f38adac88</code>. Implementation chapters and future directions state their own scope.</p></aside><!-- /public project navigation -->
                         <h1 id="foreign-semantic-values-and-the-alienexpat-boundary"><a class="header" href="#foreign-semantic-values-and-the-alienexpat-boundary">Foreign Semantic Values and the Alien/Expat Boundary</a></h1>
 <p><a id="design-principles"></a></p>
 <p>Foreign systems retain their semantics and execution mechanisms. An <strong>Alien</strong>
@@ -291,8 +291,11 @@ sum result. Such an outcome protocol is one optional contract an operation may
 explicitly promise, equally for native and foreign implementations. The boundary
 does not infer failure from an ordinary returned object’s shape, class name or
 truth value. Defined exceptional completions remain diagnostics under
-<a href="#error-propagation">Error Propagation</a>. The optional <a href="#tail-sends">tail-send agreement</a>
-introduces a control action distinct from every ordinary result.</p>
+<a href="#error-propagation">Error Propagation</a>. A <a href="#tail-sends">tail send</a>,
+<a href="#guardmirror">guard installation</a>, <a href="#diagnosticmirror">diagnostic protection and rethrow</a>
+and <a href="#ensuremirror">cleanup installation</a>
+each require explicit authority to transfer control. Returning a value that
+describes a transfer cannot perform it.</p>
 <h2 id="primitive-marshalling"><a class="header" href="#primitive-marshalling">Primitive Marshalling</a></h2>
 <p>An adapter must state its supported scalar domains, preservation or codec
 policy, and rejected conversions. A numeric encoding must not silently turn a
@@ -378,9 +381,10 @@ as defined diagnostics, never as retained host exception objects, classes or
 causes. The Java categories <code>FOREIGN_FAILURE</code>, <code>CONVERSION</code>, <code>OWNERSHIP</code> and
 <code>EXECUTION_POLICY</code> survive machine execution and callback propagation; native
 lookup/control errors use <code>LANGUAGE_FAILURE</code>.</p>
-<p>Callbacks use ordinary native semantics and preserve state changes. A failed
-callback aborts its own native continuation, retires its invocation homes and
-reports a defined diagnostic to its foreign caller. It does not automatically
+<p>Callbacks use ordinary native semantics and preserve state changes. A failure
+that escapes the callback after local guards and cleanups aborts its native
+continuation, retires its invocation homes and reports a defined diagnostic
+to its foreign caller. It does not automatically
 fail the suspended native caller. Foreign code may handle the diagnostic, make
 further callbacks and return normally, or propagate a failure. The outer NF send
 observes the foreign operation’s completion, subject to normal result conversion
@@ -405,7 +409,7 @@ resource diagnostic; they offer no foreign continuation transfer. This differs
 from <a href="formal-core.html#execution-budgets-and-resumption">native session budget suspension</a>,
 which retains its continuation for explicit resume. Neither mechanism introduces
 source-level resumable conditions or revives an aborted callback. See the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-foreign-handling-of-callback-failure">accepted recovery agreement</a> <small>(source access required)</small>.</p>
 <p><a id="java-host-exit-limits"></a></p>
 <p>The boundary contract does not turn arbitrary host termination into a language
 failure. The Java adapter’s precise translation and cleanup scope is documented
@@ -417,8 +421,11 @@ the crossing is handled. The native language cannot prescribe how arbitrary
 foreign execution unwinds or otherwise transfers control.</p>
 <p>The default agreement forbids crossing. A callback may return to an accessible
 home created inside that callback; an attempt to reach a live home across an
-active foreign-call barrier fails with <code>LANGUAGE_FAILURE</code>. The failure is reported
-to the foreign caller under the recovery agreement above. This is the only
+active foreign-call barrier fails with <code>LANGUAGE_FAILURE</code>. That rejection must
+reach the foreign caller even through a guard or cleanup installed by the callback.
+This obligation belongs to the rejected transfer. Reading a cached failure
+or receiving a propagated diagnostic with the same reason does not recreate
+the obligation. This is the only
 crossing agreement implemented by the current Java boundary.</p>
 <p>A boundary may explicitly support crossing under a future agreement. It is
 responsible for implementing that agreement, including its observable control
@@ -428,7 +435,7 @@ transfer. Such support does not change the lexical target of <code>^</code>, rev
 retired home, or bypass initializer phase restrictions. Crossing support and
 its transfer protocol are deferred; the default barrier must not be disabled
 without implementing a supporting agreement. See the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/synchronous-foreign-interactions.md#accepted-decision-boundary-owned-non-local-return">accepted decision and examples</a> <small>(source access required)</small>.</p>
 <p><a id="execution-authority"></a></p>
 <h3 id="control-tokens-and-execution-agreements"><a class="header" href="#control-tokens-and-execution-agreements">Control Tokens and Execution Agreements</a></h3>
 <p>Ordinary native transitions require execution authority under an explicit
@@ -710,14 +717,14 @@ observations, validation before reclamation, and agreed weak-reference,
 finalization and participant-loss behavior. Missing or incomplete cooperation
 retains conservatively. No universal foreign collector, introspection mechanism
 or cycle-collection algorithm is prescribed. See the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/alien-expat-lifetimes.md">accepted lifetime decision</a> <small>(source access required)</small>.</p>
 <h3 id="foreign-kinds-and-capability-contracts"><a class="header" href="#foreign-kinds-and-capability-contracts">Foreign Kinds and Capability Contracts</a></h3>
 <p>An adapter may classify a value as callable, pointer, struct or endpoint; these
 are foreign contracts, not native classes. Analysis needs explicit assumptions
 about effects, callbacks, blocking, determinism and state changes. Unknown
 behavior stays opaque. General contract metadata, provenance registries and
 foreign reflection remain unimplemented; see the
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/alien-semantic-membrane.md">boundary assessment</a> <small>(source access required)</small>.</p>
 <h2 id="explicit-vm-service-capabilities"><a class="header" href="#explicit-vm-service-capabilities">Explicit VM Service Capabilities</a></h2>
 <p>The public foreign boundary exposes ordinary transport, explicit mirror grants
 and call-associated callback admission over a private backend owner. A host
@@ -725,8 +732,8 @@ assembler may explicitly supply narrow service capabilities to a module. The
 structural root captures none, and public clients have no operation for obtaining
 raw runtime representations. <code>IdentityMirror</code> is one limited explicit grant.</p>
 <p>Service calls share the boundary’s identity maps, conversion, execution admission,
-budgets and GC roots. Privilege changes authority, not lookup, return or failure
-semantics. A future independently operating service requires an explicit
+budgets and GC roots. Each service has only its declared powers. A future
+independently operating service requires an explicit
 <a href="#execution-authority">execution or intervention agreement</a>. The same capability
 view preserves identity across routes; distinct restricted views have distinct
 identities even when they concern one resource. Exporting a privileged capability
@@ -740,19 +747,158 @@ or receipt evidence, so import recovers the object. Returning its raw backend
 representation as a foreign value is
 invalid. Any future representation-sensitive service requires explicit authority
 and private unwrapping without adding raw-world access to public Expats. See
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/vm-lang-boundary.md">the VM boundary decision</a> <small>(source access required)</small>.</p>
 <p>The <a href="./tooling-architecture.html#admitted-source-services">admitted source services</a>
 use this route to evaluate captured source with an explicit object context or
 instantiate an isolated module. They share active admission, budgets, callback
 depth, roots and result lifetimes. They expose source snapshots and ordinary
 values, never syntax trees, activations or the runtime world.</p>
+<h2 id="guardmirror"><a class="header" href="#guardmirror">GuardMirror</a></h2>
+<p>The supplied guard protects one native computation with <code>run(body, failed)</code>.
+For example, <code>guard.run(fun { item.preview }, fun(problem) { placeholder })</code>
+returns the preview or lets its caller supply a placeholder. Protect the
+smallest task that can be discarded. This guard also catches a bug within
+that task.</p>
+<ol>
+<li>Evaluate the receiver and both arguments normally. Admit the selected
+service and check both arguments are native receivers of this session.
+Reject unsupported operands as conversion failures. Preserve any
+ownership failure. Setup is outside the new protection.</li>
+<li>Settle the service once and install the guard on the caller’s
+continuation. Send an exact public <code>apply/0</code> to the body under the guard.
+Selection happens here, so even a missing body operation is protected.
+There is no waiting foreign caller for this send.</li>
+<li>Pass success through unchanged and remove the guard. On an ordinary
+delivered failure, retire the crossed prefix as usual. Remove the nearest
+guard and send an exact public <code>apply/1</code> to its failure action with the
+failure label. Its answer becomes the result of <code>run</code>. Selection or
+execution failure there goes outward. Neither send grants private access.</li>
+</ol>
+<p>The supplied label is text. Native failures give <code>"languageFailure"</code>.
+Boundary failures give <code>"languageFailure"</code>, <code>"foreignFailure"</code>, <code>"conversion"</code>,
+<code>"ownership"</code> or <code>"executionPolicy"</code> according to the original kind.
+The service supplies the text at delivery. Its object identity need
+not be fixed at installation or shared between deliveries.
+Preserve the actual diagnostic for propagation and failed member caches.
+The label grants no access to the failing receiver, stack or host exception.
+An ordinary result with the same spelling is still a success.</p>
+<p>A guard owns no return home. A successful <code>^</code> can leave it without running
+the handler. Failure while evaluating a return operand can still be
+contained. Respect <a href="#non-local-returns-across-the-boundary">compulsory callback delivery</a>.
+A suspended computation retains its pending work. Cancellation, host loss
+and failures before entry supply no handler invocation. There is no
+automatic cleanup action, retry, rollback or revival of a failed computation.
+See the <a href="formal-core.html#guarded-completion">source rules</a>.</p>
+<h2 id="diagnosticmirror"><a class="header" href="#diagnosticmirror">DiagnosticMirror</a></h2>
+<p>This independently granted service protects a native task with the same
+admission, success, failure, return and callback rules as <a href="#guardmirror">GuardMirror</a>.
+Its <code>run(body, failed)</code> delivers an opaque token to the failure action.
+The token names one detached diagnostic in the issuing session. Ordinary
+values, including reports returned as results, do not transfer control.
+An application may keep the token for a later call. A name, a copy of
+the public fields or a token from another owner grants no authority.</p>
+<p>The following operations take the token as their first argument.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Send</th><th>Answer or action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind(t)</code>, <code>reason(t)</code></td><td>The guard label and the <a href="/variohyve-benchmarks/preview/versions/0.11.0/reference/native-exceptions.html#reason-names">specific reason name</a>. Both are text.</td></tr>
+<tr><td><code>selector(t)</code>, <code>arity(t)</code></td><td>Innermost recorded failed operation and argument count, or empty text and −1 when absent.</td></tr>
+<tr><td><code>selectReason(t, name, yes, no)</code></td><td>Return <code>yes</code> for exactly equal reason text, otherwise <code>no</code>.</td></tr>
+<tr><td><code>rethrow(t)</code></td><td>Propagate the original diagnostic through the current continuation. Preserve its kind, reason, dispatch, stack and causes.</td></tr>
+<tr><td><code>frameCount(t)</code>, <code>frameRole(t, i)</code>, <code>frameLabel(t, i)</code></td><td>Number of retained native invocations and the role and label at zero-based index <code>i</code>, innermost first.</td></tr>
+<tr><td><code>truncated(t)</code>, <code>causesTruncated(t)</code></td><td>Integer 1 if that stack or chain lost detail, otherwise 0.</td></tr>
+<tr><td><code>selectCause(t, yes, no)</code>, <code>cause(t)</code></td><td>Return <code>yes</code> if an earlier cause is available, otherwise <code>no</code>. The latter operation supplies a token for the immediate cause.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both selection operations require two native alternatives and return the
+selected receiver without invoking either. The caller can then invoke it
+outside any foreign callback. A token is evidence, never a native action.
+Invalid tokens, non-text names, invalid indices, missing causes and
+unsupported arguments give conversion failure. Ordinary boundary admission
+and ownership checks still apply first.</p>
+<p>Capture at most 32 frames for each report from the protected native
+computation, stopping at its innermost diagnostic guard. A method frame
+can identify a selector and arity, such as <code>read/0</code>. A lambda can identify
+<code>apply/0</code>. A compact evaluator can omit completed forwarding calls.
+An embedding can limit capture further. A failure outside a diagnostic
+guard in its own native segment has no available frames and reports
+<code>truncated(t)</code> as 1. A stack discloses no live references,
+arguments, locals, source text, earlier callers outside that protection,
+parked foreign callers or host exception details.</p>
+<p>A fresh failure records the nearest pending diagnostic of a diagnostic
+handler or a cleanup propagating failure in this native invocation.
+This association also applies when a nested guard catches the new failure.
+A successful handler ends its association. A value or a valid crossing
+return supplies no cause. Keep at most eight reports including the newest.
+Equal reasons can describe distinct failures. Resumption, explicit
+rethrow and a later read of a cached failed realization preserve the
+saved report without chaining it again. A later guard cannot expand
+the authorized stack of an earlier failure.</p>
+<p>When a foreign operation propagates a callback failure, the report keeps
+the callback’s dispatch and authorized stack. A pending failure in the
+receiving handler or cleanup supplies a cause only for a fresh callback
+failure with no recorded cause. In particular a rethrow with no cause
+still has none. Handling a callback and later failing independently
+cannot transfer the callback’s evidence to that later failure.
+See the <a href="formal-core.html#diagnostic-delivery">delivery rules</a>.</p>
+<h2 id="ensuremirror"><a class="header" href="#ensuremirror">EnsureMirror</a></h2>
+<p>The supplied <code>ensure.run(body, cleanup)</code> arranges one cleanup attempt
+when a native task leaves its protected extent. A world grants this
+service independently of either guard. For example, a reader can release
+a stream even when its caller returns early.</p>
+<!-- example-id: vh-ensure-return -->
+<pre><code class="language-vh">class Reader[ensureMirror] {
+    ensure = ensureMirror;
+
+    pub read(stream) {
+        ensure.run(fun { ^ stream.read }, fun { stream.close })
+    }
+}
+</code></pre>
+<p>As for a guard, evaluate and admit the call first. Check that both
+arguments are native receivers in the owning session. A setup failure
+reaches the original caller without installing cleanup. Settle once,
+then send an exact public <code>apply/0</code> to the body under protection. A
+failure selecting that operation is already inside the protected extent.</p>
+<p>On a value, a propagating failure or a valid lexical return crossing the
+extent, remove the obligation <strong>before</strong> sending an exact public <code>apply/0</code>
+to cleanup. The innermost obligation runs first. No outcome, return
+authority or continuation is passed to the action.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>How cleanup leaves</th><th>What continues</th></tr>
+</thead>
+<tbody>
+<tr><td>Returns normally</td><td>Ignore its answer. Continue with the exact pending value, diagnostic or lexical return.</td></tr>
+<tr><td>Fails during selection or execution</td><td>Propagate the new failure in place of the pending transfer.</td></tr>
+<tr><td>Successfully returns past the cleanup</td><td>Follow the new return in place of the pending transfer.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Only an exit that leaves the cleanup replaces a pending transfer. A
+failure handled inside cleanup or a return to a helper inside cleanup
+can still lead to normal completion. Each exit observes the ordinary
+surrounding guards and cleanups. Effects and retired homes stay committed.
+Granting cleanup therefore requires trusting the supplied action with
+the consequences of its own exits.</p>
+<p>A pause preserves the pending action or transfer. Forced cancellation,
+loss of execution and <a href="#non-local-returns-across-the-boundary">compulsory callback rejection</a>
+run no further guest cleanup in the abandoned segment. A later failure
+delivered by the Alien to its own caller unwinds normally. An attempt
+does not guarantee completion or successful resource release.
+See the <a href="formal-core.html#cleanup-on-exit">source rules</a>.</p>
 <h2 id="identitymirror"><a class="header" href="#identitymirror">IdentityMirror</a></h2>
 <p><code>IdentityMirror</code> is an explicitly supplied VM Alien. A world can receive it
 as an ordinary constructor argument and send observations to it without
 dispatching through the subject. The embedding may grant a subset of its
 operations and supply the two values returned by its predicates. A restricted
 view has its own identity and ordinary lookup applies to the operations it
-exposes. <a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
+exposes. <a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/vh-capabilities/identity-mirror/README.md">Java and Lean providers</a> <small>(source access required)</small></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -847,7 +993,7 @@ Aliens and codec values return false because they have no native membership.</p>
 <p>These are structural identity tests, not proofs that a selector is supported or
 that a contribution’s behavior remains effective after overriding. They do not
 establish trust in a subclass or authorize its behavior. The
-<a href="https://github.com/plug-obp/variohyve/blob/2325d058e4b494442e4976e92fac42ec9b0b07d9/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
+<a href="https://github.com/plug-obp/variohyve/blob/036f38adac88d499824978da3190c950cc63cfad/docs/design-notes/mirrors-identity-and-alien-classification.md">design note</a> <small>(source access required)</small>
 records the routing and capability tradeoffs.</p>
 
                     </main>

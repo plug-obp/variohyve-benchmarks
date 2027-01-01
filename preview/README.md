@@ -116,6 +116,9 @@ The renderer uses a fixed allowlist for release guides, changelogs and evidence.
 The separate `examples/world-first/` station project has its pinned guide at
 `reference/world-first.html` and its native and JSON inputs under
 `reference/world-first/`. The guide lists individual files and offers a ZIP of the complete project, including its editor marker and original README.
+For 0.11.0 the two library guides include the downloadable exception and
+recovery examples. The preview audit records the revisions measured on
+each VM separately from the release commit.
 The evidence page exports selected exact theorem declarations and source hashes;
 it explicitly distinguishes statement inspection from independent proof replay. Tutorial links that point
 outside `learn/` to the packaging guides are translated into these public
@@ -132,13 +135,18 @@ release. This is a publication URL transformation, not a change to tagged source
 
 ## Release assets and evidence
 
-Starting with v0.3.2, publish both starter and packaging distributions. Build from the release tag. The
-`Starter slice` workflow checks strict release versions on tag runs. Its
-`variohyve-starter-<runner.os>` artifact contains the starter and packaging
-ZIPs. The VSIX is uploaded separately as `variohyve-extension-<runner.os>`.
-Use the tagged platform archives and the Linux extension artifact. Extract them
-without rebuilding or modifying their contents; renaming the outer download
-files is fine. Use this public naming convention:
+The source repository's `Release packages` workflow runs only on
+`vMAJOR.MINOR.PATCH` tags. It checks release versions and tests both Java
+ZIPs and the VSIX on Windows, Linux and macOS. Download each job's
+`variohyve-starter-<runner.os>` and `checksums-<runner.os>-<commit>`
+artifacts within three days. Linux supplies the single published
+`variohyve-extension-Linux` VSIX after the extension-host check.
+Verify each published file against its originating job's checksums before
+renaming the outer download. Failed jobs retain test reports for one day.
+Build and test native Lean archives locally. Run proofs, interoperability
+suites and measurements locally as well.
+
+Use this public naming convention:
 
 | Contents | Public filename | CI artifact |
 |---|---|---|
@@ -149,7 +157,7 @@ files is fine. Use this public naming convention:
 | Linux tools | `variohyve-packaging-<version>-linux.zip` | `variohyve-starter-Linux` |
 | Windows tools | `variohyve-packaging-<version>-windows.zip` | `variohyve-starter-Windows` |
 | Universal extension | `vh-lsp-vscode-<extension-version>.vsix` | `variohyve-extension-Linux` |
-| Lean CLI and VM, per supported target | `variohyve-lean-<version>-<platform>-<architecture>.tar.gz` | `native-reference-<commit>` for a successful tagged Lean build, or the checked local build below |
+| Lean CLI and VM, per supported target | `variohyve-lean-<version>-<platform>-<architecture>.tar.gz` | Checked local build from the tag on each target |
 
 The extension version is independent: preview v0.3.2 uses extension v0.4.0.
 Include `SHA256SUMS.txt` alongside the seven Java downloads and any Lean archives.

@@ -1,3 +1,35 @@
+# Failure handling and recovery in preview 0.11.0
+
+The [preview](preview/versions/0.11.0/) was built from source tag
+`v0.11.0` at `036f38adac88d499824978da3190c950cc63cfad`.
+Use the [exception guide](preview/versions/0.11.0/reference/native-exceptions.html)
+to inspect failures, rethrow the original report and run cleanup.
+The [recovery guide](preview/versions/0.11.0/reference/native-recovery.html)
+uses a separate inquiry to resolve a lost reply. The
+[upgrade guide](preview/versions/0.11.0/reference/getting-started.html#upgrading-from-0100)
+covers ABI 16 and the new defaults for deadlines and admission limits.
+
+The [build record](preview/versions/0.11.0/manifest.json) identifies the
+three tagged Java builds. Windows Server 2022, Ubuntu 24.04 and macOS 15
+passed the Java, deployment and extension checks. The first Ubuntu attempt
+lost the connection while downloading VS Code. Only that job was repeated.
+The published extension passed the installed checks in VS Code 1.90.0 on
+Ubuntu and 1.151.0 on macOS. The ZIPs and VSIX match their build checksums.
+
+Both local standalone Lean builds passed the relocated installation checks,
+50 wire commands, collection and lesson 17 alongside their Java starter.
+The Linux archive targets Ubuntu ARM64. The Apple Silicon binaries are
+ad hoc signed and lack notarization. Proof checks ran locally.
+The [specification PDF](spec/variohyve-spec-2027-01-01.pdf) and
+[proof inventory](preview/versions/0.11.0/reference/evidence.html)
+identify the source revision. Independent replay requires access to the
+source repository.
+
+The [preview audit](preview/versions/0.11.0/reference/vm-measurements.html)
+compares earlier revisions on the same Apple M5. It distinguishes ordinary
+calls, protected paths, allocations and whole sessions. The existing
+[benchmark history](dev/bench/) retains its original measured revisions.
+
 # A Java worker and a Lean departure board in preview 0.10.0
 
 The [preview](preview/versions/0.10.0/) was built from source tag

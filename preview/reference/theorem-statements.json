@@ -1,6 +1,6 @@
 {
-  "source_commit": "2325d058e4b494442e4976e92fac42ec9b0b07d9",
-  "release": "0.10.0",
+  "source_commit": "036f38adac88d499824978da3190c950cc63cfad",
+  "release": "0.11.0",
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "scope": "Selected exact declarations and premises; definitions and proof dependencies are required for independent replay.",
   "files": [
